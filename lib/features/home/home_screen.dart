@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../settings/settings_screen.dart';
 import 'home_demo.dart';
 
 const _visibleUpcoming = 2;
@@ -45,6 +46,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           actions: [
             IconButton(tooltip: l.search, onPressed: () {}, icon: const Icon(Icons.search_rounded)),
+            IconButton(
+              tooltip: l.settings,
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+              icon: const Icon(Icons.settings_rounded),
+            ),
           ],
         ),
         if (isEmpty)

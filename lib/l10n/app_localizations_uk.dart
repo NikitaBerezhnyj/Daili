@@ -25,6 +25,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get search => 'Пошук';
 
   @override
+  String get settings => 'Налаштування';
+
+  @override
   String get add => 'Додати';
 
   @override

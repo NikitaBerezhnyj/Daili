@@ -25,6 +25,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
+  String get settings => 'Settings';
+
+  @override
   String get add => 'Add';
 
   @override

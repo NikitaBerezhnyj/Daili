@@ -5,6 +5,7 @@
   "navMonth": "Місяць",
   "navDay": "День",
   "search": "Пошук",
+  "settings": "Налаштування",
   "add": "Додати",
   "comingSoon": "Скоро",
   "inDays": "{count, plural, one{Через {count} день} few{Через {count} дні} many{Через {count} днів} other{Через {count} дня}}",
