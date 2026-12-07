@@ -1,0 +1,88 @@
+{
+  "@@locale": "en",
+  "appTitle": "Daili",
+  "navHome": "Home",
+  "navMonth": "Month",
+  "navDay": "Day",
+  "search": "Search",
+  "add": "Add",
+  "comingSoon": "Coming soon",
+  "inDays": "{count, plural, one{In {count} day} other{In {count} days}}",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysUnit": "{count, plural, one{day} other{days}}",
+  "@daysUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearsCount": "{count, plural, one{{count} year} other{{count} years}}",
+  "@yearsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "turns": "Turns {years}",
+  "@turns": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBefore": "{days, plural, =0{Reminder on the day at {time}} one{Reminder {days} day before at {time}} other{Reminder {days} days before at {time}}}",
+  "@reminderBefore": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "showAll": "Show all ({count})",
+  "@showAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showLess": "Show less",
+  "today": "Today",
+  "eventsCount": "{count, plural, =0{no events} one{{count} event} other{{count} events}}",
+  "@eventsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksCount": "{count, plural, =0{no tasks} one{{count} task} other{{count} tasks}}",
+  "@tasksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayPlan": "Day plan",
+  "overdue": "Not done earlier",
+  "freeDay": "Nothing planned for today",
+  "emptyTitle": "Your important dates will live here",
+  "emptyBody": "Add a birthday, an anniversary or a deadline, and Daili will remind you ahead of time.",
+  "addFirstDate": "Add a date",
+  "tomorrow": "Tomorrow",
+  "tomorrowShort": "tomorrow",
+  "todayShort": "today"
+}

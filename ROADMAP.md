@@ -5,9 +5,10 @@
 ## Етап 0 — Фундамент
 
 - [x] Інтерв'ю по продукту, [GLOSSARY.md](GLOSSARY.md), [ADR](docs/adr/), [специфікація](docs/spec.md)
-- [ ] Дизайн основних екранів: Головна, Місяць, День, форма події, форма завдання
-- [ ] `flutter create` зі стеком Pedali (Riverpod 3, drift, flutter_local_notifications, intl), структура з [CLAUDE.md](CLAUDE.md)
-- [ ] Локалізація uk + en налаштована з першого екрана
+- [x] Дизайн Головної (напрям «Що наступне», [DESIGN.md](DESIGN.md), демо-дані)
+- [ ] Дизайн решти екранів: Місяць, День, форма події, форма завдання
+- [x] `flutter create`: Riverpod 3, intl; drift і flutter_local_notifications додаються на етапах 2 і 3, структура з [CLAUDE.md](CLAUDE.md)
+- [x] Локалізація uk + en налаштована з першого екрана
 
 ## Етап 1 — Календарна логіка (чистий Dart, TDD)
 
