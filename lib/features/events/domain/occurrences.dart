@@ -88,6 +88,19 @@ int _byDayThenTime(Occurrence a, Occurrence b) {
   return a.start.compareTo(b.start);
 }
 
+/// [event] moved to the first date of its rule, so that the start of a series
+/// is always one of its occurrences (RFC 5545 expects the same of DTSTART).
+Event startingOnRule(Event event) {
+  if (event.rule == null) return event;
+  final first = ruleDates(event).firstOrNull;
+  if (first == null) return event;
+  final days = daysBetween(event.start, first);
+  if (days == 0) return event;
+  DateTime moved(DateTime d) =>
+      DateTime(d.year, d.month, d.day + days, d.hour, d.minute);
+  return event.copyWith(start: moved(event.start), end: moved(event.end));
+}
+
 /// Start days of [event] in order; endless for a series without an end.
 Iterable<DateTime> ruleDates(Event event) sync* {
   final first = DateTime(event.start.year, event.start.month, event.start.day);

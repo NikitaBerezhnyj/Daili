@@ -393,39 +393,39 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String repeatOnPosition(String week, String day, String name) {
     String _temp0 = intl.Intl.selectLogic(week, {
-      'w1': 'Щомісяця в першу $name',
-      'w2': 'Щомісяця в другу $name',
-      'w3': 'Щомісяця в третю $name',
-      'w4': 'Щомісяця в четверту $name',
-      'other': 'Щомісяця в останню $name',
+      'w1': 'Щомісяця, перша $name',
+      'w2': 'Щомісяця, друга $name',
+      'w3': 'Щомісяця, третя $name',
+      'w4': 'Щомісяця, четверта $name',
+      'other': 'Щомісяця, остання $name',
     });
     String _temp1 = intl.Intl.selectLogic(week, {
-      'w1': 'Щомісяця в першу $name',
-      'w2': 'Щомісяця в другу $name',
-      'w3': 'Щомісяця в третю $name',
-      'w4': 'Щомісяця в четверту $name',
-      'other': 'Щомісяця в останню $name',
+      'w1': 'Щомісяця, перша $name',
+      'w2': 'Щомісяця, друга $name',
+      'w3': 'Щомісяця, третя $name',
+      'w4': 'Щомісяця, четверта $name',
+      'other': 'Щомісяця, остання $name',
     });
     String _temp2 = intl.Intl.selectLogic(week, {
-      'w1': 'Щомісяця в першу $name',
-      'w2': 'Щомісяця в другу $name',
-      'w3': 'Щомісяця в третю $name',
-      'w4': 'Щомісяця в четверту $name',
-      'other': 'Щомісяця в останню $name',
+      'w1': 'Щомісяця, перша $name',
+      'w2': 'Щомісяця, друга $name',
+      'w3': 'Щомісяця, третя $name',
+      'w4': 'Щомісяця, четверта $name',
+      'other': 'Щомісяця, остання $name',
     });
     String _temp3 = intl.Intl.selectLogic(week, {
-      'w1': 'Щомісяця в першу $name',
-      'w2': 'Щомісяця в другу $name',
-      'w3': 'Щомісяця в третю $name',
-      'w4': 'Щомісяця в четверту $name',
-      'other': 'Щомісяця в останню $name',
+      'w1': 'Щомісяця, перша $name',
+      'w2': 'Щомісяця, друга $name',
+      'w3': 'Щомісяця, третя $name',
+      'w4': 'Щомісяця, четверта $name',
+      'other': 'Щомісяця, остання $name',
     });
     String _temp4 = intl.Intl.selectLogic(week, {
-      'w1': 'Щомісяця в перший $name',
-      'w2': 'Щомісяця в другий $name',
-      'w3': 'Щомісяця в третій $name',
-      'w4': 'Щомісяця в четвертий $name',
-      'other': 'Щомісяця в останній $name',
+      'w1': 'Щомісяця, перший $name',
+      'w2': 'Щомісяця, другий $name',
+      'w3': 'Щомісяця, третій $name',
+      'w4': 'Щомісяця, четвертий $name',
+      'other': 'Щомісяця, останній $name',
     });
     String _temp5 = intl.Intl.selectLogic(day, {
       'd3': '$_temp0',

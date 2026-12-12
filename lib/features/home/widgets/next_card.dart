@@ -24,7 +24,7 @@ class NextCard extends StatelessWidget {
     final event = occurrence.event;
     final days = daysBetween(today, occurrence.date);
     final years = occurrence.years;
-    final reminder = event.reminders.firstOrNull;
+    final reminder = occurrence.series.reminders.firstOrNull;
 
     return Card(
       child: InkWell(

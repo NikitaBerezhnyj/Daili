@@ -108,6 +108,13 @@ void main() {
     expect(await db.select(db.overrides).get(), isEmpty);
   });
 
+  test('a split series is saved together', () async {
+    final id = await events.save(trip());
+    await events.saveAll([trip(id: id), trip()]);
+
+    expect((await events.watchAll().first).length, 2);
+  });
+
   test('a deleted event is gone', () async {
     final id = await events.save(trip(reminders: const [Reminder.before(15)]));
     await events.delete(id);

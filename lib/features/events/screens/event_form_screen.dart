@@ -345,7 +345,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     }
     final repository = ref.read(eventsRepositoryProvider);
     if (!_isSeries) {
-      await repository.save(event);
+      await repository.save(startingOnRule(event));
     } else if (_fields != _initial) {
       final series = _series!;
       final scope = await askSeriesScope(
@@ -353,13 +353,21 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
         title: l.changeSeriesTitle,
         // One date cannot have a rule, reminders or a star of its own.
         allowOne:
-            event.rule == series.rule &&
+            (event.rule == series.rule ||
+                event.rule ==
+                    series.rule!.movedWith(
+                      widget.occurrence!.date,
+                      event.start,
+                    )) &&
             event.isTracked == series.isTracked &&
             !event.isAnniversary &&
             listEquals(event.reminders, series.reminders),
       );
       if (scope == null) return;
-      await repository.saveAll(changeSeries(widget.occurrence!, event, scope));
+      await repository.saveAll([
+        for (final e in changeSeries(widget.occurrence!, event, scope))
+          startingOnRule(e),
+      ]);
     }
     if (mounted) Navigator.pop(context);
   }

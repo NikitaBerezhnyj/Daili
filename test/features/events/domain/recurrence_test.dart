@@ -130,6 +130,22 @@ void main() {
     );
   });
 
+  test('a series starts on the first date of its rule', () {
+    // A Wednesday start under a rule for Mondays and Fridays.
+    final event = Event(
+      title: 'x',
+      start: DateTime(2027, 1, 6, 18),
+      end: DateTime(2027, 1, 6, 19),
+      rule: const RecurrenceRule(
+        Frequency.weekly,
+        weekdays: {DateTime.monday, DateTime.friday},
+      ),
+    );
+    final aligned = startingOnRule(event);
+    expect(aligned.start, DateTime(2027, 1, 8, 18));
+    expect(aligned.end, DateTime(2027, 1, 8, 19));
+  });
+
   test('a rule is kept as an iCal RRULE', () {
     final rules = {
       'FREQ=YEARLY': const RecurrenceRule(Frequency.yearly),
