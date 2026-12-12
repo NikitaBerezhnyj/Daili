@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
 
+import '../../app/app.dart';
 import '../../app/ui.dart';
 import '../../demo/demo_calendar.dart';
 import '../../l10n/app_localizations.dart';
-import '../settings/settings_screen.dart';
 import 'home_demo.dart';
 
 const _visibleUpcoming = 2;
@@ -33,16 +34,16 @@ class _HomeScreenState extends State<HomeScreen> {
           pinned: true,
           title: Row(
             children: [
-              Icon(Icons.event_note_rounded, color: Theme.of(context).colorScheme.primary),
+              Icon(DailiApp.icon, color: Theme.of(context).colorScheme.primary),
               const SizedBox(width: 8),
-              Flexible(child: Text(l.appTitle)),
+              Flexible(child: const Text('Daili')),
             ],
           ),
           actions: [
             IconButton(tooltip: l.search, onPressed: () {}, icon: const Icon(Icons.search_rounded)),
             IconButton(
-              tooltip: l.settings,
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+              tooltip: KoloLocalizations.of(context).settingsTitle,
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const KoloSettingsScreen())),
               icon: const Icon(Icons.settings_rounded),
             ),
           ],

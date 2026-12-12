@@ -10,9 +10,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Daili';
-
-  @override
   String get navHome => 'Home';
 
   @override
@@ -25,13 +22,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
-  String get settings => 'Settings';
-
-  @override
   String get add => 'Add';
-
-  @override
-  String get comingSoon => 'Coming soon';
 
   @override
   String inDays(int count) {

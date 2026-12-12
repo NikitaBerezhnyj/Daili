@@ -1,5 +1,5 @@
 name: daili
-description: "A new Flutter project."
+description: "A personal calendar that puts the next important date first."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -12,6 +12,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.5.0
+  kolo_app:
+    git:
+      url: https://github.com/NikitaBerezhnyj/kolo-core.git
+      path: packages/kolo_app
+      ref: v0.3.7
   intl: ^0.20.3
 
 dev_dependencies:

@@ -1,13 +1,10 @@
 {
   "@@locale": "uk",
-  "appTitle": "Daili",
   "navHome": "Головна",
   "navMonth": "Місяць",
   "navDay": "День",
   "search": "Пошук",
-  "settings": "Налаштування",
   "add": "Додати",
-  "comingSoon": "Скоро",
   "inDays": "{count, plural, one{Через {count} день} few{Через {count} дні} many{Через {count} днів} other{Через {count} дня}}",
   "daysUnit": "{count, plural, one{день} few{дні} many{днів} other{дня}}",
   "yearsCount": "{count, plural, one{{count} рік} few{{count} роки} many{{count} років} other{{count} року}}",

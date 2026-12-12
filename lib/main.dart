@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kolo_app/kolo_app.dart';
 
 import 'app/app.dart';
 
-void main() {
-  runApp(const ProviderScope(child: DailiApp()));
-}
+void main() => runKoloApp(const DailiApp());

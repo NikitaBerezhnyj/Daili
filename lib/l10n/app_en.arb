@@ -1,13 +1,10 @@
 {
   "@@locale": "en",
-  "appTitle": "Daili",
   "navHome": "Home",
   "navMonth": "Month",
   "navDay": "Day",
   "search": "Search",
-  "settings": "Settings",
   "add": "Add",
-  "comingSoon": "Coming soon",
   "inDays": "{count, plural, one{In {count} day} other{In {count} days}}",
   "@inDays": {
     "placeholders": {

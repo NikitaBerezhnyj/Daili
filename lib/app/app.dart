@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:kolo_app/kolo_app.dart';
 
 import '../demo/demo_calendar.dart';
 import '../features/day/day_screen.dart';
@@ -7,27 +7,20 @@ import '../features/home/home_screen.dart';
 import '../features/month/month_screen.dart';
 import '../features/tasks/add_sheet.dart';
 import '../l10n/app_localizations.dart';
-import 'theme.dart';
 
 class DailiApp extends StatelessWidget {
   const DailiApp({super.key});
 
+  static const seed = Color(0xFF006A63);
+  static const icon = Icons.event_note_rounded;
+
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: const _Shell(),
-    );
-  }
+  Widget build(BuildContext context) => const KoloApp(
+    title: 'Daili',
+    seed: seed,
+    localizationsDelegates: [AppLocalizations.delegate],
+    home: _Shell(),
+  );
 }
 
 class _Shell extends StatefulWidget {
