@@ -328,6 +328,7 @@ class _TaskBlock extends ConsumerWidget {
           children: [
             Checkbox(
               shape: const CircleBorder(),
+              semanticLabel: task.title,
               value: task.done,
               onChanged: (_) => ref
                   .read(tasksRepositoryProvider)

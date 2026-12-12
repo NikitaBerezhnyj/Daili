@@ -21,9 +21,18 @@ Future<void> openAddSheet(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (time != null)
-            Text(
-              '${dayLabel(context, day)} \u00b7 ${timeLabel(context, time)}',
-              style: Theme.of(context).textTheme.titleMedium,
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: KoloSpace.md,
+                vertical: KoloSpace.sm,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  '${dayLabel(context, day)} \u00b7 ${timeLabel(context, time)}',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
             ),
           for (final (i, icon, title, hint) in [
             (0, Icons.event_rounded, l.kindEvent, l.kindEventHint),

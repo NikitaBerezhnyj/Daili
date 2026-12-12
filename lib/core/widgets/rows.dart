@@ -146,10 +146,14 @@ class TaskRow extends StatelessWidget {
                   SizedBox(
                     width: 24,
                     height: 32,
-                    child: OverflowBox(
-                      maxWidth: 32,
-                      maxHeight: 32,
-                      child: checkbox,
+                    // Toward the time, so the title keeps its gap and its line.
+                    child: Transform.translate(
+                      offset: const Offset(-5, 0),
+                      child: OverflowBox(
+                        maxWidth: 32,
+                        maxHeight: 32,
+                        child: checkbox,
+                      ),
                     ),
                   ),
                 ] else
