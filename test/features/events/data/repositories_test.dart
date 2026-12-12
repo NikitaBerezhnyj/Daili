@@ -25,19 +25,24 @@ void main() {
   });
   tearDown(() => db.close());
 
-  Event trip({int? id, int? categoryId, List<Reminder> reminders = const []}) =>
-      Event(
-        id: id,
-        title: 'Trip',
-        start: DateTime(2027, 3, 28, 3, 30),
-        end: DateTime(2027, 3, 29, 10),
-        categoryId: categoryId,
-        place: 'Lviv',
-        notes: 'tickets',
-        rule: const RecurrenceRule(Frequency.yearly),
-        isTracked: true,
-        reminders: reminders,
-      );
+  Event trip({
+    int? id,
+    int? categoryId,
+    List<Reminder> reminders = const [],
+    List<OccurrenceOverride> overrides = const [],
+  }) => Event(
+    id: id,
+    title: 'Trip',
+    start: DateTime(2027, 3, 28, 3, 30),
+    end: DateTime(2027, 3, 29, 10),
+    categoryId: categoryId,
+    place: 'Lviv',
+    notes: 'tickets',
+    rule: const RecurrenceRule(Frequency.yearly),
+    isTracked: true,
+    reminders: reminders,
+    overrides: overrides,
+  );
 
   test('an event comes back as it was saved, with its reminders', () async {
     final id = await events.save(
@@ -67,6 +72,40 @@ void main() {
     expect((await events.watchAll().first).single.reminders, const [
       Reminder.before(60),
     ]);
+  });
+
+  test('exceptions are saved with their series', () async {
+    final id = await events.save(
+      trip(
+        overrides: [
+          OccurrenceOverride(DateTime(2028, 3, 28), null),
+          OccurrenceOverride(
+            DateTime(2029, 3, 28),
+            Event(
+              title: 'Moved',
+              start: DateTime(2029, 4, 1, 9),
+              end: DateTime(2029, 4, 1, 10),
+              place: 'Kyiv',
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final saved = (await events.watchAll().first).single;
+    expect(saved.id, id);
+    expect(
+      saved.overrides.map(
+        (o) => (o.date, o.changed?.title, o.changed?.start, o.changed?.place),
+      ),
+      [
+        (DateTime(2028, 3, 28), null, null, null),
+        (DateTime(2029, 3, 28), 'Moved', DateTime(2029, 4, 1, 9), 'Kyiv'),
+      ],
+    );
+
+    await events.delete(id);
+    expect(await db.select(db.overrides).get(), isEmpty);
   });
 
   test('a deleted event is gone', () async {
