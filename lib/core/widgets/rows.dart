@@ -145,6 +145,7 @@ class TaskRow extends StatelessWidget {
                   ),
                   SizedBox(
                     width: 24,
+                    height: 32,
                     child: OverflowBox(
                       maxWidth: 32,
                       maxHeight: 32,
