@@ -168,6 +168,11 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
 
   void _setAllDay(bool value) => setState(() {
     _allDay = value;
+    // A timed event that ends at midnight does not take that day.
+    final endsAtMidnight = _endTime.hour == 0 && _endTime.minute == 0;
+    if (value && endsAtMidnight && daysBetween(_startDate, _endDate) > 0) {
+      _endDate = addDays(_endDate, -1);
+    }
     _reminders = [_defaultReminder];
   });
 
