@@ -95,6 +95,18 @@ class RecurrenceRule {
   int get hashCode => toRrule().hashCode;
 }
 
+/// One occurrence of a series changed or removed on its own.
+class OccurrenceOverride {
+  const OccurrenceOverride(this.date, this.changed);
+
+  /// The day the rule puts the occurrence on.
+  final DateTime date;
+
+  /// What it became, or null when it was deleted. Only its title, times,
+  /// category, place and notes are its own.
+  final Event? changed;
+}
+
 /// Dates and times are floating: local values with no time zone (ADR 0001).
 class Event {
   const Event({
@@ -111,6 +123,7 @@ class Event {
     this.countsYears = false,
     this.isTracked = false,
     this.reminders = const [],
+    this.overrides = const [],
   });
 
   final int? id;
@@ -130,6 +143,30 @@ class Event {
   final bool countsYears;
   final bool isTracked;
   final List<Reminder> reminders;
+  final List<OccurrenceOverride> overrides;
+
+  Event copyWith({
+    int? Function()? id,
+    DateTime? start,
+    DateTime? end,
+    RecurrenceRule? rule,
+    List<OccurrenceOverride>? overrides,
+  }) => Event(
+    id: id == null ? this.id : id(),
+    title: title,
+    start: start ?? this.start,
+    end: end ?? this.end,
+    allDay: allDay,
+    categoryId: categoryId,
+    place: place,
+    notes: notes,
+    rule: rule ?? this.rule,
+    isAnniversary: isAnniversary,
+    countsYears: countsYears,
+    isTracked: isTracked,
+    reminders: reminders,
+    overrides: overrides ?? this.overrides,
+  );
 
   /// How many days the event covers after the one it starts on. An end at
   /// midnight does not take that day.

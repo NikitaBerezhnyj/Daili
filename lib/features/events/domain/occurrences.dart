@@ -3,12 +3,25 @@ import 'event.dart';
 
 /// One dated instance of an event.
 class Occurrence {
-  const Occurrence(this.event, this.date);
+  const Occurrence(
+    this.series,
+    this.date, {
+    DateTime? originalDate,
+    Event? changed,
+  }) : originalDate = originalDate ?? date,
+       event = changed ?? series;
 
+  /// The event it belongs to.
+  final Event series;
+
+  /// What it shows: [series], or what an exception made of it.
   final Event event;
 
   /// The day it starts on.
   final DateTime date;
+
+  /// The day the rule puts it on.
+  final DateTime originalDate;
 
   DateTime get lastDay => addDays(date, event.extraDays);
   bool get isMultiDay => event.allDay && event.extraDays > 0;
@@ -23,8 +36,8 @@ class Occurrence {
   DateTime get end => start.add(event.end.difference(event.start));
 
   int? get years {
-    if (!event.countsYears) return null;
-    final years = date.year - event.start.year;
+    if (!series.countsYears) return null;
+    final years = date.year - series.start.year;
     return years > 0 ? years : null;
   }
 
@@ -39,11 +52,30 @@ List<Occurrence> occurrences(
   DateTime to,
 ) {
   final found = <Occurrence>[];
+  void addIfInRange(Occurrence o) {
+    if (daysBetween(o.date, to) >= 0 && daysBetween(from, o.lastDay) >= 0) {
+      found.add(o);
+    }
+  }
+
   for (final event in events) {
+    final replaced = {for (final o in event.overrides) o.date};
     for (final date in ruleDates(event)) {
       if (daysBetween(date, to) < 0) break;
-      final occurrence = Occurrence(event, date);
-      if (daysBetween(from, occurrence.lastDay) >= 0) found.add(occurrence);
+      if (!replaced.contains(date)) addIfInRange(Occurrence(event, date));
+    }
+    // An exception may have moved into the range from anywhere.
+    for (final o in event.overrides) {
+      final changed = o.changed;
+      if (changed == null) continue;
+      final day = DateTime(
+        changed.start.year,
+        changed.start.month,
+        changed.start.day,
+      );
+      addIfInRange(
+        Occurrence(event, day, originalDate: o.date, changed: changed),
+      );
     }
   }
   return found..sort(_byDayThenTime);
