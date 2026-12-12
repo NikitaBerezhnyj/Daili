@@ -76,7 +76,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   late TimeOfDay _endTime = TimeOfDay.fromDateTime(_initialEnd);
   late Frequency? _repeat = widget.event?.rule?.frequency;
   late int? _categoryId = widget.event?.categoryId;
-  late bool _tracked = widget.event?.isTracked ?? false;
+  late bool _tracked = widget.event?.isTracked ?? _isAnniversary;
   late bool _yearKnown = widget.event?.countsYears ?? false;
   late int _firstYear = _yearKnown ? _startDate.year : DateTime.now().year - 30;
   late List<Reminder> _reminders =
@@ -129,6 +129,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   void _setKind(EventKind kind) => setState(() {
     _kind = kind;
     _repeat = null;
+    _tracked = _isAnniversary;
     _reminders = [_defaultReminder];
   });
 
@@ -138,11 +139,17 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   });
 
   Future<void> _pickDate({required bool end}) async {
+    // Without a known year the calendar opens in this one, so picking a day
+    // does not take the placeholder year for the real one.
     final initial = end
         ? _endDate
-        : (_isAnniversary && _yearKnown
-              ? DateTime(_firstYear, _startDate.month, _startDate.day)
-              : _startDate);
+        : _isAnniversary
+        ? DateTime(
+            _yearKnown ? _firstYear : DateTime.now().year,
+            _startDate.month,
+            _startDate.day,
+          )
+        : _startDate;
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,

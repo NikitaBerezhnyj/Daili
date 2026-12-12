@@ -6,6 +6,19 @@ enum Frequency { daily, weekly, monthly, yearly }
 class RecurrenceRule {
   const RecurrenceRule(this.frequency);
 
+  /// A rule from the subset of iCal RRULE that [toRrule] writes.
+  factory RecurrenceRule.parse(String rrule) {
+    final parts = {
+      for (final part in rrule.split(';'))
+        part.split('=').first: part.split('=').last,
+    };
+    return RecurrenceRule(
+      Frequency.values.byName(parts['FREQ']!.toLowerCase()),
+    );
+  }
+
+  String toRrule() => 'FREQ=${frequency.name.toUpperCase()}';
+
   final Frequency frequency;
 
   @override

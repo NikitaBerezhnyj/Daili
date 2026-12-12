@@ -28,6 +28,15 @@ void main() {
   final from = DateTime(2026, 12, 1);
   final to = DateTime(2026, 12, 31);
 
+  test('a repeat rule is kept as an iCal RRULE', () {
+    const rule = RecurrenceRule(Frequency.yearly);
+    expect(rule.toRrule(), 'FREQ=YEARLY');
+    expect(
+      RecurrenceRule.parse('FREQ=WEEKLY'),
+      const RecurrenceRule(Frequency.weekly),
+    );
+  });
+
   test('a one-off event occurs on its day only, inside the range', () {
     final e = event('Dentist', DateTime(2026, 12, 12, 10));
     expect(dates(e, from, to), [DateTime(2026, 12, 12)]);

@@ -44,7 +44,7 @@ class EventsRepository {
       categoryId: Value(event.categoryId),
       place: event.place,
       notes: event.notes,
-      rule: Value(event.rule?.frequency.name),
+      rule: Value(event.rule?.toRrule()),
       isAnniversary: event.isAnniversary,
       countsYears: event.countsYears,
       isTracked: event.isTracked,
@@ -95,9 +95,7 @@ class EventsRepository {
     categoryId: r.categoryId,
     place: r.place,
     notes: r.notes,
-    rule: r.rule == null
-        ? null
-        : RecurrenceRule(Frequency.values.byName(r.rule!)),
+    rule: r.rule == null ? null : RecurrenceRule.parse(r.rule!),
     isAnniversary: r.isAnniversary,
     countsYears: r.countsYears,
     isTracked: r.isTracked,

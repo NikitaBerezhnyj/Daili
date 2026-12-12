@@ -99,6 +99,15 @@ class DayScreen extends ConsumerWidget {
                 OccurrenceRow(o, day: day, color: data.colorOf(o.event)),
             ],
           ),
+        if (isToday && data.overdue(today).isNotEmpty) ...[
+          const SizedBox(height: KoloSpace.sm),
+          KoloSection(
+            title: l.overdue,
+            children: [
+              for (final t in data.overdue(today)) TaskTile(t, showDate: true),
+            ],
+          ),
+        ],
         const SizedBox(height: KoloSpace.sm),
         KoloSection(
           title: l.dayPlan,

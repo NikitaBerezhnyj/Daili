@@ -2,11 +2,11 @@ import '../../../core/utils/dates.dart';
 import 'event.dart';
 import 'occurrences.dart';
 
-/// The next date, from [today] on, of every tracked event and anniversary.
+/// The next date, from [today] on, of every tracked event.
 List<Occurrence> upcoming(Iterable<Event> events, DateTime today) {
   final found = <Occurrence>[];
   for (final event in events) {
-    if (!event.isTracked && !event.isAnniversary) continue;
+    if (!event.isTracked) continue;
     // Two years always hold the next date of a yearly event.
     final next = occurrences(
       [event],
