@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../events/domain/occurrences.dart';
 import '../../events/widgets/occurrence_row.dart';
 import '../../home/widgets/add_action.dart';
+import '../../home/widgets/add_sheet.dart';
 import '../../tasks/widgets/task_sheet.dart';
 import '../../tasks/widgets/task_tile.dart';
 import '../widgets/day_timeline.dart';
@@ -112,7 +113,8 @@ class DayScreen extends ConsumerWidget {
         KoloSection(
           title: l.dayPlan,
           children: [
-            for (final t in data.tasksOn(day)) TaskTile(t),
+            for (final t in data.tasksOn(day))
+              if (t.minute == null) TaskTile(t),
             AddRow(
               label: l.addTask,
               onTap: () => openTaskSheet(context, day: day),
@@ -123,8 +125,13 @@ class DayScreen extends ConsumerWidget {
         DayTimeline(
           day: day,
           events: timed,
+          tasks: [
+            for (final t in data.tasksOn(day))
+              if (t.minute != null) t,
+          ],
           colorOf: data.colorOf,
           now: isToday ? DateTime.now() : null,
+          onEmptyTap: (time) => openAddSheet(context, day: day, time: time),
         ),
       ],
     );

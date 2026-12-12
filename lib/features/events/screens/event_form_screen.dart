@@ -45,12 +45,17 @@ Future<void> openEventForm(
   EventKind kind = EventKind.event,
   Occurrence? occurrence,
   DateTime? day,
+  TimeOfDay? time,
 }) {
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) =>
-          EventFormScreen(kind: kind, occurrence: occurrence, day: day),
+      builder: (_) => EventFormScreen(
+        kind: kind,
+        occurrence: occurrence,
+        day: day,
+        time: time,
+      ),
     ),
   );
 }
@@ -61,6 +66,7 @@ class EventFormScreen extends ConsumerStatefulWidget {
     required this.kind,
     this.occurrence,
     this.day,
+    this.time,
   });
 
   final EventKind kind;
@@ -68,6 +74,7 @@ class EventFormScreen extends ConsumerStatefulWidget {
   /// The occurrence being edited, null for a new event.
   final Occurrence? occurrence;
   final DateTime? day;
+  final TimeOfDay? time;
 
   @override
   ConsumerState<EventFormScreen> createState() => _EventFormScreenState();
@@ -88,7 +95,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   late final _notes = TextEditingController(text: _shown?.notes);
 
   late bool _allDay = _shown?.allDay ?? false;
-  late final DateTime _initialStart = _openedStart ?? _nextHourOn(widget.day);
+  late final DateTime _initialStart = _openedStart ?? _newStart();
   late final DateTime _initialEnd =
       _openedEnd ?? _initialStart.add(const Duration(hours: 1));
   late DateTime _startDate = _dateOf(_initialStart);
@@ -102,6 +109,11 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   late int _firstYear = _yearKnown ? _startDate.year : DateTime.now().year - 30;
   late List<Reminder> _reminders = _series?.reminders ?? [_defaultReminder];
   late final _initial = _fields;
+
+  DateTime _newStart() {
+    final time = widget.time;
+    return time == null ? _nextHourOn(widget.day) : _at(widget.day!, time);
+  }
 
   DateTime? get _openedStart => _series?.isAnniversary == true
       ? _series!.start

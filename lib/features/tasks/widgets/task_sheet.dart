@@ -10,19 +10,21 @@ import '../providers/tasks_provider.dart';
 Future<void> openTaskSheet(
   BuildContext context, {
   required DateTime day,
+  TimeOfDay? time,
   Task? task,
 }) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    builder: (_) => _TaskSheet(day: day, task: task),
+    builder: (_) => _TaskSheet(day: day, time: time, task: task),
   );
 }
 
 class _TaskSheet extends ConsumerStatefulWidget {
-  const _TaskSheet({required this.day, required this.task});
+  const _TaskSheet({required this.day, required this.time, required this.task});
 
   final DateTime day;
+  final TimeOfDay? time;
   final Task? task;
 
   @override
@@ -34,7 +36,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
   late DateTime _day = widget.task?.date ?? widget.day;
   late TimeOfDay? _time = switch (widget.task?.minute) {
     final int m => TimeOfDay(hour: m ~/ 60, minute: m % 60),
-    null => null,
+    null => widget.time,
   };
   late var _remind = widget.task?.remind ?? false;
 

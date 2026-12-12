@@ -90,6 +90,7 @@ class TaskRow extends StatelessWidget {
     required this.onToggle,
     required this.onEdit,
     required this.editLabel,
+    this.start,
     this.subtitle,
   });
 
@@ -98,12 +99,24 @@ class TaskRow extends StatelessWidget {
   final VoidCallback onToggle;
   final VoidCallback onEdit;
   final String editLabel;
+
+  /// Set among events, where the time stands in their column.
+  final TimeOfDay? start;
   final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+
+    final start = this.start;
+    final checkbox = Checkbox(
+      shape: const CircleBorder(),
+      value: done,
+      onChanged: (_) => onToggle(),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+    );
 
     final toggle = MergeSemantics(
       child: InkWell(
@@ -119,19 +132,33 @@ class TaskRow extends StatelessWidget {
             ),
             child: Row(
               children: [
-                SizedBox(
-                  width: leadWidth(context),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Checkbox(
-                      shape: const CircleBorder(),
-                      value: done,
-                      onChanged: (_) => onToggle(),
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      visualDensity: VisualDensity.compact,
+                if (start case final time?) ...[
+                  SizedBox(
+                    width: timeWidth(context),
+                    child: Text(
+                      timeLabel(context, time),
+                      style: text.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontFeatures: koloTabularFigures,
+                      ),
                     ),
                   ),
-                ),
+                  SizedBox(
+                    width: 24,
+                    child: OverflowBox(
+                      maxWidth: 32,
+                      maxHeight: 32,
+                      child: checkbox,
+                    ),
+                  ),
+                ] else
+                  SizedBox(
+                    width: leadWidth(context),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: checkbox,
+                    ),
+                  ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

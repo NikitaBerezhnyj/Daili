@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 
 import '../../../core/utils/format.dart';
@@ -9,30 +10,39 @@ import '../../../core/widgets/text_scale.dart';
 import '../../events/domain/event.dart';
 import '../../events/domain/occurrences.dart';
 import '../../events/screens/event_form_screen.dart';
+import '../../tasks/domain/task.dart';
+import '../../tasks/providers/tasks_provider.dart';
+import '../../tasks/widgets/task_sheet.dart';
 
 const _defaultStartHour = 7;
 
-/// The part of a timed occurrence that falls on the shown day.
+/// The part of an [Occurrence] or a timed [Task] that falls on the shown day.
 class _Placed {
-  _Placed(this.occurrence, this.start, this.end);
+  _Placed(this.item, this.start, this.end);
 
-  final Occurrence occurrence;
+  final Object item;
   final DateTime start;
   final DateTime end;
   int column = 0;
   int columns = 1;
 }
 
-// Greedy column packing: overlapping events share a cluster and split its width.
-List<_Placed> _place(List<Occurrence> events, DateTime day) {
+// Greedy column packing: overlapping items share a cluster and split its width.
+List<_Placed> _place(List<Occurrence> events, List<Task> tasks, DateTime day) {
   final dayStart = DateTime(day.year, day.month, day.day);
   final dayEnd = DateTime(day.year, day.month, day.day + 1);
+  // A task has a time but no length.
+  const short = Duration(minutes: 30);
   final placed = <_Placed>[];
   for (final o in events) {
     final start = o.start.isBefore(dayStart) ? dayStart : o.start;
     var end = o.end.isAfter(dayEnd) ? dayEnd : o.end;
-    if (!end.isAfter(start)) end = start.add(const Duration(minutes: 30));
+    if (!end.isAfter(start)) end = start.add(short);
     placed.add(_Placed(o, start, end));
+  }
+  for (final t in tasks) {
+    final start = DateTime(day.year, day.month, day.day, 0, t.minute!);
+    placed.add(_Placed(t, start, start.add(short)));
   }
   placed.sort((a, b) => a.start.compareTo(b.start));
 
@@ -73,21 +83,27 @@ class DayTimeline extends StatelessWidget {
     super.key,
     required this.day,
     required this.events,
+    required this.tasks,
     required this.colorOf,
     required this.now,
+    required this.onEmptyTap,
   });
 
   final DateTime day;
   final List<Occurrence> events;
+
+  /// The day's tasks that have a time.
+  final List<Task> tasks;
   final Color? Function(Event) colorOf;
   final DateTime? now;
+  final ValueChanged<TimeOfDay> onEmptyTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final hourHeight = scaled(context, 64);
-    final placed = _place(events, day);
+    final placed = _place(events, tasks, day);
     final startHour = placed.fold(
       _defaultStartHour,
       (h, p) => min(h, p.start.hour),
@@ -112,6 +128,22 @@ class DayTimeline extends StatelessWidget {
             return Stack(
               clipBehavior: Clip.none,
               children: [
+                // A shortcut to what the bottom action does, so no semantics of its own.
+                Positioned.fill(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    excludeFromSemantics: true,
+                    onTapUp: (d) => onEmptyTap(
+                      TimeOfDay(
+                        hour: min(
+                          23,
+                          startHour + d.localPosition.dy ~/ hourHeight,
+                        ),
+                        minute: 0,
+                      ),
+                    ),
+                  ),
+                ),
                 for (var h = 0; h < hours; h++) ...[
                   Positioned(
                     top: h * hourHeight - 8,
@@ -144,12 +176,16 @@ class DayTimeline extends StatelessWidget {
                     height: max(scaled(context, 28), y(p.end) - y(p.start) - 2),
                     left: lead + area / p.columns * p.column,
                     width: area / p.columns - 4,
-                    child: _Block(
-                      occurrence: p.occurrence,
-                      start: p.start,
-                      end: p.end,
-                      color: colorOf(p.occurrence.event),
-                    ),
+                    child: switch (p.item) {
+                      Occurrence o => _Block(
+                        occurrence: o,
+                        start: p.start,
+                        end: p.end,
+                        color: colorOf(o.event),
+                      ),
+                      Task t => _TaskBlock(t),
+                      _ => const SizedBox.shrink(),
+                    },
                   ),
                 if (now != null)
                   Positioned(
@@ -258,6 +294,55 @@ class _Block extends StatelessWidget {
                       ),
                     );
                   },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Outlined, unlike an event, and ticked off in place.
+class _TaskBlock extends ConsumerWidget {
+  const _TaskBlock(this.task);
+
+  final Task task;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+
+    return Material(
+      color: scheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: KoloRadius.mark,
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => openTaskSheet(context, day: task.date, task: task),
+        child: Row(
+          children: [
+            Checkbox(
+              shape: const CircleBorder(),
+              value: task.done,
+              onChanged: (_) => ref
+                  .read(tasksRepositoryProvider)
+                  .save(task.copyWith(done: !task.done)),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              visualDensity: VisualDensity.compact,
+            ),
+            Expanded(
+              child: Text(
+                task.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodyMedium?.copyWith(
+                  color: task.done ? scheme.onSurfaceVariant : null,
+                  decoration: task.done ? TextDecoration.lineThrough : null,
                 ),
               ),
             ),

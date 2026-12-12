@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 
 import 'package:kolo_app/kolo_app.dart';
 
+import '../../../core/utils/format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../events/screens/event_form_screen.dart';
 import '../../tasks/widgets/task_sheet.dart';
 
-Future<void> openAddSheet(BuildContext context, {required DateTime day}) async {
+/// [time] is the hour tapped on a day; an anniversary has no use for it.
+Future<void> openAddSheet(
+  BuildContext context, {
+  required DateTime day,
+  TimeOfDay? time,
+}) async {
   final l = AppLocalizations.of(context);
   final choice = await showModalBottomSheet<int>(
     context: context,
@@ -14,9 +20,15 @@ Future<void> openAddSheet(BuildContext context, {required DateTime day}) async {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (time != null)
+            Text(
+              '${dayLabel(context, day)} \u00b7 ${timeLabel(context, time)}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           for (final (i, icon, title, hint) in [
             (0, Icons.event_rounded, l.kindEvent, l.kindEventHint),
-            (1, Icons.cake_rounded, l.kindAnniversary, l.kindAnniversaryHint),
+            if (time == null)
+              (1, Icons.cake_rounded, l.kindAnniversary, l.kindAnniversaryHint),
             (2, Icons.check_box_rounded, l.kindTask, l.kindTaskHint),
           ])
             ListTile(
@@ -33,10 +45,10 @@ Future<void> openAddSheet(BuildContext context, {required DateTime day}) async {
   if (!context.mounted) return;
   switch (choice) {
     case 0:
-      await openEventForm(context, day: day);
+      await openEventForm(context, day: day, time: time);
     case 1:
       await openEventForm(context, kind: EventKind.anniversary, day: day);
     case 2:
-      await openTaskSheet(context, day: day);
+      await openTaskSheet(context, day: day, time: time);
   }
 }

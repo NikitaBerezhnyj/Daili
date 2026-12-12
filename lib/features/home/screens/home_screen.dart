@@ -7,12 +7,13 @@ import '../../../core/providers/calendar_provider.dart';
 import '../../../core/providers/today_provider.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/calendar_view.dart';
+import '../../../core/widgets/rows.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../events/domain/occurrences.dart';
 import '../../events/domain/upcoming.dart';
-import '../../events/widgets/occurrence_row.dart';
+import '../../tasks/widgets/task_sheet.dart';
 import '../../tasks/widgets/task_tile.dart';
 import '../widgets/add_action.dart';
+import '../widgets/agenda_rows.dart';
 import '../widgets/next_card.dart';
 import '../widgets/upcoming_row.dart';
 
@@ -113,31 +114,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   List<Widget> _todaySections(CalendarData data, DateTime today) {
     final l = AppLocalizations.of(context);
-    final events = occurrences(data.events, today, today);
+    final timed = agendaRows(data, today);
     final overdue = data.overdue(today);
-    final tasks = data.tasksOn(today);
+    final untimed = [
+      for (final t in data.tasksOn(today))
+        if (t.minute == null) t,
+    ];
     final title = '${l.today} \u00b7 ${dayLabel(context, today)}';
 
+    final plan = [
+      if (timed.isEmpty && untimed.isEmpty) ListTile(title: Text(l.freeDay)),
+      for (final t in untimed) TaskTile(t),
+      AddRow(
+        label: l.addTask,
+        onTap: () => openTaskSheet(context, day: today),
+      ),
+    ];
     final sections = <(String, List<Widget>)>[
-      if (events.isNotEmpty)
-        (
-          title,
-          [
-            for (final o in events)
-              OccurrenceRow(o, day: today, color: data.colorOf(o.event)),
-          ],
-        ),
+      if (timed.isNotEmpty) (title, timed) else (title, plan),
       if (overdue.isNotEmpty)
         (l.overdue, [for (final t in overdue) TaskTile(t, showDate: true)]),
-      if (tasks.isNotEmpty)
-        (
-          events.isEmpty ? title : l.dayPlan,
-          [for (final t in tasks) TaskTile(t)],
-        ),
+      if (timed.isNotEmpty) (l.dayPlan, plan),
     ];
-    if (events.isEmpty && tasks.isEmpty) {
-      sections.insert(0, (title, [ListTile(title: Text(l.freeDay))]));
-    }
 
     return [
       for (final (i, (title, rows)) in sections.indexed) ...[

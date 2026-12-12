@@ -8,10 +8,9 @@ import '../../../core/providers/calendar_provider.dart';
 import '../../../core/providers/today_provider.dart';
 import '../../../core/widgets/calendar_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../events/domain/occurrences.dart';
-import '../../events/widgets/occurrence_row.dart';
 import '../../tasks/widgets/task_tile.dart';
 import '../../home/widgets/add_action.dart';
+import '../../home/widgets/agenda_rows.dart';
 import '../widgets/month_grid.dart';
 
 class MonthScreen extends ConsumerStatefulWidget {
@@ -84,8 +83,11 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final side = koloSidePadding(MediaQuery.sizeOf(context).width);
-    final events = occurrences(data.events, _selected, _selected);
-    final tasks = data.tasksOn(_selected);
+    final timed = agendaRows(data, _selected);
+    final untimed = [
+      for (final t in data.tasksOn(_selected))
+        if (t.minute == null) t,
+    ];
     Widget padded(Widget child) => Padding(
       padding: EdgeInsets.symmetric(horizontal: side),
       child: child,
@@ -129,31 +131,19 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
             ],
           ),
         ),
-        if (events.isEmpty && tasks.isEmpty)
+        if (timed.isEmpty && untimed.isEmpty)
           padded(
             Text(
               l.nothingPlanned,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
           ),
-        if (events.isNotEmpty)
-          padded(
-            KoloSection(
-              children: [
-                for (final o in events)
-                  OccurrenceRow(
-                    o,
-                    day: _selected,
-                    color: data.colorOf(o.event),
-                  ),
-              ],
-            ),
-          ),
-        if (tasks.isNotEmpty)
+        if (timed.isNotEmpty) padded(KoloSection(children: timed)),
+        if (untimed.isNotEmpty)
           padded(
             KoloSection(
               title: l.dayPlan,
-              children: [for (final t in tasks) TaskTile(t)],
+              children: [for (final t in untimed) TaskTile(t)],
             ),
           ),
       ],
