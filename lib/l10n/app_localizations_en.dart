@@ -19,9 +19,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navDay => 'Day';
 
   @override
-  String get search => 'Search';
-
-  @override
   String get add => 'Add';
 
   @override
@@ -86,30 +83,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get today => 'Today';
 
   @override
-  String eventsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count events',
-      one: '$count event',
-      zero: 'no events',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String tasksCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tasks',
-      one: '$count task',
-      zero: 'no tasks',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get dayPlan => 'Day plan';
 
   @override
@@ -124,9 +97,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emptyBody =>
       'Add a birthday, an anniversary or a deadline, and Daili will remind you ahead of time.';
-
-  @override
-  String get addFirstDate => 'Add a date';
 
   @override
   String get tomorrow => 'Tomorrow';

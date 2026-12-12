@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../app/ui.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:kolo_app/kolo_app.dart';
+
+import '../../../core/utils/format.dart';
+import '../../../l10n/app_localizations.dart';
 
 Future<void> openTaskSheet(BuildContext context, {required DateTime day}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    showDragHandle: true,
     builder: (_) => _TaskSheet(day: day),
   );
 }
@@ -62,25 +63,25 @@ class _TaskSheetState extends State<_TaskSheet> {
     final time = _time;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(KoloSpace.md, 0, KoloSpace.md, KoloSpace.md + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l.newTask, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 8),
+          const SizedBox(height: KoloSpace.sm),
           TextField(
             controller: _title,
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _title.text.trim().isEmpty ? null : _add(),
-            decoration: InputDecoration(hintText: l.taskHint, border: InputBorder.none),
+            decoration: InputDecoration(hintText: l.taskHint),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: KoloSpace.sm),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: KoloSpace.sm,
+            runSpacing: KoloSpace.sm,
             children: [
               ActionChip(
                 avatar: const Icon(Icons.calendar_today_rounded),
@@ -92,7 +93,7 @@ class _TaskSheetState extends State<_TaskSheet> {
               else ...[
                 InputChip(
                   avatar: const Icon(Icons.schedule_rounded),
-                  label: Text(timeLabel(context, time), style: const TextStyle(fontFeatures: tabular)),
+                  label: Text(timeLabel(context, time), style: const TextStyle(fontFeatures: koloTabularFigures)),
                   onPressed: _pickTime,
                   deleteButtonTooltipMessage: l.removeTime,
                   onDeleted: () => setState(() {
@@ -109,12 +110,12 @@ class _TaskSheetState extends State<_TaskSheet> {
               ],
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: KoloSpace.md),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               TextButton(onPressed: () => Navigator.pop(context), child: Text(MaterialLocalizations.of(context).cancelButtonLabel)),
-              const SizedBox(width: 8),
+              const SizedBox(width: KoloSpace.sm),
               FilledButton(onPressed: _title.text.trim().isEmpty ? null : _add, child: Text(l.add)),
             ],
           ),

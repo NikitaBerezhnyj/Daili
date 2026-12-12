@@ -1,101 +1,15 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:kolo_app/kolo_app.dart';
 
-import '../../app/ui.dart';
-import '../../demo/demo_calendar.dart';
-import '../../l10n/app_localizations.dart';
-import '../event_form/event_form_screen.dart';
-import '../tasks/task_sheet.dart';
+import '../../../core/utils/format.dart';
+import '../../../core/widgets/category_color.dart';
+import '../../../core/widgets/text_scale.dart';
+import '../../../demo/demo_calendar.dart';
+import '../../events/screens/event_form_screen.dart';
 
 const _defaultStartHour = 7;
-
-class DayScreen extends StatefulWidget {
-  const DayScreen({super.key, required this.calendar, required this.day, required this.onDayChanged});
-
-  final DemoCalendar calendar;
-  final DateTime day;
-  final ValueChanged<DateTime> onDayChanged;
-
-  @override
-  State<DayScreen> createState() => _DayScreenState();
-}
-
-class _DayScreenState extends State<DayScreen> {
-  late final DateTime _today = DateUtils.dateOnly(DateTime.now());
-
-  void _shift(int delta) => widget.onDayChanged(DateUtils.addDaysToDate(widget.day, delta));
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final day = widget.day;
-    final events = widget.calendar.eventsOn(day);
-    final allDay = events.where((e) => e.allDay).toList();
-    final timed = events.where((e) => !e.allDay).toList();
-    final tasks = widget.calendar.tasksOn(day);
-    final isToday = DateUtils.isSameDay(day, _today);
-    final offset = day.difference(_today).inDays;
-
-    return GestureDetector(
-      onHorizontalDragEnd: (d) {
-        final v = d.primaryVelocity ?? 0;
-        if (v.abs() > 300) _shift(v < 0 ? 1 : -1);
-      },
-      child: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(capitalized(DateFormat('EEEE, d MMMM', localeTag(context)).format(day))),
-                Text(
-                  switch (offset) {
-                    0 => l.today,
-                    1 => l.tomorrow,
-                    _ => DateFormat.y(localeTag(context)).format(day),
-                  },
-                  style: text.bodySmall?.copyWith(color: isToday ? scheme.primary : scheme.onSurfaceVariant),
-                ),
-              ],
-            ),
-            actions: [
-              if (!isToday) IconButton(tooltip: l.today, onPressed: () => widget.onDayChanged(_today), icon: const Icon(Icons.today_rounded)),
-              IconButton(tooltip: l.previousDay, onPressed: () => _shift(-1), icon: const Icon(Icons.chevron_left_rounded)),
-              IconButton(tooltip: l.nextDay, onPressed: () => _shift(1), icon: const Icon(Icons.chevron_right_rounded)),
-            ],
-          ),
-          SliverList.list(children: [
-            if (allDay.isNotEmpty) ...[
-              SubHeader(l.allDay),
-              for (final e in allDay)
-                EventRow(
-                  title: e.title,
-                  subtitle: e.years != null
-                      ? l.turns(l.yearsCount(e.years!))
-                      : e.isMultiDay
-                          ? l.tripDay(day.difference(e.firstDay).inDays + 1, e.lastDay.difference(e.firstDay).inDays + 1)
-                          : null,
-                  stripe: stripeColor(context, e.category?.color),
-                  onTap: () => openEventForm(context, event: e),
-                ),
-            ],
-            SubHeader(l.dayPlan),
-            for (final t in tasks) TaskRow(title: t.title, done: t.done, onToggle: () => setState(() => t.done = !t.done)),
-            AddRow(label: l.addTask, onTap: () => openTaskSheet(context, day: day)),
-            SubHeader(l.schedule),
-          ]),
-          SliverToBoxAdapter(child: _Timeline(day: day, events: timed, now: isToday ? DateTime.now() : null)),
-          const SliverToBoxAdapter(child: SizedBox(height: 96)),
-        ],
-      ),
-    );
-  }
-}
 
 class _Placed {
   _Placed(this.event, this.column);
@@ -143,8 +57,8 @@ List<_Placed> _place(List<DemoEvent> events) {
   return placed;
 }
 
-class _Timeline extends StatelessWidget {
-  const _Timeline({required this.day, required this.events, required this.now});
+class DayTimeline extends StatelessWidget {
+  const DayTimeline({super.key, required this.day, required this.events, required this.now});
 
   final DateTime day;
   final List<DemoEvent> events;
@@ -162,7 +76,7 @@ class _Timeline extends StatelessWidget {
     final now = this.now;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.only(top: KoloSpace.sm),
       child: SizedBox(
         height: hours * hourHeight,
         child: LayoutBuilder(
@@ -178,7 +92,7 @@ class _Timeline extends StatelessWidget {
                     width: timeWidth(context),
                     child: Text(
                       timeLabel(context, TimeOfDay(hour: startHour + h, minute: 0)),
-                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: tabular),
+                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: koloTabularFigures),
                     ),
                   ),
                   Positioned(
@@ -234,7 +148,7 @@ class _Block extends StatelessWidget {
 
     return Material(
       color: scheme.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: KoloRadius.mark,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => openEventForm(context, event: event),
@@ -244,14 +158,14 @@ class _Block extends StatelessWidget {
             Container(width: 4, color: stripeColor(context, event.category?.color)),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                padding: const EdgeInsets.symmetric(horizontal: KoloSpace.sm),
                 child: LayoutBuilder(
                   builder: (context, box) {
                     final details = Text(
                       [range, ?event.place].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: tabular),
+                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: koloTabularFigures),
                     );
                     final titleLines = max(1, ((box.maxHeight - scaled(context, 28)) / scaled(context, 20)).floor());
                     final title = Text(event.title, maxLines: titleLines, overflow: TextOverflow.ellipsis, style: text.bodyMedium);
@@ -259,7 +173,7 @@ class _Block extends StatelessWidget {
                       return Align(alignment: AlignmentDirectional.centerStart, child: title);
                     }
                     return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      padding: const EdgeInsets.symmetric(vertical: KoloSpace.xs),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [title, details]),
                     );
                   },

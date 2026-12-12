@@ -120,12 +120,6 @@ abstract class AppLocalizations {
   /// **'Day'**
   String get navDay;
 
-  /// No description provided for @search.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get search;
-
   /// No description provided for @add.
   ///
   /// In en, this message translates to:
@@ -180,18 +174,6 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get today;
 
-  /// No description provided for @eventsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{no events} one{{count} event} other{{count} events}}'**
-  String eventsCount(int count);
-
-  /// No description provided for @tasksCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{no tasks} one{{count} task} other{{count} tasks}}'**
-  String tasksCount(int count);
-
   /// No description provided for @dayPlan.
   ///
   /// In en, this message translates to:
@@ -221,12 +203,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a birthday, an anniversary or a deadline, and Daili will remind you ahead of time.'**
   String get emptyBody;
-
-  /// No description provided for @addFirstDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a date'**
-  String get addFirstDate;
 
   /// No description provided for @tomorrow.
   ///

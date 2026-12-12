@@ -19,9 +19,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get navDay => 'День';
 
   @override
-  String get search => 'Пошук';
-
-  @override
   String get add => 'Додати';
 
   @override
@@ -94,34 +91,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get today => 'Сьогодні';
 
   @override
-  String eventsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count події',
-      many: '$count подій',
-      few: '$count події',
-      one: '$count подія',
-      zero: 'без подій',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String tasksCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count завдання',
-      many: '$count завдань',
-      few: '$count завдання',
-      one: '$count завдання',
-      zero: 'без завдань',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get dayPlan => 'План дня';
 
   @override
@@ -136,9 +105,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get emptyBody =>
       'Додай день народження, річницю чи дедлайн — і Daili нагадає заздалегідь.';
-
-  @override
-  String get addFirstDate => 'Додати дату';
 
   @override
   String get tomorrow => 'Завтра';

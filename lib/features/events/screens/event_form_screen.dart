@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:kolo_app/kolo_app.dart';
 
-import '../../app/ui.dart';
-import '../../demo/demo_calendar.dart';
-import '../../l10n/app_localizations.dart';
+import '../../../core/utils/dates.dart';
+import '../../../core/utils/format.dart';
+import '../../../core/widgets/category_color.dart';
+import '../../../demo/demo_calendar.dart';
+import '../../../l10n/app_localizations.dart';
 
 enum EventKind { event, anniversary }
 
@@ -123,9 +126,9 @@ class _EventFormScreenState extends State<EventFormScreen> {
         _birthYear = picked.year;
         _startDate = picked;
       } else {
-        final length = _endDate.difference(_startDate);
+        final length = daysBetween(_startDate, _endDate);
         _startDate = picked;
-        _endDate = picked.add(length);
+        _endDate = addDays(picked, length);
       }
     });
   }
@@ -140,7 +143,6 @@ class _EventFormScreenState extends State<EventFormScreen> {
     final l = AppLocalizations.of(context);
     final picked = await showModalBottomSheet<Repeat>(
       context: context,
-      showDragHandle: true,
       builder: (context) => SafeArea(
         child: RadioGroup<Repeat>(
           groupValue: _repeat,
@@ -169,7 +171,6 @@ class _EventFormScreenState extends State<EventFormScreen> {
     final presets = (_effectiveAllDay ? _Reminder.allDayPresets : _Reminder.timedPresets).where((r) => !_reminders.contains(r));
     final picked = await showModalBottomSheet<_Reminder>(
       context: context,
-      showDragHandle: true,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -227,154 +228,171 @@ class _EventFormScreenState extends State<EventFormScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final tag = localeTag(context);
     final isNew = widget.event == null;
     final title = !isNew ? l.editEvent : (_isAnniversary ? l.newAnniversary : l.newEvent);
 
+    const gap = SizedBox(height: KoloSpace.md);
+    final accent = context.koloColors.accent;
+
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.close_rounded),
-        ),
-        title: Text(title),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: TextButton(onPressed: _save, child: Text(l.save)),
-          ),
-        ],
-      ),
+      appBar: KoloAppBar(title: title),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 32),
+        padding: EdgeInsets.symmetric(
+          horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+          vertical: KoloSpace.sm,
+        ),
         children: [
-          if (isNew)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              child: SegmentedButton<EventKind>(
-                segments: [
-                  ButtonSegment(value: EventKind.event, label: Text(l.kindEvent), icon: const Icon(Icons.event_rounded)),
-                  ButtonSegment(value: EventKind.anniversary, label: Text(l.kindAnniversary), icon: const Icon(Icons.cake_rounded)),
-                ],
-                selected: {_kind},
-                onSelectionChanged: (s) => _setKind(s.first),
-              ),
+          if (isNew) ...[
+            SegmentedButton<EventKind>(
+              segments: [
+                ButtonSegment(value: EventKind.event, label: Text(l.kindEvent), icon: const Icon(Icons.event_rounded)),
+                ButtonSegment(
+                  value: EventKind.anniversary,
+                  label: Text(l.kindAnniversary),
+                  icon: const Icon(Icons.cake_rounded),
+                ),
+              ],
+              selected: {_kind},
+              onSelectionChanged: (s) => _setKind(s.first),
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: TextField(
-              controller: _title,
-              autofocus: isNew,
-              textCapitalization: TextCapitalization.sentences,
-              style: text.headlineSmall,
-              decoration: InputDecoration(hintText: l.titleHint, border: InputBorder.none),
-            ),
+            gap,
+          ],
+          TextField(
+            controller: _title,
+            autofocus: isNew,
+            textCapitalization: TextCapitalization.sentences,
+            style: text.titleLarge,
+            decoration: InputDecoration(labelText: l.titleHint),
           ),
-          if (_isAnniversary) ...[
-            ListTile(
-              leading: const Icon(Icons.calendar_today_rounded),
-              title: Text(DateFormat(_yearKnown ? 'd MMMM y' : 'd MMMM', tag).format(_yearKnown ? DateTime(_birthYear, _startDate.month, _startDate.day) : _startDate)),
-              subtitle: _yearKnown ? Text(l.willTurn(l.yearsCount(_upcomingAge()))) : null,
-              onTap: () => _pickDate(end: false),
-            ),
-            SwitchListTile(
-              secondary: const Icon(Icons.numbers_rounded),
-              title: Text(l.yearKnown),
-              value: _yearKnown,
-              onChanged: (v) => setState(() => _yearKnown = v),
-            ),
-          ] else ...[
-            SwitchListTile(
-              secondary: const Icon(Icons.schedule_rounded),
-              title: Text(l.allDay),
-              value: _allDay,
-              onChanged: _setAllDay,
-            ),
-            _DateTimeRow(
-              label: l.starts,
-              date: dayLabel(context, _startDate),
-              time: _allDay ? null : timeLabel(context, _startTime),
-              onDate: () => _pickDate(end: false),
-              onTime: () => _pickTime(end: false),
-            ),
-            _DateTimeRow(
-              label: l.ends,
-              date: dayLabel(context, _endDate),
-              time: _allDay ? null : timeLabel(context, _endTime),
-              onDate: () => _pickDate(end: true),
-              onTime: () => _pickTime(end: true),
-            ),
-            ListTile(
-              leading: const Icon(Icons.repeat_rounded),
-              title: Text(_repeatLabel(context, _repeat)),
-              onTap: _pickRepeat,
+          gap,
+          KoloSection(
+            children: [
+              if (_isAnniversary) ...[
+                ListTile(
+                  leading: const Icon(Icons.calendar_today_rounded),
+                  title: Text(
+                    DateFormat(_yearKnown ? 'd MMMM y' : 'd MMMM', tag).format(
+                      _yearKnown ? DateTime(_birthYear, _startDate.month, _startDate.day) : _startDate,
+                    ),
+                  ),
+                  subtitle: _yearKnown ? Text(l.willTurn(l.yearsCount(_upcomingAge()))) : null,
+                  onTap: () => _pickDate(end: false),
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.numbers_rounded),
+                  title: Text(l.yearKnown),
+                  value: _yearKnown,
+                  onChanged: (v) => setState(() => _yearKnown = v),
+                ),
+              ] else ...[
+                SwitchListTile(
+                  secondary: const Icon(Icons.schedule_rounded),
+                  title: Text(l.allDay),
+                  value: _allDay,
+                  onChanged: _setAllDay,
+                ),
+                _DateTimeRow(
+                  label: l.starts,
+                  date: dayLabel(context, _startDate),
+                  time: _allDay ? null : timeLabel(context, _startTime),
+                  onDate: () => _pickDate(end: false),
+                  onTime: () => _pickTime(end: false),
+                ),
+                _DateTimeRow(
+                  label: l.ends,
+                  date: dayLabel(context, _endDate),
+                  time: _allDay ? null : timeLabel(context, _endTime),
+                  onDate: () => _pickDate(end: true),
+                  onTime: () => _pickTime(end: true),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.repeat_rounded),
+                  title: Text(_repeatLabel(context, _repeat)),
+                  onTap: _pickRepeat,
+                ),
+              ],
+            ],
+          ),
+          gap,
+          KoloSection(
+            title: l.reminders,
+            children: [
+              for (final r in _reminders)
+                ListTile(
+                  leading: const Icon(Icons.notifications_none_rounded),
+                  title: Text(r.label(context)),
+                  trailing: IconButton(
+                    tooltip: l.removeReminder,
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () => setState(() => _reminders = [..._reminders]..remove(r)),
+                  ),
+                ),
+              ListTile(
+                leading: Icon(Icons.add_rounded, color: accent),
+                title: Text(l.addReminder, style: text.labelLarge?.copyWith(color: accent)),
+                onTap: _addReminder,
+              ),
+            ],
+          ),
+          gap,
+          KoloSection(
+            children: [
+              SwitchListTile(
+                secondary: Icon(
+                  _tracked ? Icons.star_rounded : Icons.star_border_rounded,
+                  color: _tracked ? accent : null,
+                ),
+                title: Text(l.track),
+                subtitle: Text(l.trackHint),
+                value: _tracked,
+                onChanged: (v) => setState(() => _tracked = v),
+              ),
+            ],
+          ),
+          gap,
+          KoloSection(
+            title: l.category,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(KoloSpace.md),
+                child: Wrap(
+                  spacing: KoloSpace.sm,
+                  runSpacing: KoloSpace.sm,
+                  children: [
+                    for (final c in [null, ...demoCategories])
+                      ChoiceChip(
+                        avatar: c == null
+                            ? null
+                            : CircleAvatar(backgroundColor: categoryScheme(context, c.color).primary),
+                        label: Text(c?.name ?? l.noCategory),
+                        selected: _category == c,
+                        onSelected: (_) => setState(() => _category = c),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (!_isAnniversary) ...[
+            gap,
+            TextField(
+              controller: _place,
+              decoration: InputDecoration(labelText: l.place, prefixIcon: const Icon(Icons.place_rounded)),
             ),
           ],
-          const SizedBox(height: 8),
-          SubHeader(l.reminders),
-          for (final r in _reminders)
-            ListTile(
-              leading: const Icon(Icons.notifications_none_rounded),
-              title: Text(r.label(context)),
-              trailing: IconButton(
-                tooltip: l.removeReminder,
-                icon: const Icon(Icons.close_rounded),
-                onPressed: () => setState(() => _reminders = [..._reminders]..remove(r)),
-              ),
-            ),
-          ListTile(
-            leading: Icon(Icons.add_rounded, color: scheme.primary),
-            title: Text(l.addReminder, style: text.labelLarge?.copyWith(color: scheme.primary)),
-            onTap: _addReminder,
-          ),
-          SwitchListTile(
-            secondary: Icon(_tracked ? Icons.star_rounded : Icons.star_border_rounded, color: _tracked ? scheme.primary : null),
-            title: Text(l.track),
-            subtitle: Text(l.trackHint),
-            value: _tracked,
-            onChanged: (v) => setState(() => _tracked = v),
-          ),
-          const SizedBox(height: 8),
-          SubHeader(l.category),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final c in [null, ...demoCategories])
-                  ChoiceChip(
-                    avatar: c == null ? null : CircleAvatar(backgroundColor: categoryScheme(context, c.color).primary),
-                    label: Text(c?.name ?? l.noCategory),
-                    selected: _category == c,
-                    onSelected: (_) => setState(() => _category = c),
-                  ),
-              ],
-            ),
-          ),
-          if (!_isAnniversary)
-            ListTile(
-              leading: const Icon(Icons.place_rounded),
-              title: TextField(
-                controller: _place,
-                decoration: InputDecoration(hintText: l.place, border: InputBorder.none),
-              ),
-            ),
-          ListTile(
-            leading: const Icon(Icons.notes_rounded),
-            title: TextField(
-              controller: _notes,
-              minLines: 1,
-              maxLines: 8,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(hintText: l.notes, border: InputBorder.none),
-            ),
+          gap,
+          TextField(
+            controller: _notes,
+            minLines: 1,
+            maxLines: 8,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(labelText: l.notes, prefixIcon: const Icon(Icons.notes_rounded)),
           ),
         ],
       ),
+      bottomNavigationBar: KoloBottomAction(label: l.save, onPressed: _save),
     );
   }
 
@@ -397,14 +415,14 @@ class _DateTimeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyLarge?.copyWith(fontFeatures: tabular);
+    final style = Theme.of(context).textTheme.bodyLarge?.copyWith(fontFeatures: koloTabularFigures);
     return ListTile(
       leading: const SizedBox(width: 24),
       title: Text(label, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
       subtitle: Row(
         children: [
           Expanded(child: _Target(onTap: onDate, child: Text(date, style: style))),
-          if (time != null) _Target(onTap: onTime, padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(time!, style: style)),
+          if (time != null) _Target(onTap: onTime, padding: const EdgeInsets.symmetric(horizontal: KoloSpace.md), child: Text(time!, style: style)),
         ],
       ),
     );
@@ -422,7 +440,7 @@ class _Target extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: KoloRadius.mark,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: Padding(padding: padding, child: Align(alignment: AlignmentDirectional.centerStart, widthFactor: 1, child: child)),

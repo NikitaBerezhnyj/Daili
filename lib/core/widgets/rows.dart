@@ -1,62 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:kolo_app/kolo_app.dart';
 
-const tabular = [FontFeature.tabularFigures()];
-
-// Android scales font sizes non-linearly, so widths follow the factor applied to body text, not scale(width).
-double scaled(BuildContext context, double width) => width * MediaQuery.textScalerOf(context).scale(14) / 14;
-
-// Events and tasks share one text keyline: time column + gap + category stripe + gap.
-double timeWidth(BuildContext context) => scaled(context, 44);
-double leadWidth(BuildContext context) => timeWidth(context) + 24;
-
-String localeTag(BuildContext context) => Localizations.localeOf(context).toLanguageTag();
-
-String dayLabel(BuildContext context, DateTime date) => DateFormat('EEE, d MMMM', localeTag(context)).format(date);
-
-String timeLabel(BuildContext context, TimeOfDay time) => MaterialLocalizations.of(context)
-    .formatTimeOfDay(time, alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context));
-
-String capitalized(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
-
-final _categorySchemes = <(Color, Brightness), ColorScheme>{};
-
-// Category colors are user data; deriving a scheme from each keeps them in tune with light and dark themes.
-ColorScheme categoryScheme(BuildContext context, Color seed) {
-  final brightness = Theme.of(context).brightness;
-  return _categorySchemes.putIfAbsent(
-    (seed, brightness),
-    () => ColorScheme.fromSeed(seedColor: seed, brightness: brightness),
-  );
-}
-
-Color stripeColor(BuildContext context, Color? category) =>
-    category == null ? Theme.of(context).colorScheme.outline : categoryScheme(context, category).primary;
-
-class SubHeader extends StatelessWidget {
-  const SubHeader(this.label, {super.key, this.trailing});
-
-  final String label;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-            ),
-          ),
-          ?trailing,
-        ],
-      ),
-    );
-  }
-}
+import '../utils/format.dart';
+import 'text_scale.dart';
 
 class EventRow extends StatelessWidget {
   const EventRow({super.key, required this.title, required this.stripe, this.start, this.subtitle, this.onTap});
@@ -76,7 +22,7 @@ class EventRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: KoloSpace.md, vertical: KoloSpace.sm),
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -85,9 +31,12 @@ class EventRow extends StatelessWidget {
                 width: timeWidth(context),
                 child: start == null
                     ? null
-                    : Text(timeLabel(context, start), style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: tabular)),
+                    : Text(
+                        timeLabel(context, start),
+                        style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: koloTabularFigures),
+                      ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: KoloSpace.sm),
               Container(width: 4, decoration: BoxDecoration(color: stripe, borderRadius: BorderRadius.circular(2))),
               const SizedBox(width: 12),
               Expanded(
@@ -96,7 +45,10 @@ class EventRow extends StatelessWidget {
                   children: [
                     Text(title, style: text.bodyLarge),
                     if (subtitle != null)
-                      Text(subtitle!, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: tabular)),
+                      Text(
+                        subtitle!,
+                        style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: koloTabularFigures),
+                      ),
                   ],
                 ),
               ),
@@ -127,7 +79,7 @@ class TaskRow extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: KoloSpace.md, vertical: KoloSpace.xs),
             child: Row(
               children: [
                 SizedBox(
@@ -135,6 +87,7 @@ class TaskRow extends StatelessWidget {
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: Checkbox(
+                      shape: const CircleBorder(),
                       value: done,
                       onChanged: (_) => onToggle(),
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -174,19 +127,19 @@ class AddRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.primary;
+    final color = context.koloColors.accent;
     return InkWell(
       onTap: onTap,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: KoloSpace.md),
           child: Row(
             children: [
-              SizedBox(width: leadWidth(context), child: Align(alignment: AlignmentDirectional.centerStart, child: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 4),
-                child: Icon(Icons.add_rounded, color: color),
-              ))),
+              SizedBox(
+                width: leadWidth(context),
+                child: Align(alignment: AlignmentDirectional.centerStart, child: Icon(Icons.add_rounded, color: color)),
+              ),
               Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color)),
             ],
           ),

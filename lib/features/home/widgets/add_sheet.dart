@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../event_form/event_form_screen.dart';
-import 'task_sheet.dart';
+import 'package:kolo_app/kolo_app.dart';
+
+import '../../../l10n/app_localizations.dart';
+import '../../events/screens/event_form_screen.dart';
+import '../../tasks/widgets/task_sheet.dart';
 
 Future<void> openAddSheet(BuildContext context, {required DateTime day}) async {
   final l = AppLocalizations.of(context);
   final choice = await showModalBottomSheet<int>(
     context: context,
-    showDragHandle: true,
     builder: (context) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -24,7 +25,7 @@ Future<void> openAddSheet(BuildContext context, {required DateTime day}) async {
               subtitle: Text(hint),
               onTap: () => Navigator.pop(context, i),
             ),
-          const SizedBox(height: 8),
+          const SizedBox(height: KoloSpace.sm),
         ],
       ),
     ),
