@@ -43,6 +43,8 @@ List<Event> changeSeries(
           ),
         ),
       ];
+    case SeriesScope.all when edited.rule == null:
+      return [edited.copyWith(id: () => series.id, overrides: const [])];
     case SeriesScope.following || SeriesScope.all:
       final delta = daysBetween(occurrence.date, edited.start);
       final first = addDays(series.start, delta);

@@ -105,6 +105,12 @@ void main() {
     ]);
   });
 
+  test('all, with the repeat turned off: one event on the opened date', () {
+    final third = on(gym(), DateTime(2027, 1, 15));
+    final once = Event(id: 1, title: 'Gym', start: third.start, end: third.end);
+    expect(january(changeSeries(third, once, SeriesScope.all)), ['15 18 Gym']);
+  });
+
   test('deleting one, the following or all of a series', () {
     final second = on(gym(), DateTime(2027, 1, 8));
     expect(january([deleteFromSeries(second, SeriesScope.one)]), [

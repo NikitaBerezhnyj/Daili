@@ -6,6 +6,12 @@ enum Frequency { daily, weekly, monthly, yearly }
 /// The [week]th [weekday] of a month; week -1 is the last one.
 typedef MonthPosition = ({int week, int weekday});
 
+/// Where [date] stands in its month. A fifth week only ever counts as the last.
+MonthPosition monthPosition(DateTime date) {
+  final week = (date.day - 1) ~/ 7 + 1;
+  return (week: week > 4 ? -1 : week, weekday: date.weekday);
+}
+
 const _weekdayCodes = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
 
 class RecurrenceRule {
@@ -75,6 +81,25 @@ class RecurrenceRule {
       if (last != null)
         'UNTIL=${last.year}${'${last.month}'.padLeft(2, '0')}${'${last.day}'.padLeft(2, '0')}',
     ].join(';');
+  }
+
+  /// The rule for a series whose start moved from [from] to [to].
+  RecurrenceRule movedWith(DateTime from, DateTime to) {
+    final at = position;
+    return RecurrenceRule(
+      frequency,
+      interval: interval,
+      weekdays: weekdays.length == 1 && weekdays.first == from.weekday
+          ? {to.weekday}
+          : weekdays,
+      position: at == null
+          ? null
+          : at.week == -1
+          ? (week: -1, weekday: to.weekday)
+          : monthPosition(to),
+      count: count,
+      until: until,
+    );
   }
 
   /// The same rule with another end.

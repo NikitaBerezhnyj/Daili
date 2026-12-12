@@ -106,6 +106,30 @@ void main() {
     );
   });
 
+  test('a rule made for the start day moves with it', () {
+    // Friday 8 January 2027 to the last Sunday of the month, the 31st.
+    final from = DateTime(2027, 1, 8);
+    final to = DateTime(2027, 1, 31);
+    expect(
+      const RecurrenceRule(
+        Frequency.weekly,
+        weekdays: {DateTime.friday},
+      ).movedWith(from, to),
+      const RecurrenceRule(Frequency.weekly, weekdays: {DateTime.sunday}),
+    );
+    expect(monthPosition(from), (week: 2, weekday: DateTime.friday));
+    expect(
+      const RecurrenceRule(
+        Frequency.monthly,
+        position: (week: 2, weekday: DateTime.friday),
+      ).movedWith(from, to),
+      const RecurrenceRule(
+        Frequency.monthly,
+        position: (week: -1, weekday: DateTime.sunday),
+      ),
+    );
+  });
+
   test('a rule is kept as an iCal RRULE', () {
     final rules = {
       'FREQ=YEARLY': const RecurrenceRule(Frequency.yearly),
