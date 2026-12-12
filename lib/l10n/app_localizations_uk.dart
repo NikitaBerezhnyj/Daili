@@ -500,4 +500,24 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get everyYear => 'Щороку';
+
+  @override
+  String get reminderCustom => 'Своє…';
+
+  @override
+  String get editReminder => 'Нагадування';
+
+  @override
+  String get reminderAmount => 'Скільки';
+
+  @override
+  String get unitMinutes => 'Хвилини';
+
+  @override
+  String get unitHours => 'Години';
+
+  @override
+  String remindHoursMinutes(int hours, int minutes) {
+    return 'За $hours год $minutes хв';
+  }
 }

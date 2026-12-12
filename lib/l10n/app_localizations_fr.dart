@@ -445,4 +445,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get everyYear => 'Chaque année';
+
+  @override
+  String get reminderCustom => 'Personnalisé…';
+
+  @override
+  String get editReminder => 'Rappel';
+
+  @override
+  String get reminderAmount => 'Combien';
+
+  @override
+  String get unitMinutes => 'Minutes';
+
+  @override
+  String get unitHours => 'Heures';
+
+  @override
+  String remindHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min avant';
+  }
 }

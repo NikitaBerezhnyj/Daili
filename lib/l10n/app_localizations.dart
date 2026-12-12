@@ -749,6 +749,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every year'**
   String get everyYear;
+
+  /// No description provided for @reminderCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom…'**
+  String get reminderCustom;
+
+  /// No description provided for @editReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get editReminder;
+
+  /// No description provided for @reminderAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get reminderAmount;
+
+  /// No description provided for @unitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get unitMinutes;
+
+  /// No description provided for @unitHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get unitHours;
+
+  /// No description provided for @remindHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min before'**
+  String remindHoursMinutes(int hours, int minutes);
 }
 
 class _AppLocalizationsDelegate

@@ -15,7 +15,8 @@ String reminderLabel(BuildContext context, Reminder reminder) {
   }
   final minutes = reminder.minutes;
   if (minutes == 0) return l.remindAtStart;
+  if (minutes < 60) return l.remindMinutes(minutes);
   return minutes % 60 == 0
       ? l.remindHours(minutes ~/ 60)
-      : l.remindMinutes(minutes);
+      : l.remindHoursMinutes(minutes ~/ 60, minutes % 60);
 }

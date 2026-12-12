@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../categories/providers/categories_provider.dart';
 import '../../reminders/domain/reminder.dart';
 import '../../reminders/widgets/reminder_label.dart';
+import '../../reminders/widgets/reminder_sheet.dart';
 import '../domain/event.dart';
 import '../domain/occurrences.dart';
 import '../domain/series_change.dart';
@@ -295,25 +296,54 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   }
 
   Future<void> _addReminder() async {
+    final l = AppLocalizations.of(context);
     final presets = (_effectiveAllDay ? _allDayReminders : _timedReminders)
         .where((r) => !_reminders.contains(r));
-    final picked = await showModalBottomSheet<Reminder>(
+    // The record tells "my own" apart from a dismissed sheet.
+    final picked = await showModalBottomSheet<(Reminder?,)>(
       context: context,
+      isScrollControlled: true,
       builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final r in presets)
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final r in presets)
+                ListTile(
+                  leading: const Icon(Icons.notifications_none_rounded),
+                  title: Text(reminderLabel(context, r)),
+                  onTap: () => Navigator.pop(context, (r,)),
+                ),
               ListTile(
-                leading: const Icon(Icons.notifications_none_rounded),
-                title: Text(reminderLabel(context, r)),
-                onTap: () => Navigator.pop(context, r),
+                leading: const Icon(Icons.tune_rounded),
+                title: Text(l.reminderCustom),
+                onTap: () => Navigator.pop(context, (null,)),
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );
-    if (picked != null) setState(() => _reminders = [..._reminders, picked]);
+    if (picked == null || !mounted) return;
+    final reminder =
+        picked.$1 ?? await openReminderSheet(context, allDay: _effectiveAllDay);
+    if (reminder != null && !_reminders.contains(reminder)) {
+      setState(() => _reminders = [..._reminders, reminder]);
+    }
+  }
+
+  Future<void> _editReminder(Reminder old) async {
+    final edited = await openReminderSheet(
+      context,
+      allDay: _effectiveAllDay,
+      initial: old,
+    );
+    if (edited == null) return;
+    setState(
+      () =>
+          _reminders = {for (final r in _reminders) r == old ? edited : r}
+              .toList(),
+    );
   }
 
   Event _event() {
@@ -556,6 +586,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                   ListTile(
                     leading: const Icon(Icons.notifications_none_rounded),
                     title: Text(reminderLabel(context, r)),
+                    onTap: () => _editReminder(r),
                     trailing: IconButton(
                       tooltip: l.removeReminder,
                       icon: const Icon(Icons.close_rounded),

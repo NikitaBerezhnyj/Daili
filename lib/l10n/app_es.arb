@@ -107,5 +107,11 @@
   "scopeOne": "Solo este",
   "everyWeek": "Cada semana",
   "everyMonth": "Cada mes",
-  "everyYear": "Cada año"
+  "everyYear": "Cada año",
+  "reminderCustom": "Personalizado…",
+  "editReminder": "Recordatorio",
+  "reminderAmount": "Cuánto",
+  "unitMinutes": "Minutos",
+  "unitHours": "Horas",
+  "remindHoursMinutes": "{hours} h {minutes} min antes"
 }

@@ -273,5 +273,21 @@
   "scopeOne": "Only this one",
   "everyWeek": "Every week",
   "everyMonth": "Every month",
-  "everyYear": "Every year"
+  "everyYear": "Every year",
+  "reminderCustom": "Custom…",
+  "editReminder": "Reminder",
+  "reminderAmount": "How many",
+  "unitMinutes": "Minutes",
+  "unitHours": "Hours",
+  "remindHoursMinutes": "{hours} h {minutes} min before",
+  "@remindHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

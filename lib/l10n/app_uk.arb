@@ -107,5 +107,11 @@
   "scopeOne": "Тільки це",
   "everyWeek": "Щотижня",
   "everyMonth": "Щомісяця",
-  "everyYear": "Щороку"
+  "everyYear": "Щороку",
+  "reminderCustom": "Своє…",
+  "editReminder": "Нагадування",
+  "reminderAmount": "Скільки",
+  "unitMinutes": "Хвилини",
+  "unitHours": "Години",
+  "remindHoursMinutes": "За {hours} год {minutes} хв"
 }

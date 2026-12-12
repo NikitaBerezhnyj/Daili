@@ -7,10 +7,8 @@ import '../../../core/providers/calendar_provider.dart';
 import '../../../core/providers/today_provider.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/calendar_view.dart';
-import '../../../core/widgets/rows.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../events/domain/upcoming.dart';
-import '../../tasks/widgets/task_sheet.dart';
 import '../../tasks/widgets/task_tile.dart';
 import '../widgets/add_action.dart';
 import '../widgets/agenda_rows.dart';
@@ -122,19 +120,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ];
     final title = '${l.today} \u00b7 ${dayLabel(context, today)}';
 
-    final plan = [
-      if (timed.isEmpty && untimed.isEmpty) ListTile(title: Text(l.freeDay)),
-      for (final t in untimed) TaskTile(t),
-      AddRow(
-        label: l.addTask,
-        onTap: () => openTaskSheet(context, day: today),
-      ),
-    ];
+    final plan = [for (final t in untimed) TaskTile(t)];
+    final free = [ListTile(title: Text(l.freeDay))];
     final sections = <(String, List<Widget>)>[
-      if (timed.isNotEmpty) (title, timed) else (title, plan),
+      if (timed.isNotEmpty)
+        (title, timed)
+      else
+        (title, plan.isEmpty ? free : plan),
       if (overdue.isNotEmpty)
         (l.overdue, [for (final t in overdue) TaskTile(t, showDate: true)]),
-      if (timed.isNotEmpty) (l.dayPlan, plan),
+      if (timed.isNotEmpty && plan.isNotEmpty) (l.dayPlan, plan),
     ];
 
     return [
