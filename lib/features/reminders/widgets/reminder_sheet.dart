@@ -73,8 +73,6 @@ class _ReminderSheetState extends State<_ReminderSheet> {
     return switch (_unit) {
       _Unit.minutes => Reminder.before(n),
       _Unit.hours => Reminder.before(n * 60),
-      // The day itself would put the time after a timed event has begun.
-      _Unit.days when n == 0 && !widget.allDay => null,
       _Unit.days => Reminder.onDay(n, _time.hour * 60 + _time.minute),
     };
   }
