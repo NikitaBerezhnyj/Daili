@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
+import '../../app/ui.dart';
+import '../../demo/demo_calendar.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/settings_screen.dart';
 import 'home_demo.dart';
 
 const _visibleUpcoming = 2;
-
-// Events and tasks share one text keyline: time column + gap + category stripe + gap.
-// Android scales font sizes non-linearly, so widths follow the factor applied to body text, not scale(width).
-double _scaled(BuildContext context, double width) => width * MediaQuery.textScalerOf(context).scale(14) / 14;
-double _timeWidth(BuildContext context) => _scaled(context, 44);
-double _leadWidth(BuildContext context) => _timeWidth(context) + 24;
-const _tabular = [FontFeature.tabularFigures()];
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -94,14 +88,31 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           SliverList.list(children: [
-            for (final e in data.events) _EventRow(e),
+            for (final e in data.events)
+              EventRow(
+                title: e.title,
+                start: e.start,
+                subtitle: ['${timeLabel(context, e.start)}–${timeLabel(context, e.end)}', ?e.place].join(' · '),
+                stripe: stripeColor(context, (e.secondary ? demoCategories[1] : demoCategories[0]).color),
+                onTap: () {},
+              ),
             if (data.overdue.isNotEmpty) ...[
-              _SubHeader(l.overdue),
-              for (final t in data.overdue) _TaskRow(t, onChanged: () => setState(() {})),
+              SubHeader(l.overdue),
+              for (final t in data.overdue) TaskRow(
+                title: t.title,
+                done: t.done,
+                subtitle: t.from == null ? null : dayLabel(context, t.from!),
+                onToggle: () => setState(() => t.done = !t.done),
+              ),
             ],
             if (data.tasks.isNotEmpty) ...[
-              _SubHeader(l.dayPlan),
-              for (final t in data.tasks) _TaskRow(t, onChanged: () => setState(() {})),
+              SubHeader(l.dayPlan),
+              for (final t in data.tasks) TaskRow(
+                title: t.title,
+                done: t.done,
+                subtitle: t.from == null ? null : dayLabel(context, t.from!),
+                onToggle: () => setState(() => t.done = !t.done),
+              ),
             ],
           ]),
           const SliverToBoxAdapter(child: SizedBox(height: 96)),
@@ -110,10 +121,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-String _localeTag(BuildContext context) => Localizations.localeOf(context).toLanguageTag();
-
-String _dayLabel(BuildContext context, DateTime date) => DateFormat('EEE, d MMMM', _localeTag(context)).format(date);
 
 int _daysUntil(DateTime date, DateTime today) => DateUtils.dateOnly(date).difference(today).inDays;
 
@@ -163,7 +170,7 @@ class _NextCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${_inDays(l, days)} · ${_dayLabel(context, date.date)}',
+                  '${_inDays(l, days)} · ${dayLabel(context, date.date)}',
                   style: text.titleLarge?.copyWith(color: on),
                 ),
                 if (date.years != null) ...[
@@ -211,10 +218,10 @@ class _UpcomingRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: Theme.of(context).colorScheme.onSurfaceVariant,
-          fontFeatures: _tabular,
+          fontFeatures: tabular,
         );
     final days = _daysUntil(date.date, today);
-    final subtitle = [_dayLabel(context, date.date), if (date.years != null) l.yearsCount(date.years!)].join(' · ');
+    final subtitle = [dayLabel(context, date.date), if (date.years != null) l.yearsCount(date.years!)].join(' · ');
 
     return ListTile(
       onTap: () {},
@@ -226,9 +233,9 @@ class _UpcomingRow extends StatelessWidget {
         _ => Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(width: _scaled(context, 28), child: Text('$days', textAlign: TextAlign.end, style: style)),
+              SizedBox(width: scaled(context, 28), child: Text('$days', textAlign: TextAlign.end, style: style)),
               const SizedBox(width: 4),
-              SizedBox(width: _scaled(context, 48), child: Text(l.daysUnit(days), style: style, softWrap: false)),
+              SizedBox(width: scaled(context, 48), child: Text(l.daysUnit(days), style: style, softWrap: false)),
             ],
           ),
       },
@@ -256,143 +263,10 @@ class _TodayHeader extends StatelessWidget {
         textBaseline: TextBaseline.alphabetic,
         children: [
           Expanded(
-            child: Text('${l.today} · ${_dayLabel(context, today)}', style: text.titleMedium?.copyWith(color: scheme.primary)),
+            child: Text('${l.today} · ${dayLabel(context, today)}', style: text.titleMedium?.copyWith(color: scheme.primary)),
           ),
           Text('${l.eventsCount(events)} · ${l.tasksCount(tasks)}', style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
         ],
-      ),
-    );
-  }
-}
-
-class _EventRow extends StatelessWidget {
-  const _EventRow(this.event);
-
-  final TodayEvent event;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final loc = MaterialLocalizations.of(context);
-    final use24 = MediaQuery.alwaysUse24HourFormatOf(context);
-    String time(TimeOfDay t) => loc.formatTimeOfDay(t, alwaysUse24HourFormat: use24);
-
-    return InkWell(
-      onTap: () {},
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: _timeWidth(context),
-                child: Text(time(event.start), style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: _tabular)),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                width: 4,
-                decoration: BoxDecoration(
-                  color: event.secondary ? scheme.tertiary : scheme.primary,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(event.title, style: text.bodyLarge),
-                    Text(
-                      ['${time(event.start)}–${time(event.end)}', ?event.place].join(' · '),
-                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: _tabular),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SubHeader extends StatelessWidget {
-  const _SubHeader(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-      ),
-    );
-  }
-}
-
-class _TaskRow extends StatelessWidget {
-  const _TaskRow(this.task, {required this.onChanged});
-
-  final DayTask task;
-  final VoidCallback onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final from = task.from;
-    void toggle() {
-      task.done = !task.done;
-      onChanged();
-    }
-
-    return MergeSemantics(
-      child: InkWell(
-        onTap: toggle,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: _leadWidth(context),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Checkbox(
-                      value: task.done,
-                      onChanged: (_) => toggle(),
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      visualDensity: VisualDensity.compact,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        task.title,
-                        style: text.bodyLarge?.copyWith(
-                          color: task.done ? scheme.onSurfaceVariant : null,
-                          decoration: task.done ? TextDecoration.lineThrough : null,
-                        ),
-                      ),
-                      if (from != null)
-                        Text(_dayLabel(context, from), style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import '../demo/demo_calendar.dart';
+import '../features/day/day_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/month/month_screen.dart';
+import '../features/tasks/add_sheet.dart';
 import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
@@ -35,6 +39,9 @@ class _Shell extends StatefulWidget {
 
 class _ShellState extends State<_Shell> {
   var _index = 0;
+  late final DateTime _today = DateUtils.dateOnly(DateTime.now());
+  late final _calendar = DemoCalendar(_today);
+  late DateTime _day = _today;
 
   @override
   Widget build(BuildContext context) {
@@ -42,11 +49,18 @@ class _ShellState extends State<_Shell> {
     return Scaffold(
       body: switch (_index) {
         0 => const HomeScreen(),
-        _ => Center(child: Text(l.comingSoon)),
+        1 => MonthScreen(
+            calendar: _calendar,
+            onOpenDay: (d) => setState(() {
+              _day = d;
+              _index = 2;
+            }),
+          ),
+        _ => DayScreen(calendar: _calendar, day: _day, onDayChanged: (d) => setState(() => _day = d)),
       },
       floatingActionButton: FloatingActionButton(
         tooltip: l.add,
-        onPressed: () {},
+        onPressed: () => openAddSheet(context, day: _index == 2 ? _day : _today),
         child: const Icon(Icons.add_rounded),
       ),
       bottomNavigationBar: NavigationBar(

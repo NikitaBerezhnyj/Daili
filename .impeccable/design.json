@@ -1,43 +1,254 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T00:00:00Z",
+  "generatedAt": "2026-12-08T12:00:00Z",
   "title": "Design System: Daili",
   "extensions": {
     "colorMeta": {
-      "primary": { "role": "primary", "displayName": "Daili Teal", "canonical": "#006A63", "tonalRamp": ["#00201D", "#003733", "#00504A", "#006A63", "#2A847C", "#499E96", "#81D5CC", "#9DF2E8"] },
-      "on-primary": { "role": "primary", "displayName": "On Teal", "canonical": "#FFFFFF" },
-      "primary-container": { "role": "primary", "displayName": "Seafoam Container", "canonical": "#9DF2E8", "tonalRamp": ["#00201D", "#003733", "#00504A", "#006A63", "#2A847C", "#65B9B1", "#9DF2E8", "#B2FFF6"] },
-      "on-primary-container": { "role": "primary", "displayName": "Deep Teal Ink", "canonical": "#00504A" },
-      "secondary-container": { "role": "secondary", "displayName": "Mist Teal", "canonical": "#CCE8E4" },
-      "on-secondary-container": { "role": "secondary", "displayName": "On Mist", "canonical": "#324B48" },
-      "tertiary": { "role": "tertiary", "displayName": "Slate Blue", "canonical": "#47617A", "tonalRamp": ["#001D33", "#17324A", "#2F4961", "#47617A", "#607A94", "#7993AF", "#AFC9E7", "#CEE5FF"] },
-      "surface": { "role": "neutral", "displayName": "Teal Paper", "canonical": "#F4FBF9", "tonalRamp": ["#161D1C", "#2B3231", "#414847", "#59605E", "#727877", "#8B9290", "#C1C8C6", "#ECF2F0"] },
-      "surface-container": { "role": "neutral", "displayName": "Shaded Paper", "canonical": "#E9EFED" },
-      "on-surface": { "role": "neutral", "displayName": "Ink", "canonical": "#161D1C" },
-      "on-surface-variant": { "role": "neutral", "displayName": "Graphite Teal", "canonical": "#3F4947" },
-      "outline-variant": { "role": "neutral", "displayName": "Hairline", "canonical": "#BEC9C6" },
-      "primary-dark": { "role": "primary", "displayName": "Daili Teal (dark)", "canonical": "#81D5CC" },
-      "primary-container-dark": { "role": "primary", "displayName": "Seafoam Container (dark)", "canonical": "#00504A" },
-      "on-primary-container-dark": { "role": "primary", "displayName": "Deep Teal Ink (dark)", "canonical": "#9DF2E8" },
-      "tertiary-dark": { "role": "tertiary", "displayName": "Slate Blue (dark)", "canonical": "#AFC9E7" },
-      "surface-dark": { "role": "neutral", "displayName": "Teal Paper (dark)", "canonical": "#0E1514" },
-      "surface-container-dark": { "role": "neutral", "displayName": "Shaded Paper (dark)", "canonical": "#1A2120" },
-      "on-surface-dark": { "role": "neutral", "displayName": "Ink (dark)", "canonical": "#DDE4E2" },
-      "on-surface-variant-dark": { "role": "neutral", "displayName": "Graphite Teal (dark)", "canonical": "#BEC9C6" }
+      "primary": {
+        "role": "primary",
+        "displayName": "Daili Teal",
+        "canonical": "#006A63",
+        "tonalRamp": [
+          "#00201D",
+          "#003733",
+          "#00504A",
+          "#006A63",
+          "#2A847C",
+          "#499E96",
+          "#81D5CC",
+          "#9DF2E8"
+        ]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "On Teal",
+        "canonical": "#FFFFFF"
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Seafoam Container",
+        "canonical": "#9DF2E8",
+        "tonalRamp": [
+          "#00201D",
+          "#003733",
+          "#00504A",
+          "#006A63",
+          "#2A847C",
+          "#65B9B1",
+          "#9DF2E8",
+          "#B2FFF6"
+        ]
+      },
+      "on-primary-container": {
+        "role": "primary",
+        "displayName": "Deep Teal Ink",
+        "canonical": "#00504A"
+      },
+      "secondary-container": {
+        "role": "secondary",
+        "displayName": "Mist Teal",
+        "canonical": "#CCE8E4"
+      },
+      "on-secondary-container": {
+        "role": "secondary",
+        "displayName": "On Mist",
+        "canonical": "#324B48"
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Slate Blue",
+        "canonical": "#47617A",
+        "tonalRamp": [
+          "#001D33",
+          "#17324A",
+          "#2F4961",
+          "#47617A",
+          "#607A94",
+          "#7993AF",
+          "#AFC9E7",
+          "#CEE5FF"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Teal Paper",
+        "canonical": "#F4FBF9",
+        "tonalRamp": [
+          "#161D1C",
+          "#2B3231",
+          "#414847",
+          "#59605E",
+          "#727877",
+          "#8B9290",
+          "#C1C8C6",
+          "#ECF2F0"
+        ]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Shaded Paper",
+        "canonical": "#E9EFED"
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161D1C"
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Graphite Teal",
+        "canonical": "#3F4947"
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#BEC9C6"
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Daili Teal (dark)",
+        "canonical": "#81D5CC"
+      },
+      "primary-container-dark": {
+        "role": "primary",
+        "displayName": "Seafoam Container (dark)",
+        "canonical": "#00504A"
+      },
+      "on-primary-container-dark": {
+        "role": "primary",
+        "displayName": "Deep Teal Ink (dark)",
+        "canonical": "#9DF2E8"
+      },
+      "tertiary-dark": {
+        "role": "tertiary",
+        "displayName": "Slate Blue (dark)",
+        "canonical": "#AFC9E7"
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Teal Paper (dark)",
+        "canonical": "#0E1514"
+      },
+      "surface-container-dark": {
+        "role": "neutral",
+        "displayName": "Shaded Paper (dark)",
+        "canonical": "#1A2120"
+      },
+      "on-surface-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#DDE4E2"
+      },
+      "on-surface-variant-dark": {
+        "role": "neutral",
+        "displayName": "Graphite Teal (dark)",
+        "canonical": "#BEC9C6"
+      },
+      "surface-container-high": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#E3EAE8"
+      },
+      "surface-container-highest": {
+        "role": "neutral",
+        "displayName": "Raised Paper (highest)",
+        "canonical": "#DDE4E2"
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#6F7977"
+      },
+      "outline-dark": {
+        "role": "neutral",
+        "displayName": "Outline (dark)",
+        "canonical": "#899391"
+      },
+      "category-violet": {
+        "role": "category",
+        "displayName": "Category Violet (seed)",
+        "canonical": "#6750A4"
+      },
+      "category-slate": {
+        "role": "category",
+        "displayName": "Category Slate (seed)",
+        "canonical": "#47617A"
+      },
+      "category-rose": {
+        "role": "category",
+        "displayName": "Category Rose (seed)",
+        "canonical": "#9C4A6B"
+      },
+      "category-amber": {
+        "role": "category",
+        "displayName": "Category Amber (seed)",
+        "canonical": "#8B5000"
+      },
+      "category-green": {
+        "role": "category",
+        "displayName": "Category Green (seed)",
+        "canonical": "#3B6939"
+      },
+      "category-brick": {
+        "role": "category",
+        "displayName": "Category Brick (seed)",
+        "canonical": "#9A4530"
+      }
     },
     "typographyMeta": {
-      "headline-medium": { "displayName": "Headline Medium", "purpose": "Hero card title: the event name as typed." },
-      "headline-small": { "displayName": "Headline Small", "purpose": "Empty-state title." },
-      "title-large": { "displayName": "Title Large", "purpose": "Hero countdown line." },
-      "title-medium": { "displayName": "Title Medium", "purpose": "Today section header, in primary." },
-      "body-large": { "displayName": "Body Large", "purpose": "Row titles, anniversary line, empty-state body." },
-      "body-medium": { "displayName": "Body Medium", "purpose": "Event start times, countdowns, reminder line; tabular figures for numbers." },
-      "body-small": { "displayName": "Body Small", "purpose": "Row metadata and today counters." },
-      "label-large": { "displayName": "Label Large", "purpose": "Sub-headers, buttons, navigation labels." }
+      "headline-medium": {
+        "displayName": "Headline Medium",
+        "purpose": "Hero card title: the event name as typed."
+      },
+      "headline-small": {
+        "displayName": "Headline Small",
+        "purpose": "Empty-state title; the event form title field."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "Hero countdown line; bottom-sheet titles."
+      },
+      "title-medium": {
+        "displayName": "Title Medium",
+        "purpose": "Today / selected-day section header, in primary."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Row titles, anniversary line, empty-state body."
+      },
+      "body-medium": {
+        "displayName": "Body Medium",
+        "purpose": "Event start times, countdowns, reminder line, Month day numbers, timeline block titles; tabular figures for numbers."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Row metadata, today counters, timeline hour labels, form field labels."
+      },
+      "label-large": {
+        "displayName": "Label Large",
+        "purpose": "Sub-headers, buttons, navigation labels, add rows."
+      },
+      "label-medium": {
+        "displayName": "Label Medium",
+        "purpose": "Month weekday names."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Title inside a Month multi-day band."
+      }
     },
     "shadows": [],
     "motion": [
-      { "name": "expand-upcoming", "value": "250ms cubic-bezier(0.33, 1, 0.68, 1)", "purpose": "AnimatedSize with Curves.easeOutCubic when 'Показати всі' expands the upcoming list." }
+      {
+        "name": "expand-upcoming",
+        "value": "250ms cubic-bezier(0.33, 1, 0.68, 1)",
+        "purpose": "AnimatedSize with Curves.easeOutCubic when 'Показати всі' expands the upcoming list."
+      },
+      {
+        "name": "month-switch",
+        "value": "200ms",
+        "purpose": "AnimatedSwitcher cross-fade of the Month grid when the month changes."
+      }
     ],
     "breakpoints": []
   },
@@ -62,9 +273,9 @@
       "name": "Event Row",
       "kind": "custom",
       "refersTo": "event-row",
-      "description": "Today's timed event on the shared keyline: time column, 4px category stripe, title and metadata.",
+      "description": "Event on the shared keyline: time column, 4px stripe in the category primary (outline without a category), title and metadata.",
       "html": "<div class=\"ds-ev\" tabindex=\"0\"><div class=\"ds-ev-time\">10:00</div><div class=\"ds-ev-stripe\"></div><div class=\"ds-ev-main\"><div class=\"ds-ev-title\">Стоматолог</div><div class=\"ds-ev-meta\">10:00–10:45 · вул. Січових Стрільців, 12</div></div></div><div class=\"ds-ev\" tabindex=\"0\"><div class=\"ds-ev-time\">14:00</div><div class=\"ds-ev-stripe ds-ev-stripe-2\"></div><div class=\"ds-ev-main\"><div class=\"ds-ev-title\">Дзвінок з командою</div><div class=\"ds-ev-meta\">14:00–15:30</div></div></div>",
-      "css": ".ds-ev { display: flex; align-items: stretch; padding: 8px 16px; font-family: Roboto, sans-serif; background: #F4FBF9; cursor: pointer; transition: background 0.15s; max-width: 360px; } .ds-ev:hover { background: #e6edeb; } .ds-ev:focus-visible { outline: 2px solid #006A63; outline-offset: -2px; } .ds-ev-time { width: 44px; margin-right: 8px; color: #3F4947; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; } .ds-ev-stripe { width: 4px; border-radius: 2px; background: #006A63; margin-right: 12px; } .ds-ev-stripe-2 { background: #47617A; } .ds-ev-title { color: #161D1C; font-size: 16px; line-height: 24px; letter-spacing: 0.5px; } .ds-ev-meta { color: #3F4947; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-variant-numeric: tabular-nums; }"
+      "css": ".ds-ev { display: flex; align-items: stretch; padding: 8px 16px; font-family: Roboto, sans-serif; background: #F4FBF9; cursor: pointer; transition: background 0.15s; max-width: 360px; } .ds-ev:hover { background: #e6edeb; } .ds-ev:focus-visible { outline: 2px solid #006A63; outline-offset: -2px; } .ds-ev-time { width: 44px; margin-right: 8px; color: #3F4947; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; } .ds-ev-stripe { width: 4px; border-radius: 2px; background: #65558F; margin-right: 12px; } .ds-ev-stripe-2 { background: #6F7977; } .ds-ev-title { color: #161D1C; font-size: 16px; line-height: 24px; letter-spacing: 0.5px; } .ds-ev-meta { color: #3F4947; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Task Row",
@@ -73,6 +284,22 @@
       "description": "Checkbox task on the same keyline as events; the whole row toggles; done tasks go muted with a line-through.",
       "html": "<label class=\"ds-task\"><span class=\"ds-task-lead\"><input type=\"checkbox\" class=\"ds-task-box\"></span><span class=\"ds-task-main\"><span class=\"ds-task-title\">Оплатити інтернет</span><span class=\"ds-task-meta\">сб, 5 грудня</span></span></label><label class=\"ds-task\"><span class=\"ds-task-lead\"><input type=\"checkbox\" class=\"ds-task-box\" checked></span><span class=\"ds-task-main\"><span class=\"ds-task-title\">Купити квитки на потяг</span></span></label>",
       "css": ".ds-task { display: flex; align-items: center; min-height: 48px; padding: 4px 16px; font-family: Roboto, sans-serif; background: #F4FBF9; cursor: pointer; transition: background 0.15s; max-width: 360px; box-sizing: border-box; } .ds-task:hover { background: #e6edeb; } .ds-task:focus-within { outline: 2px solid #006A63; outline-offset: -2px; } .ds-task-lead { width: 68px; flex: none; } .ds-task-box { width: 18px; height: 18px; margin: 0; accent-color: #006A63; } .ds-task-main { display: flex; flex-direction: column; } .ds-task-title { color: #161D1C; font-size: 16px; line-height: 24px; letter-spacing: 0.5px; } .ds-task-meta { color: #3F4947; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; } .ds-task:has(.ds-task-box:checked) .ds-task-title { color: #3F4947; text-decoration: line-through; }"
+    },
+    {
+      "name": "Month Grid",
+      "kind": "custom",
+      "refersTo": "month-day-today",
+      "description": "Month cells: primary circle for today, secondary-container for the selected day, up to 3 marks (category dots, outlined ring for open tasks), multi-day band in the category container.",
+      "html": "<div class=\"ds-mg\"><div class=\"ds-mg-row\"><button class=\"ds-mg-cell is-today\"><span class=\"ds-mg-n\">7</span><span class=\"ds-mg-dots\"><i style=\"background:#65558F\"></i><i style=\"background:#47617A\"></i><i class=\"ring\"></i></span></button><button class=\"ds-mg-cell\"><span class=\"ds-mg-n\">8</span><span class=\"ds-mg-dots\"><i style=\"background:#47617A\"></i></span></button><button class=\"ds-mg-cell is-sel\"><span class=\"ds-mg-n\">9</span><span class=\"ds-mg-dots\"><i style=\"background:#65558F\"></i><i class=\"ring\"></i></span></button><button class=\"ds-mg-cell\"><span class=\"ds-mg-n\">10</span><span class=\"ds-mg-dots\"><i style=\"background:#8E4A64\"></i></span></button></div><div class=\"ds-mg-band\">Відпустка в Карпатах</div></div>",
+      "css": ".ds-mg { max-width: 220px; padding: 0 8px; font-family: Roboto, sans-serif; background: #F4FBF9; } .ds-mg-row { display: flex; } .ds-mg-cell { flex: 1; height: 52px; border: none; background: none; border-radius: 12px; display: flex; flex-direction: column; align-items: center; padding-top: 4px; gap: 4px; cursor: pointer; color: #161D1C; transition: background 0.15s; } .ds-mg-cell:hover { background: rgba(22,29,28,0.08); } .ds-mg-cell:focus-visible { outline: 2px solid #006A63; outline-offset: -2px; } .ds-mg-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; letter-spacing: 0.25px; font-variant-numeric: tabular-nums; } .is-today .ds-mg-n { background: #006A63; color: #FFFFFF; } .is-sel .ds-mg-n { background: #CCE8E4; color: #324B48; } .ds-mg-dots { display: flex; gap: 2px; height: 5px; } .ds-mg-dots i { width: 5px; height: 5px; border-radius: 50%; } .ds-mg-dots i.ring { box-sizing: border-box; border: 1px solid #6F7977; } .ds-mg-band { margin: 4px 2px 0; height: 16px; padding: 0 4px; border-radius: 4px; background: #E9DDFF; color: #4F378B; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }"
+    },
+    {
+      "name": "Timeline Block",
+      "kind": "custom",
+      "refersTo": "timeline-block",
+      "description": "Day timeline event: surface-container-high block, 8px corners, 4px category stripe, title over tabular time range; primary now-line on today.",
+      "html": "<div class=\"ds-tl\"><div class=\"ds-tl-hour\"><span>10:00</span></div><button class=\"ds-tl-block\"><span class=\"ds-tl-stripe\"></span><span class=\"ds-tl-main\"><span class=\"ds-tl-title\">Стоматолог</span><span class=\"ds-tl-meta\">10:00–10:45 · вул. Січових Стрільців, 12</span></span></button><div class=\"ds-tl-now\"><i></i></div></div>",
+      "css": ".ds-tl { position: relative; max-width: 360px; height: 128px; padding: 8px 16px 0; font-family: Roboto, sans-serif; background: #F4FBF9; } .ds-tl-hour { position: absolute; left: 16px; right: 16px; top: 8px; } .ds-tl-hour span { position: absolute; top: -8px; width: 44px; color: #3F4947; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-variant-numeric: tabular-nums; } .ds-tl-hour::after { content: \"\"; position: absolute; left: 52px; right: 0; top: 0; height: 1px; background: rgba(190,201,198,0.6); } .ds-tl-block { position: absolute; left: 68px; right: 20px; top: 9px; height: 46px; display: flex; padding: 0; border: none; border-radius: 8px; overflow: hidden; background: #E3EAE8; text-align: left; cursor: pointer; transition: background 0.15s; } .ds-tl-block:hover { background: #dbe2e0; } .ds-tl-block:focus-visible { outline: 2px solid #006A63; outline-offset: 2px; } .ds-tl-stripe { width: 4px; background: #65558F; } .ds-tl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 4px 8px; } .ds-tl-title { color: #161D1C; font-size: 14px; line-height: 20px; letter-spacing: 0.25px; } .ds-tl-meta { color: #3F4947; font-size: 12px; line-height: 16px; letter-spacing: 0.4px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-tl-now { position: absolute; left: 60px; right: 16px; top: 88px; height: 2px; background: #006A63; } .ds-tl-now i { position: absolute; left: 0; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #006A63; }"
     },
     {
       "name": "Section Headers",
@@ -109,9 +336,10 @@
   ],
   "narrative": {
     "northStar": "The Teal Sibling",
-    "overview": "Daili is stock Material 3, deliberately. It shares one visual family with Bloody, Journi and Pedali: system Roboto on the M3 type scale, color roles generated from a single seed, tonal surfaces instead of drawn shadows, Material Icons Rounded. What makes it Daili and not a sibling is only the seed (teal `#006A63`) and one composition habit: the next important date sits at the top as a large tonal card with a day countdown, and everything else is plain list rows under it.\n\nDensity is calm and phone-first. One accent mass per screen (the hero card), everything else is text on surface with a shared keyline. Light and dark are equal citizens; both come from the same `ColorScheme.fromSeed` call, nothing is hand-tuned per mode.",
+    "overview": "Daili is stock Material 3, deliberately. It shares one visual family with Bloody, Journi and Pedali: system Roboto on the M3 type scale, color roles generated from a single seed, tonal surfaces instead of drawn shadows, Material Icons Rounded. What makes it Daili and not a sibling is only the seed (teal `#006A63`) and one composition habit: the next important date sits at the top as a large tonal card with a day countdown, and everything else is plain list rows under it.\n\nDensity is calm and phone-first. One accent mass per screen (the hero card on Home, the today circle on Month), everything else is text on surface with a shared keyline. Light and dark are equal citizens; both come from the same `ColorScheme.fromSeed` call, nothing is hand-tuned per mode. The only other hues on screen belong to the user: each category color seeds its own scheme and appears as stripes, dots, chip avatars and multi-day bands.",
     "keyCharacteristics": [
-      "One seed color, M3 tonalSpot roles, light and dark generated together.",
+      "One seed color for the app, M3 tonalSpot roles, light and dark generated together.",
+      "Category colors are user data, each passed through its own `ColorScheme.fromSeed`; they never paint chrome.",
       "System Roboto on the unmodified M3 type scale; no custom faces, no custom sizes.",
       "One hero surface per screen: `primaryContainer`, 28px corners, tappable as a whole.",
       "Lists are flat rows on the surface, aligned to a shared text keyline.",
@@ -119,15 +347,47 @@
       "Built-in `Icons.*_rounded` only."
     ],
     "rules": [
-      { "name": "The One Seed Rule", "body": "Every color comes from `ColorScheme.fromSeed(seedColor: Color(0xFF006A63))` and is read through `Theme.of(context).colorScheme`. No hex literals in widgets; a new color need is answered by an existing role.", "section": "colors" },
-      { "name": "The One Container Rule", "body": "`primaryContainer` fills one surface per screen (the hero card) plus the FAB. A second filled card on the same screen dilutes the \"next thing\" signal.", "section": "colors" },
-      { "name": "The Stock Scale Rule", "body": "Use `Theme.of(context).textTheme` roles with `copyWith` for color only (plus decoration for done tasks). No custom font sizes, no custom font family.", "section": "typography" },
-      { "name": "The Tabular Figures Rule", "body": "Any time of day, time range or day countdown uses `FontFeature.tabularFigures()` so columns of numbers do not shimmer.", "section": "typography" },
-      { "name": "The Shared Keyline Rule", "body": "Event and task text start on one vertical line: time column (44px) + 8px + 4px stripe + 12px gap. Tasks reserve the same lead width for the checkbox. Widths that sit next to text scale by the factor Android applies to 14px body text (`textScaler.scale(14) / 14`), not linearly, so the keyline holds at 130% font scale. Upcoming-row countdowns use the same scaling for their number (28px) and unit (48px) columns.", "section": "layout" },
-      { "name": "The No Drawn Shadow Rule", "body": "No `BoxShadow`, no custom `elevation` values. If something needs to stand out, give it a container role.", "section": "elevation" }
+      {
+        "name": "The One Seed Rule",
+        "body": "Every chrome color comes from `ColorScheme.fromSeed(seedColor: Color(0xFF006A63))` and is read through `Theme.of(context).colorScheme`. No hex literals in widgets; a new color need is answered by an existing role.",
+        "section": "colors"
+      },
+      {
+        "name": "The Category Is Data Rule",
+        "body": "A category color is read only through `categoryScheme()` / `stripeColor()`, never as a raw `Color`, and only on marks that belong to an event: stripes, dots, chip avatars, bands. The category palette leaves out the teal seed hue so a category never reads as app chrome, and chrome never borrows a category hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Container Rule",
+        "body": "The app's `primaryContainer` fills one surface per screen (the hero card) plus the FAB. A second filled card on the same screen dilutes the \"next thing\" signal. Category bands use the category's own container, not the app's.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stock Scale Rule",
+        "body": "Use `Theme.of(context).textTheme` roles with `copyWith` for color only (plus decoration for done tasks). No custom font sizes, no custom font family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any time of day, time range, day countdown or Month day number uses `FontFeature.tabularFigures()` so columns of numbers do not shimmer.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Keyline Rule",
+        "body": "Event and task text start on one vertical line: time column (44px) + 8px + 4px stripe + 12px gap. Tasks reserve the same lead width for the checkbox. Widths that sit next to text scale by the factor Android applies to 14px body text (`textScaler.scale(14) / 14`), not linearly, so the keyline holds at 130% font scale. Upcoming-row countdowns use the same scaling for their number (28px) and unit (48px) columns. `scaled()` in `lib/app/ui.dart` is the one place this factor lives.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Drawn Shadow Rule",
+        "body": "No `BoxShadow`, no custom `elevation` values. If something needs to stand out, give it a container role.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "Do take every color from the seed-generated `colorScheme`, in both light and dark.",
+      "Do take every chrome color from the seed-generated `colorScheme`, in both light and dark.",
+      "Do read category colors through `categoryScheme()` / `stripeColor()`: primary for marks, primaryContainer for bands, outline / surface-container-highest without a category.",
+      "Do reuse `EventRow`, `TaskRow`, `SubHeader` and `AddRow` from `lib/app/ui.dart`, and `scaled()` for any width or height next to text.",
+      "Do open sheets with a drag handle and give every tappable form value a 48px target.",
       "Do use `Icons.*_rounded` from the built-in Material Icons for every icon.",
       "Do align event and task text to the shared keyline, scaling lead widths by `textScaler.scale(14) / 14`.",
       "Do set times and countdowns in tabular figures.",
@@ -138,7 +398,9 @@
       "Don't add `BoxShadow` or custom elevation; use a container tone.",
       "Don't add an icon package or mix in outlined/sharp icon variants.",
       "Don't set a custom font family or font size outside the M3 text theme.",
-      "Don't introduce hex colors outside the seed; a sibling app's accent (red, blue, orange) never appears in Daili.",
+      "Don't put hex literals in widgets. The only hexes besides the seed are the category palette, which is user data; it never colors app bars, buttons, headers or containers.",
+      "Don't add a teal-hued category; it would read as app chrome.",
+      "Don't put category color on chrome or map categories to secondary/tertiary roles.",
       "Don't put dividers or borders between list rows; spacing and the keyline carry the structure."
     ]
   }

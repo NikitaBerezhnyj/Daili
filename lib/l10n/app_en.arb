@@ -85,5 +85,129 @@
   "addFirstDate": "Add a date",
   "tomorrow": "Tomorrow",
   "tomorrowShort": "tomorrow",
-  "todayShort": "today"
+  "todayShort": "today",
+  "newEvent": "New event",
+  "newAnniversary": "New anniversary",
+  "editEvent": "Edit event",
+  "newTask": "New task",
+  "kindEvent": "Event",
+  "kindAnniversary": "Anniversary",
+  "kindTask": "Task",
+  "kindEventHint": "A meeting, a deadline, a trip",
+  "kindAnniversaryHint": "A birthday or any date that counts years",
+  "kindTaskHint": "Something to do on a given day",
+  "save": "Save",
+  "titleHint": "Title",
+  "taskHint": "What needs doing?",
+  "allDay": "All day",
+  "starts": "Starts",
+  "ends": "Ends",
+  "date": "Date",
+  "yearKnown": "I know the year",
+  "willTurn": "Turns {years} this time",
+  "@willTurn": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatNone": "Does not repeat",
+  "repeatDaily": "Every day",
+  "repeatWeekly": "Every week ({weekday})",
+  "@repeatWeekly": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatMonthly": "Every month on day {day}",
+  "@repeatMonthly": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatYearly": "Every year on {date}",
+  "@repeatYearly": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatCustom": "Custom…",
+  "repeatCustomSoon": "Custom repeats are coming soon",
+  "reminders": "Reminders",
+  "addReminder": "Add reminder",
+  "removeReminder": "Remove reminder",
+  "remindAtStart": "When it starts",
+  "remindMinutes": "{count} min before",
+  "@remindMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindHours": "{count} h before",
+  "@remindHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindDayOf": "On the day at {time}",
+  "@remindDayOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindDays": "{days, plural, one{{days} day before at {time}} other{{days} days before at {time}}}",
+  "@remindDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "category": "Category",
+  "noCategory": "No category",
+  "track": "Show in Upcoming",
+  "trackHint": "Day countdown on the home screen",
+  "place": "Place",
+  "notes": "Notes",
+  "demoNotSaved": "This is a demo, nothing is saved yet",
+  "scopeTitle": "Change a repeating event",
+  "scopeThis": "This event",
+  "scopeFollowing": "This and following events",
+  "scopeAll": "All events",
+  "openDay": "Open day",
+  "nothingPlanned": "Nothing planned",
+  "schedule": "Schedule",
+  "addTask": "Add task",
+  "addTime": "Add time",
+  "removeTime": "Remove time",
+  "remind": "Remind me",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "tripDay": "Day {n} of {total}",
+  "@tripDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

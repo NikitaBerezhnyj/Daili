@@ -259,6 +259,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'today'**
   String get todayShort;
+
+  /// No description provided for @newEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get newEvent;
+
+  /// No description provided for @newAnniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'New anniversary'**
+  String get newAnniversary;
+
+  /// No description provided for @editEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get editEvent;
+
+  /// No description provided for @newTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get newTask;
+
+  /// No description provided for @kindEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get kindEvent;
+
+  /// No description provided for @kindAnniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary'**
+  String get kindAnniversary;
+
+  /// No description provided for @kindTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get kindTask;
+
+  /// No description provided for @kindEventHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A meeting, a deadline, a trip'**
+  String get kindEventHint;
+
+  /// No description provided for @kindAnniversaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A birthday or any date that counts years'**
+  String get kindAnniversaryHint;
+
+  /// No description provided for @kindTaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Something to do on a given day'**
+  String get kindTaskHint;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @titleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get titleHint;
+
+  /// No description provided for @taskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get taskHint;
+
+  /// No description provided for @allDay.
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get allDay;
+
+  /// No description provided for @starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get starts;
+
+  /// No description provided for @ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get ends;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @yearKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'I know the year'**
+  String get yearKnown;
+
+  /// No description provided for @willTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns {years} this time'**
+  String willTurn(String years);
+
+  /// No description provided for @repeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get repeatNone;
+
+  /// No description provided for @repeatDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get repeatDaily;
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week ({weekday})'**
+  String repeatWeekly(String weekday);
+
+  /// No description provided for @repeatMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month on day {day}'**
+  String repeatMonthly(int day);
+
+  /// No description provided for @repeatYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year on {date}'**
+  String repeatYearly(String date);
+
+  /// No description provided for @repeatCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom…'**
+  String get repeatCustom;
+
+  /// No description provided for @repeatCustomSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom repeats are coming soon'**
+  String get repeatCustomSoon;
+
+  /// No description provided for @reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminders;
+
+  /// No description provided for @addReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get addReminder;
+
+  /// No description provided for @removeReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reminder'**
+  String get removeReminder;
+
+  /// No description provided for @remindAtStart.
+  ///
+  /// In en, this message translates to:
+  /// **'When it starts'**
+  String get remindAtStart;
+
+  /// No description provided for @remindMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min before'**
+  String remindMinutes(int count);
+
+  /// No description provided for @remindHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h before'**
+  String remindHours(int count);
+
+  /// No description provided for @remindDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'On the day at {time}'**
+  String remindDayOf(String time);
+
+  /// No description provided for @remindDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{{days} day before at {time}} other{{days} days before at {time}}}'**
+  String remindDays(int days, String time);
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get noCategory;
+
+  /// No description provided for @track.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in Upcoming'**
+  String get track;
+
+  /// No description provided for @trackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Day countdown on the home screen'**
+  String get trackHint;
+
+  /// No description provided for @place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get place;
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @demoNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a demo, nothing is saved yet'**
+  String get demoNotSaved;
+
+  /// No description provided for @scopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change a repeating event'**
+  String get scopeTitle;
+
+  /// No description provided for @scopeThis.
+  ///
+  /// In en, this message translates to:
+  /// **'This event'**
+  String get scopeThis;
+
+  /// No description provided for @scopeFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'This and following events'**
+  String get scopeFollowing;
+
+  /// No description provided for @scopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All events'**
+  String get scopeAll;
+
+  /// No description provided for @openDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open day'**
+  String get openDay;
+
+  /// No description provided for @nothingPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get nothingPlanned;
+
+  /// No description provided for @schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get schedule;
+
+  /// No description provided for @addTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get addTask;
+
+  /// No description provided for @addTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add time'**
+  String get addTime;
+
+  /// No description provided for @removeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove time'**
+  String get removeTime;
+
+  /// No description provided for @remind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get remind;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get nextDay;
+
+  /// No description provided for @tripDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n} of {total}'**
+  String tripDay(int n, int total);
 }
 
 class _AppLocalizationsDelegate
