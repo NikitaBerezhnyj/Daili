@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -103,7 +105,8 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   static DateTime _nextHourOn(DateTime? day) {
     final now = DateTime.now();
     final d = day ?? now;
-    return DateTime(d.year, d.month, d.day, now.hour + 1);
+    // Hour 24 would roll over into the next day.
+    return DateTime(d.year, d.month, d.day, min(now.hour + 1, 23));
   }
 
   static DateTime _at(DateTime date, TimeOfDay time) =>
