@@ -1,36 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 
 import '../../../app/app.dart';
+import '../../../core/providers/calendar_provider.dart';
+import '../../../core/providers/today_provider.dart';
 import '../../../core/utils/format.dart';
-import '../../../core/widgets/category_color.dart';
-import '../../../core/widgets/rows.dart';
-import '../../../demo/demo_calendar.dart';
-import '../../../demo/home_demo.dart';
+import '../../../core/widgets/calendar_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../events/domain/occurrences.dart';
+import '../../events/domain/upcoming.dart';
+import '../../events/widgets/occurrence_row.dart';
+import '../../tasks/widgets/task_tile.dart';
 import '../widgets/add_action.dart';
 import '../widgets/next_card.dart';
 import '../widgets/upcoming_row.dart';
 
 const _visibleUpcoming = 2;
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  late final DateTime _today = DateUtils.dateOnly(DateTime.now());
-  late final HomeData _data = demoHome(_today);
+class _HomeScreenState extends ConsumerState<HomeScreen> {
   var _showAllUpcoming = false;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final data = _data;
-    final isEmpty = data.upcoming.isEmpty && data.events.isEmpty && data.tasks.isEmpty && data.overdue.isEmpty;
+    final today = ref.watch(todayProvider);
 
     return Scaffold(
       appBar: KoloAppBar(
@@ -41,84 +42,102 @@ class _HomeScreenState extends State<HomeScreen> {
             tooltip: KoloLocalizations.of(context).settingsTitle,
             icon: const Icon(Icons.settings_rounded),
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const KoloSettingsScreen()),
+              MaterialPageRoute<void>(
+                builder: (_) => const KoloSettingsScreen(),
+              ),
             ),
           ),
         ],
       ),
-      body: isEmpty
-          ? KoloEmptyState(icon: Icons.event_available_rounded, title: l.emptyTitle, message: l.emptyBody)
-          : ListView(
-              padding: EdgeInsets.symmetric(
-                horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-                vertical: KoloSpace.sm,
+      body: CalendarView(
+        builder: (data) => data.events.isEmpty && data.tasks.isEmpty
+            ? KoloEmptyState(
+                icon: Icons.event_available_rounded,
+                title: l.emptyTitle,
+                message: l.emptyBody,
+              )
+            : ListView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+                  vertical: KoloSpace.sm,
+                ),
+                children: [
+                  ..._upcoming(data, today),
+                  ..._todaySections(data, today),
+                ],
               ),
-              children: [
-                if (data.upcoming.isNotEmpty) ..._upcoming(l),
-                const SizedBox(height: KoloSpace.md),
-                ..._todaySections(l),
-              ],
-            ),
-      bottomNavigationBar: AddAction(day: _today),
+      ),
+      bottomNavigationBar: AddAction(day: today),
     );
   }
 
-  List<Widget> _upcoming(AppLocalizations l) {
-    final next = _data.upcoming.first;
-    final rest = _data.upcoming.skip(1).toList();
-    final visible = rest.take(_showAllUpcoming ? rest.length : _visibleUpcoming);
+  List<Widget> _upcoming(CalendarData data, DateTime today) {
+    final l = AppLocalizations.of(context);
+    final found = upcoming(data.events, today);
+    if (found.isEmpty) return const [];
+    final rest = found.skip(1).toList();
+    final visible = rest.take(
+      _showAllUpcoming ? rest.length : _visibleUpcoming,
+    );
 
     return [
-      NextCard(next, today: _today),
+      NextCard(found.first, today: today),
       if (rest.isNotEmpty) ...[
         const SizedBox(height: KoloSpace.sm),
         AnimatedSize(
           duration: koloDuration(context, const Duration(milliseconds: 250)),
           curve: Curves.easeOutCubic,
           alignment: Alignment.topCenter,
-          child: KoloSection(children: [for (final d in visible) UpcomingRow(d, today: _today)]),
+          child: KoloSection(
+            children: [for (final o in visible) UpcomingRow(o, today: today)],
+          ),
         ),
       ],
       if (rest.length > _visibleUpcoming)
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
-            onPressed: () => setState(() => _showAllUpcoming = !_showAllUpcoming),
-            icon: Icon(_showAllUpcoming ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+            onPressed: () =>
+                setState(() => _showAllUpcoming = !_showAllUpcoming),
+            icon: Icon(
+              _showAllUpcoming
+                  ? Icons.expand_less_rounded
+                  : Icons.expand_more_rounded,
+            ),
             label: Text(_showAllUpcoming ? l.showLess : l.showAll(rest.length)),
           ),
         ),
+      const SizedBox(height: KoloSpace.md),
     ];
   }
 
-  List<Widget> _todaySections(AppLocalizations l) {
-    final data = _data;
-    Widget task(DayTask t) => TaskRow(
-      title: t.title,
-      done: t.done,
-      subtitle: t.from == null ? null : dayLabel(context, t.from!),
-      onToggle: () => setState(() => t.done = !t.done),
-    );
-    final today = '${l.today} · ${dayLabel(context, _today)}';
+  List<Widget> _todaySections(CalendarData data, DateTime today) {
+    final l = AppLocalizations.of(context);
+    final events = occurrences(data.events, today, today);
+    final overdue = data.overdue(today);
+    final tasks = data.tasksOn(today);
+    final title = '${l.today} \u00b7 ${dayLabel(context, today)}';
 
     final sections = <(String, List<Widget>)>[
-      if (data.events.isNotEmpty)
+      if (events.isNotEmpty)
         (
-          today,
+          title,
           [
-            for (final e in data.events)
-              EventRow(
-                title: e.title,
-                start: e.start,
-                subtitle: ['${timeLabel(context, e.start)}–${timeLabel(context, e.end)}', ?e.place].join(' · '),
-                stripe: stripeColor(context, (e.secondary ? demoCategories[1] : demoCategories[0]).color),
-              ),
+            for (final o in events)
+              OccurrenceRow(o, day: today, color: data.colorOf(o.event)),
           ],
         ),
-      if (data.overdue.isNotEmpty) (l.overdue, [for (final t in data.overdue) task(t)]),
-      if (data.tasks.isNotEmpty) (data.events.isEmpty ? today : l.dayPlan, [for (final t in data.tasks) task(t)]),
+      if (overdue.isNotEmpty)
+        (l.overdue, [for (final t in overdue) TaskTile(t, showDate: true)]),
+      if (tasks.isNotEmpty)
+        (
+          events.isEmpty ? title : l.dayPlan,
+          [for (final t in tasks) TaskTile(t)],
+        ),
     ];
-    if (sections.isEmpty) sections.add((today, [ListTile(title: Text(l.freeDay))]));
+    if (events.isEmpty && tasks.isEmpty) {
+      sections.insert(0, (title, [ListTile(title: Text(l.freeDay))]));
+    }
 
     return [
       for (final (i, (title, rows)) in sections.indexed) ...[

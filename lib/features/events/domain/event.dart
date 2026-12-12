@@ -9,7 +9,8 @@ class RecurrenceRule {
   final Frequency frequency;
 
   @override
-  bool operator ==(Object other) => other is RecurrenceRule && other.frequency == frequency;
+  bool operator ==(Object other) =>
+      other is RecurrenceRule && other.frequency == frequency;
 
   @override
   int get hashCode => frequency.hashCode;
@@ -54,7 +55,8 @@ class Event {
   /// How many days the event covers after the one it starts on. An end at
   /// midnight does not take that day.
   int get extraDays {
-    final endsAtMidnight = !allDay && end.hour == 0 && end.minute == 0 && end.isAfter(start);
+    final endsAtMidnight =
+        !allDay && end.hour == 0 && end.minute == 0 && end.isAfter(start);
     final days = daysBetween(start, end) - (endsAtMidnight ? 1 : 0);
     return days < 0 ? 0 : days;
   }

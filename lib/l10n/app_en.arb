@@ -36,17 +36,6 @@
       }
     }
   },
-  "reminderBefore": "{days, plural, =0{Reminder on the day at {time}} one{Reminder {days} day before at {time}} other{Reminder {days} days before at {time}}}",
-  "@reminderBefore": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "showAll": "Show all ({count})",
   "@showAll": {
     "placeholders": {
@@ -118,7 +107,6 @@
     }
   },
   "repeatCustom": "Custom…",
-  "repeatCustomSoon": "Custom repeats are coming soon",
   "reminders": "Reminders",
   "addReminder": "Add reminder",
   "removeReminder": "Remove reminder",
@@ -164,7 +152,6 @@
   "trackHint": "Day countdown on the home screen",
   "place": "Place",
   "notes": "Notes",
-  "demoNotSaved": "This is a demo, nothing is saved yet",
   "scopeTitle": "Change a repeating event",
   "scopeThis": "This event",
   "scopeFollowing": "This and following events",
@@ -188,5 +175,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "categoryPersonal": "Personal",
+  "categoryWork": "Work",
+  "categoryBirthdays": "Birthdays",
+  "categoryHolidays": "Holidays",
+  "delete": "Delete",
+  "deleteEventTitle": "Delete this event?",
+  "deleteSeriesMessage": "All its repeats will be deleted too.",
+  "deleteTaskTitle": "Delete this task?",
+  "discardTitle": "Discard the changes?",
+  "discard": "Discard",
+  "endBeforeStart": "The end is before the start",
+  "editTask": "Edit task"
 }

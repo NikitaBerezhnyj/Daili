@@ -60,18 +60,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String reminderBefore(int days, String time) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'Rappel $days jours avant à $time',
-      one: 'Rappel $days jour avant à $time',
-      zero: 'Rappel le jour même à $time',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String showAll(int count) {
     return 'Tout afficher ($count)';
   }
@@ -192,10 +180,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repeatCustom => 'Personnalisé…';
 
   @override
-  String get repeatCustomSoon =>
-      'Les répétitions personnalisées arrivent bientôt';
-
-  @override
   String get reminders => 'Rappels';
 
   @override
@@ -252,9 +236,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notes => 'Notes';
 
   @override
-  String get demoNotSaved => 'Ceci est une démo : rien n’est encore enregistré';
-
-  @override
   String get scopeTitle => 'Modifier un événement répété';
 
   @override
@@ -297,4 +278,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String tripDay(int n, int total) {
     return 'Jour $n sur $total';
   }
+
+  @override
+  String get categoryPersonal => 'Personnel';
+
+  @override
+  String get categoryWork => 'Travail';
+
+  @override
+  String get categoryBirthdays => 'Anniversaires';
+
+  @override
+  String get categoryHolidays => 'Fêtes';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get deleteEventTitle => 'Supprimer cet événement ?';
+
+  @override
+  String get deleteSeriesMessage =>
+      'Toutes ses répétitions seront aussi supprimées.';
+
+  @override
+  String get deleteTaskTitle => 'Supprimer cette tâche ?';
+
+  @override
+  String get discardTitle => 'Abandonner les modifications ?';
+
+  @override
+  String get discard => 'Abandonner';
+
+  @override
+  String get endBeforeStart => 'La fin précède le début';
+
+  @override
+  String get editTask => 'Modifier la tâche';
 }

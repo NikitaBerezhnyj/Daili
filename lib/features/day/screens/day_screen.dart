@@ -1,46 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:kolo_app/kolo_app.dart';
 
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/format.dart';
-import '../../../core/widgets/category_color.dart';
+import '../../../core/providers/calendar_provider.dart';
+import '../../../core/providers/today_provider.dart';
+import '../../../core/widgets/calendar_view.dart';
 import '../../../core/widgets/rows.dart';
-import '../../../demo/demo_calendar.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../events/screens/event_form_screen.dart';
+import '../../events/domain/occurrences.dart';
+import '../../events/widgets/occurrence_row.dart';
 import '../../home/widgets/add_action.dart';
 import '../../tasks/widgets/task_sheet.dart';
+import '../../tasks/widgets/task_tile.dart';
 import '../widgets/day_timeline.dart';
 
-class DayScreen extends StatefulWidget {
-  const DayScreen({super.key, required this.calendar, required this.day, required this.onDayChanged});
+class DayScreen extends ConsumerWidget {
+  const DayScreen({super.key, required this.day, required this.onDayChanged});
 
-  final DemoCalendar calendar;
   final DateTime day;
   final ValueChanged<DateTime> onDayChanged;
 
-  @override
-  State<DayScreen> createState() => _DayScreenState();
-}
-
-class _DayScreenState extends State<DayScreen> {
-  late final DateTime _today = DateUtils.dateOnly(DateTime.now());
-
-  void _shift(int delta) => widget.onDayChanged(DateUtils.addDaysToDate(widget.day, delta));
+  void _shift(int delta) => onDayChanged(addDays(day, delta));
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final day = widget.day;
-    final events = widget.calendar.eventsOn(day);
-    final allDay = events.where((e) => e.allDay).toList();
-    final timed = events.where((e) => !e.allDay).toList();
-    final tasks = widget.calendar.tasksOn(day);
-    final isToday = DateUtils.isSameDay(day, _today);
-    final offset = daysBetween(_today, day);
+    final today = ref.watch(todayProvider);
+    final isToday = DateUtils.isSameDay(day, today);
 
     return Scaffold(
       appBar: KoloAppBar(
@@ -49,11 +38,19 @@ class _DayScreenState extends State<DayScreen> {
           if (!isToday)
             IconButton(
               tooltip: l.today,
-              onPressed: () => widget.onDayChanged(_today),
+              onPressed: () => onDayChanged(today),
               icon: const Icon(Icons.today_rounded),
             ),
-          IconButton(tooltip: l.previousDay, onPressed: () => _shift(-1), icon: const Icon(Icons.chevron_left_rounded)),
-          IconButton(tooltip: l.nextDay, onPressed: () => _shift(1), icon: const Icon(Icons.chevron_right_rounded)),
+          IconButton(
+            tooltip: l.previousDay,
+            onPressed: () => _shift(-1),
+            icon: const Icon(Icons.chevron_left_rounded),
+          ),
+          IconButton(
+            tooltip: l.nextDay,
+            onPressed: () => _shift(1),
+            icon: const Icon(Icons.chevron_right_rounded),
+          ),
         ],
       ),
       body: GestureDetector(
@@ -61,54 +58,66 @@ class _DayScreenState extends State<DayScreen> {
           final v = d.primaryVelocity ?? 0;
           if (v.abs() > 300) _shift(v < 0 ? 1 : -1);
         },
-        child: ListView(
-          padding: EdgeInsets.symmetric(
-            horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
-            vertical: KoloSpace.sm,
-          ),
-          children: [
-            Text(
-              switch (offset) {
-                0 => l.today,
-                1 => l.tomorrow,
-                _ => DateFormat.y(localeTag(context)).format(day),
-              },
-              style: text.titleMedium?.copyWith(
-                color: isToday ? context.koloColors.accent : scheme.onSurfaceVariant,
-              ),
-            ),
-            if (allDay.isNotEmpty)
-              KoloSection(
-                title: l.allDay,
-                children: [
-                  for (final e in allDay)
-                    EventRow(
-                      title: e.title,
-                      subtitle: e.years != null
-                          ? l.turns(l.yearsCount(e.years!))
-                          : e.isMultiDay
-                          ? l.tripDay(daysBetween(e.firstDay, day) + 1, daysBetween(e.firstDay, e.lastDay) + 1)
-                          : null,
-                      stripe: stripeColor(context, e.category?.color),
-                      onTap: () => openEventForm(context, event: e),
-                    ),
-                ],
-              ),
-            const SizedBox(height: KoloSpace.sm),
-            KoloSection(
-              title: l.dayPlan,
-              children: [
-                for (final t in tasks)
-                  TaskRow(title: t.title, done: t.done, onToggle: () => setState(() => t.done = !t.done)),
-                AddRow(label: l.addTask, onTap: () => openTaskSheet(context, day: day)),
-              ],
-            ),
-            const SizedBox(height: KoloSpace.md),
-            DayTimeline(day: day, events: timed, now: isToday ? DateTime.now() : null),
-          ],
-        ),
+        child: CalendarView(builder: (data) => _content(context, data, today)),
       ),
       bottomNavigationBar: AddAction(day: day),
+    );
+  }
+
+  Widget _content(BuildContext context, CalendarData data, DateTime today) {
+    final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final found = occurrences(data.events, day, day);
+    final allDay = found.where((o) => o.event.allDay).toList();
+    final timed = found.where((o) => !o.event.allDay).toList();
+    final isToday = DateUtils.isSameDay(day, today);
+
+    return ListView(
+      padding: EdgeInsets.symmetric(
+        horizontal: koloSidePadding(MediaQuery.sizeOf(context).width),
+        vertical: KoloSpace.sm,
+      ),
+      children: [
+        Text(
+          switch (daysBetween(today, day)) {
+            0 => l.today,
+            1 => l.tomorrow,
+            _ => DateFormat.y(localeTag(context)).format(day),
+          },
+          style: text.titleMedium?.copyWith(
+            color: isToday
+                ? context.koloColors.accent
+                : scheme.onSurfaceVariant,
+          ),
+        ),
+        if (allDay.isNotEmpty)
+          KoloSection(
+            title: l.allDay,
+            children: [
+              for (final o in allDay)
+                OccurrenceRow(o, day: day, color: data.colorOf(o.event)),
+            ],
+          ),
+        const SizedBox(height: KoloSpace.sm),
+        KoloSection(
+          title: l.dayPlan,
+          children: [
+            for (final t in data.tasksOn(day)) TaskTile(t),
+            AddRow(
+              label: l.addTask,
+              onTap: () => openTaskSheet(context, day: day),
+            ),
+          ],
+        ),
+        const SizedBox(height: KoloSpace.md),
+        DayTimeline(
+          day: day,
+          events: timed,
+          colorOf: data.colorOf,
+          now: isToday ? DateTime.now() : null,
+        ),
+      ],
     );
   }
 }

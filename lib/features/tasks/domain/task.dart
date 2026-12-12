@@ -1,5 +1,12 @@
 class Task {
-  const Task({this.id, required this.title, required this.date, this.minute, this.done = false, this.remind = false});
+  const Task({
+    this.id,
+    required this.title,
+    required this.date,
+    this.minute,
+    this.done = false,
+    this.remind = false,
+  });
 
   final int? id;
   final String title;

@@ -3,14 +3,16 @@ import 'package:kolo_app/kolo_app.dart';
 
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/format.dart';
-import '../../../demo/home_demo.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../events/domain/occurrences.dart';
+import '../../events/screens/event_form_screen.dart';
+import '../../reminders/widgets/reminder_label.dart';
 
 /// The nearest important date, with the screen's one big number.
 class NextCard extends StatelessWidget {
-  const NextCard(this.date, {super.key, required this.today});
+  const NextCard(this.occurrence, {super.key, required this.today});
 
-  final UpcomingDate date;
+  final Occurrence occurrence;
   final DateTime today;
 
   @override
@@ -19,54 +21,79 @@ class NextCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     final accent = context.koloColors.accent;
-    final days = daysBetween(today, date.date);
-    final years = date.years;
-    final reminderDays = date.reminderDays;
-    final reminderTime = date.reminderTime;
+    final event = occurrence.event;
+    final days = daysBetween(today, occurrence.date);
+    final years = occurrence.years;
+    final reminder = event.reminders.firstOrNull;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(KoloSpace.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(date.title, style: text.titleLarge),
-            const SizedBox(height: KoloSpace.xs),
-            if (days < 2)
-              Text(days == 0 ? l.today : l.tomorrow, style: text.displaySmall?.copyWith(color: accent))
-            else
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.end,
-                spacing: KoloSpace.sm,
-                children: [
-                  Text('$days', style: text.displayLarge?.copyWith(color: accent, height: 1.1)),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: KoloSpace.sm),
-                    child: Text(l.daysUnit(days), style: text.titleMedium?.copyWith(color: muted)),
+      child: InkWell(
+        onTap: () => openEventForm(context, event: event),
+        child: Padding(
+          padding: const EdgeInsets.all(KoloSpace.md),
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(event.title, style: text.titleLarge),
+                const SizedBox(height: KoloSpace.xs),
+                if (days < 2)
+                  Text(
+                    days == 0 ? l.today : l.tomorrow,
+                    style: text.displaySmall?.copyWith(color: accent),
+                  )
+                else
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.end,
+                    spacing: KoloSpace.sm,
+                    children: [
+                      Text(
+                        '$days',
+                        style: text.displayLarge?.copyWith(
+                          color: accent,
+                          height: 1.1,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: KoloSpace.sm),
+                        child: Text(
+                          l.daysUnit(days),
+                          style: text.titleMedium?.copyWith(color: muted),
+                        ),
+                      ),
+                    ],
+                  ),
+                const SizedBox(height: KoloSpace.xs),
+                Text(
+                  [
+                    dayLabel(context, occurrence.date),
+                    if (years != null) l.turns(l.yearsCount(years)),
+                  ].join(' · '),
+                  style: text.bodyLarge,
+                ),
+                if (reminder != null) ...[
+                  const SizedBox(height: KoloSpace.md),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.notifications_none_rounded,
+                        size: 18,
+                        color: muted,
+                      ),
+                      const SizedBox(width: KoloSpace.sm),
+                      Expanded(
+                        child: Text(
+                          reminderLabel(context, reminder),
+                          style: text.bodyMedium?.copyWith(color: muted),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
-              ),
-            const SizedBox(height: KoloSpace.xs),
-            Text(
-              [dayLabel(context, date.date), if (years != null) l.turns(l.yearsCount(years))].join(' · '),
-              style: text.bodyLarge,
+              ],
             ),
-            if (reminderDays != null && reminderTime != null) ...[
-              const SizedBox(height: KoloSpace.md),
-              Row(
-                children: [
-                  Icon(Icons.notifications_none_rounded, size: 18, color: muted),
-                  const SizedBox(width: KoloSpace.sm),
-                  Expanded(
-                    child: Text(
-                      l.reminderBefore(reminderDays, timeLabel(context, reminderTime)),
-                      style: text.bodyMedium?.copyWith(color: muted),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );

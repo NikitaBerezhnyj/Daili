@@ -66,20 +66,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String reminderBefore(int days, String time) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'Нагадаю за $days дня о $time',
-      many: 'Нагадаю за $days днів о $time',
-      few: 'Нагадаю за $days дні о $time',
-      one: 'Нагадаю за $days день о $time',
-      zero: 'Нагадаю в цей день о $time',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String showAll(int count) {
     return 'Показати всі ($count)';
   }
@@ -200,9 +186,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get repeatCustom => 'Власне…';
 
   @override
-  String get repeatCustomSoon => 'Власні повтори — скоро';
-
-  @override
   String get reminders => 'Нагадування';
 
   @override
@@ -261,9 +244,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get notes => 'Нотатки';
 
   @override
-  String get demoNotSaved => 'Це демо — поки нічого не зберігається';
-
-  @override
   String get scopeTitle => 'Змінити повторювану подію';
 
   @override
@@ -306,4 +286,40 @@ class AppLocalizationsUk extends AppLocalizations {
   String tripDay(int n, int total) {
     return 'День $n з $total';
   }
+
+  @override
+  String get categoryPersonal => 'Особисте';
+
+  @override
+  String get categoryWork => 'Робота';
+
+  @override
+  String get categoryBirthdays => 'Дні народження';
+
+  @override
+  String get categoryHolidays => 'Свята';
+
+  @override
+  String get delete => 'Видалити';
+
+  @override
+  String get deleteEventTitle => 'Видалити подію?';
+
+  @override
+  String get deleteSeriesMessage => 'Усі її повторення теж буде видалено.';
+
+  @override
+  String get deleteTaskTitle => 'Видалити завдання?';
+
+  @override
+  String get discardTitle => 'Відкинути зміни?';
+
+  @override
+  String get discard => 'Відкинути';
+
+  @override
+  String get endBeforeStart => 'Кінець раніше за початок';
+
+  @override
+  String get editTask => 'Редагувати завдання';
 }

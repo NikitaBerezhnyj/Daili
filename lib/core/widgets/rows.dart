@@ -5,7 +5,14 @@ import '../utils/format.dart';
 import 'text_scale.dart';
 
 class EventRow extends StatelessWidget {
-  const EventRow({super.key, required this.title, required this.stripe, this.start, this.subtitle, this.onTap});
+  const EventRow({
+    super.key,
+    required this.title,
+    required this.stripe,
+    this.start,
+    this.subtitle,
+    this.onTap,
+  });
 
   final String title;
   final Color stripe;
@@ -22,7 +29,10 @@ class EventRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: KoloSpace.md, vertical: KoloSpace.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: KoloSpace.md,
+          vertical: KoloSpace.sm,
+        ),
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -33,11 +43,20 @@ class EventRow extends StatelessWidget {
                     ? null
                     : Text(
                         timeLabel(context, start),
-                        style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: koloTabularFigures),
+                        style: text.bodyMedium?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                          fontFeatures: koloTabularFigures,
+                        ),
                       ),
               ),
               const SizedBox(width: KoloSpace.sm),
-              Container(width: 4, decoration: BoxDecoration(color: stripe, borderRadius: BorderRadius.circular(2))),
+              Container(
+                width: 4,
+                decoration: BoxDecoration(
+                  color: stripe,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -47,7 +66,10 @@ class EventRow extends StatelessWidget {
                     if (subtitle != null)
                       Text(
                         subtitle!,
-                        style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontFeatures: koloTabularFigures),
+                        style: text.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                          fontFeatures: koloTabularFigures,
+                        ),
                       ),
                   ],
                 ),
@@ -61,11 +83,21 @@ class EventRow extends StatelessWidget {
 }
 
 class TaskRow extends StatelessWidget {
-  const TaskRow({super.key, required this.title, required this.done, required this.onToggle, this.subtitle});
+  const TaskRow({
+    super.key,
+    required this.title,
+    required this.done,
+    required this.onToggle,
+    required this.onEdit,
+    required this.editLabel,
+    this.subtitle,
+  });
 
   final String title;
   final bool done;
   final VoidCallback onToggle;
+  final VoidCallback onEdit;
+  final String editLabel;
   final String? subtitle;
 
   @override
@@ -73,13 +105,18 @@ class TaskRow extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
 
-    return MergeSemantics(
+    final toggle = MergeSemantics(
       child: InkWell(
         onTap: onToggle,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: KoloSpace.md, vertical: KoloSpace.xs),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              KoloSpace.md,
+              KoloSpace.xs,
+              0,
+              KoloSpace.xs,
+            ),
             child: Row(
               children: [
                 SizedBox(
@@ -106,7 +143,13 @@ class TaskRow extends StatelessWidget {
                           decoration: done ? TextDecoration.lineThrough : null,
                         ),
                       ),
-                      if (subtitle != null) Text(subtitle!, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                      if (subtitle != null)
+                        Text(
+                          subtitle!,
+                          style: text.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -115,6 +158,18 @@ class TaskRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    return Row(
+      children: [
+        Expanded(child: toggle),
+        IconButton(
+          tooltip: editLabel,
+          onPressed: onEdit,
+          icon: const Icon(Icons.edit_rounded, size: 20),
+        ),
+        const SizedBox(width: KoloSpace.xs),
+      ],
     );
   }
 }
@@ -138,9 +193,16 @@ class AddRow extends StatelessWidget {
             children: [
               SizedBox(
                 width: leadWidth(context),
-                child: Align(alignment: AlignmentDirectional.centerStart, child: Icon(Icons.add_rounded, color: color)),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Icon(Icons.add_rounded, color: color),
+                ),
               ),
-              Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: color)),
+              Text(
+                label,
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(color: color),
+              ),
             ],
           ),
         ),

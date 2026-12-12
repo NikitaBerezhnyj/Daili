@@ -23,7 +23,10 @@ class AppDatabase extends _$AppDatabase {
       await m.createAll();
       for (final (i, name) in seedCategories.indexed) {
         await into(categories).insert(
-          CategoriesCompanion.insert(name: name, color: categoryColors[i % categoryColors.length]),
+          CategoriesCompanion.insert(
+            name: name,
+            color: categoryColors[i % categoryColors.length],
+          ),
         );
       }
     },

@@ -15,44 +15,58 @@ void main() {
   late TasksRepository tasks;
 
   setUp(() {
-    db = AppDatabase(NativeDatabase.memory(), seedCategories: ['Personal', 'Work']);
+    db = AppDatabase(
+      NativeDatabase.memory(),
+      seedCategories: ['Personal', 'Work'],
+    );
     events = EventsRepository(db);
     categories = CategoriesRepository(db);
     tasks = TasksRepository(db);
   });
   tearDown(() => db.close());
 
-  Event trip({int? id, int? categoryId, List<Reminder> reminders = const []}) => Event(
-    id: id,
-    title: 'Trip',
-    start: DateTime(2027, 3, 28, 3, 30),
-    end: DateTime(2027, 3, 29, 10),
-    categoryId: categoryId,
-    place: 'Lviv',
-    notes: 'tickets',
-    rule: const RecurrenceRule(Frequency.yearly),
-    isTracked: true,
-    reminders: reminders,
-  );
+  Event trip({int? id, int? categoryId, List<Reminder> reminders = const []}) =>
+      Event(
+        id: id,
+        title: 'Trip',
+        start: DateTime(2027, 3, 28, 3, 30),
+        end: DateTime(2027, 3, 29, 10),
+        categoryId: categoryId,
+        place: 'Lviv',
+        notes: 'tickets',
+        rule: const RecurrenceRule(Frequency.yearly),
+        isTracked: true,
+        reminders: reminders,
+      );
 
   test('an event comes back as it was saved, with its reminders', () async {
-    final id = await events.save(trip(reminders: const [Reminder.before(15), Reminder.onDay(1, 540)]));
+    final id = await events.save(
+      trip(reminders: const [Reminder.before(15), Reminder.onDay(1, 540)]),
+    );
 
     final saved = (await events.watchAll().first).single;
     expect(saved.id, id);
     expect(saved.title, 'Trip');
     expect(saved.start, DateTime(2027, 3, 28, 3, 30));
     expect(saved.end, DateTime(2027, 3, 29, 10));
-    expect((saved.place, saved.notes, saved.isTracked, saved.allDay), ('Lviv', 'tickets', true, false));
+    expect(
+      (saved.place, saved.notes, saved.isTracked, saved.allDay),
+      ('Lviv', 'tickets', true, false),
+    );
     expect(saved.rule, const RecurrenceRule(Frequency.yearly));
-    expect(saved.reminders, unorderedEquals(const [Reminder.before(15), Reminder.onDay(1, 540)]));
+    expect(
+      saved.reminders,
+      unorderedEquals(const [Reminder.before(15), Reminder.onDay(1, 540)]),
+    );
   });
 
   test('saving again replaces the event and its reminders', () async {
     final id = await events.save(trip(reminders: const [Reminder.before(15)]));
     await events.save(trip(id: id, reminders: const [Reminder.before(60)]));
 
-    expect((await events.watchAll().first).single.reminders, const [Reminder.before(60)]);
+    expect((await events.watchAll().first).single.reminders, const [
+      Reminder.before(60),
+    ]);
   });
 
   test('a deleted event is gone', () async {
@@ -75,13 +89,26 @@ void main() {
   });
 
   test('a task keeps its day and time, and can be done and moved', () async {
-    final id = await tasks.save(Task(title: 'Call', date: DateTime(2026, 12, 12), minute: 600, remind: true));
+    final id = await tasks.save(
+      Task(
+        title: 'Call',
+        date: DateTime(2026, 12, 12),
+        minute: 600,
+        remind: true,
+      ),
+    );
     var task = (await tasks.watchAll().first).single;
-    expect((task.id, task.date, task.minute, task.done, task.remind), (id, DateTime(2026, 12, 12), 600, false, true));
+    expect(
+      (task.id, task.date, task.minute, task.done, task.remind),
+      (id, DateTime(2026, 12, 12), 600, false, true),
+    );
 
     await tasks.save(task.copyWith(done: true, date: DateTime(2026, 12, 13)));
     task = (await tasks.watchAll().first).single;
-    expect((task.date, task.done, task.minute), (DateTime(2026, 12, 13), true, 600));
+    expect(
+      (task.date, task.done, task.minute),
+      (DateTime(2026, 12, 13), true, 600),
+    );
 
     await tasks.delete(id);
     expect(await tasks.watchAll().first, isEmpty);

@@ -17,7 +17,10 @@ class Reminder {
 
   @override
   bool operator ==(Object other) =>
-      other is Reminder && other.minutes == minutes && other.days == days && other.atMinute == atMinute;
+      other is Reminder &&
+      other.minutes == minutes &&
+      other.days == days &&
+      other.atMinute == atMinute;
 
   @override
   int get hashCode => Object.hash(minutes, days, atMinute);

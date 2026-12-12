@@ -26,7 +26,11 @@ class Events extends Table {
   TextColumn get start => text().map(const FloatingDateTime())();
   TextColumn get end => text().map(const FloatingDateTime())();
   BoolColumn get allDay => boolean()();
-  IntColumn get categoryId => integer().nullable().references(Categories, #id, onDelete: KeyAction.setNull)();
+  IntColumn get categoryId => integer().nullable().references(
+    Categories,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   TextColumn get place => text()();
   TextColumn get notes => text()();
   TextColumn get rule => text().nullable()();
@@ -37,7 +41,8 @@ class Events extends Table {
 
 @DataClassName('ReminderRow')
 class Reminders extends Table {
-  IntColumn get eventId => integer().references(Events, #id, onDelete: KeyAction.cascade)();
+  IntColumn get eventId =>
+      integer().references(Events, #id, onDelete: KeyAction.cascade)();
   IntColumn get days => integer()();
   IntColumn get minutes => integer()();
   IntColumn get atMinute => integer().nullable()();
@@ -46,14 +51,19 @@ class Reminders extends Table {
 /// One occurrence of a series changed or removed on its own.
 @DataClassName('OverrideRow')
 class Overrides extends Table {
-  IntColumn get eventId => integer().references(Events, #id, onDelete: KeyAction.cascade)();
+  IntColumn get eventId =>
+      integer().references(Events, #id, onDelete: KeyAction.cascade)();
   TextColumn get date => text().map(const FloatingDateTime())();
   BoolColumn get deleted => boolean()();
   TextColumn get title => text()();
   TextColumn get start => text().map(const FloatingDateTime())();
   TextColumn get end => text().map(const FloatingDateTime())();
   BoolColumn get allDay => boolean()();
-  IntColumn get categoryId => integer().nullable().references(Categories, #id, onDelete: KeyAction.setNull)();
+  IntColumn get categoryId => integer().nullable().references(
+    Categories,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   TextColumn get place => text()();
   TextColumn get notes => text()();
 

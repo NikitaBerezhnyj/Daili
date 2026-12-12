@@ -150,12 +150,6 @@ abstract class AppLocalizations {
   /// **'Turns {years}'**
   String turns(String years);
 
-  /// No description provided for @reminderBefore.
-  ///
-  /// In en, this message translates to:
-  /// **'{days, plural, =0{Reminder on the day at {time}} one{Reminder {days} day before at {time}} other{Reminder {days} days before at {time}}}'**
-  String reminderBefore(int days, String time);
-
   /// No description provided for @showAll.
   ///
   /// In en, this message translates to:
@@ -372,12 +366,6 @@ abstract class AppLocalizations {
   /// **'Custom…'**
   String get repeatCustom;
 
-  /// No description provided for @repeatCustomSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom repeats are coming soon'**
-  String get repeatCustomSoon;
-
   /// No description provided for @reminders.
   ///
   /// In en, this message translates to:
@@ -462,12 +450,6 @@ abstract class AppLocalizations {
   /// **'Notes'**
   String get notes;
 
-  /// No description provided for @demoNotSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'This is a demo, nothing is saved yet'**
-  String get demoNotSaved;
-
   /// No description provided for @scopeTitle.
   ///
   /// In en, this message translates to:
@@ -551,6 +533,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day {n} of {total}'**
   String tripDay(int n, int total);
+
+  /// No description provided for @categoryPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get categoryPersonal;
+
+  /// No description provided for @categoryWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get categoryWork;
+
+  /// No description provided for @categoryBirthdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthdays'**
+  String get categoryBirthdays;
+
+  /// No description provided for @categoryHolidays.
+  ///
+  /// In en, this message translates to:
+  /// **'Holidays'**
+  String get categoryHolidays;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this event?'**
+  String get deleteEventTitle;
+
+  /// No description provided for @deleteSeriesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All its repeats will be deleted too.'**
+  String get deleteSeriesMessage;
+
+  /// No description provided for @deleteTaskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this task?'**
+  String get deleteTaskTitle;
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the changes?'**
+  String get discardTitle;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @endBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end is before the start'**
+  String get endBeforeStart;
+
+  /// No description provided for @editTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get editTask;
 }
 
 class _AppLocalizationsDelegate

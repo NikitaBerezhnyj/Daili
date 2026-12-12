@@ -8,12 +8,20 @@ class TasksRepository {
 
   final AppDatabase _db;
 
-  Stream<List<Task>> watchAll() => (_db.select(_db.tasks)..orderBy([(t) => OrderingTerm(expression: t.id)]))
-      .watch()
-      .map(
+  Stream<List<Task>> watchAll() =>
+      (_db.select(
+        _db.tasks,
+      )..orderBy([(t) => OrderingTerm(expression: t.id)])).watch().map(
         (rows) => [
           for (final r in rows)
-            Task(id: r.id, title: r.title, date: r.date, minute: r.minute, done: r.done, remind: r.remind),
+            Task(
+              id: r.id,
+              title: r.title,
+              date: r.date,
+              minute: r.minute,
+              done: r.done,
+              remind: r.remind,
+            ),
         ],
       );
 
@@ -35,5 +43,6 @@ class TasksRepository {
     return task.id ?? id;
   }
 
-  Future<void> delete(int id) => (_db.delete(_db.tasks)..where((t) => t.id.equals(id))).go();
+  Future<void> delete(int id) =>
+      (_db.delete(_db.tasks)..where((t) => t.id.equals(id))).go();
 }

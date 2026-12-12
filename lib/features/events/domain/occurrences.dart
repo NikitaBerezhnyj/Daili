@@ -13,7 +13,13 @@ class Occurrence {
   DateTime get lastDay => addDays(date, event.extraDays);
   bool get isMultiDay => event.allDay && event.extraDays > 0;
 
-  DateTime get start => DateTime(date.year, date.month, date.day, event.start.hour, event.start.minute);
+  DateTime get start => DateTime(
+    date.year,
+    date.month,
+    date.day,
+    event.start.hour,
+    event.start.minute,
+  );
   DateTime get end => start.add(event.end.difference(event.start));
 
   int? get years {
@@ -22,11 +28,16 @@ class Occurrence {
     return years > 0 ? years : null;
   }
 
-  bool covers(DateTime day) => daysBetween(date, day) >= 0 && daysBetween(day, lastDay) >= 0;
+  bool covers(DateTime day) =>
+      daysBetween(date, day) >= 0 && daysBetween(day, lastDay) >= 0;
 }
 
 /// Occurrences that touch any day from [from] to [to], both included.
-List<Occurrence> occurrences(Iterable<Event> events, DateTime from, DateTime to) {
+List<Occurrence> occurrences(
+  Iterable<Event> events,
+  DateTime from,
+  DateTime to,
+) {
   final found = <Occurrence>[];
   for (final event in events) {
     for (final date in _dates(event)) {
@@ -65,7 +76,9 @@ Iterable<DateTime> _dates(Event event) sync* {
       case Frequency.yearly:
         final date = DateTime(first.year + i, first.month, first.day);
         // 29 February rolls over into March in other years.
-        yield date.month == first.month ? date : DateTime(date.year, date.month, 0);
+        yield date.month == first.month
+            ? date
+            : DateTime(date.year, date.month, 0);
     }
   }
 }

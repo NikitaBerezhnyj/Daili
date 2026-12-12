@@ -60,18 +60,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String reminderBefore(int days, String time) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'Te aviso $days días antes a las $time',
-      one: 'Te aviso $days día antes a las $time',
-      zero: 'Te aviso ese día a las $time',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String showAll(int count) {
     return 'Ver todas ($count)';
   }
@@ -192,10 +180,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get repeatCustom => 'Personalizado…';
 
   @override
-  String get repeatCustomSoon =>
-      'Las repeticiones personalizadas llegarán pronto';
-
-  @override
   String get reminders => 'Recordatorios';
 
   @override
@@ -252,9 +236,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notes => 'Notas';
 
   @override
-  String get demoNotSaved => 'Es una demo: todavía no se guarda nada';
-
-  @override
   String get scopeTitle => 'Cambiar un evento repetido';
 
   @override
@@ -297,4 +278,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String tripDay(int n, int total) {
     return 'Día $n de $total';
   }
+
+  @override
+  String get categoryPersonal => 'Personal';
+
+  @override
+  String get categoryWork => 'Trabajo';
+
+  @override
+  String get categoryBirthdays => 'Cumpleaños';
+
+  @override
+  String get categoryHolidays => 'Festivos';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get deleteEventTitle => '¿Eliminar este evento?';
+
+  @override
+  String get deleteSeriesMessage =>
+      'También se eliminarán todas sus repeticiones.';
+
+  @override
+  String get deleteTaskTitle => '¿Eliminar esta tarea?';
+
+  @override
+  String get discardTitle => '¿Descartar los cambios?';
+
+  @override
+  String get discard => 'Descartar';
+
+  @override
+  String get endBeforeStart => 'El fin es anterior al inicio';
+
+  @override
+  String get editTask => 'Editar tarea';
 }

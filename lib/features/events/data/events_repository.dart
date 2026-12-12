@@ -11,7 +11,10 @@ class EventsRepository {
 
   Stream<List<Event>> watchAll() {
     final query = _db.select(_db.events).join([
-      leftOuterJoin(_db.reminders, _db.reminders.eventId.equalsExp(_db.events.id)),
+      leftOuterJoin(
+        _db.reminders,
+        _db.reminders.eventId.equalsExp(_db.events.id),
+      ),
     ]);
     return query.watch().map((rows) {
       final records = <int, EventRecord>{};
@@ -20,9 +23,13 @@ class EventsRepository {
         final record = row.readTable(_db.events);
         records[record.id] = record;
         final reminder = row.readTableOrNull(_db.reminders);
-        if (reminder != null) (reminders[record.id] ??= []).add(_reminder(reminder));
+        if (reminder != null) {
+          (reminders[record.id] ??= []).add(_reminder(reminder));
+        }
       }
-      return [for (final r in records.values) _event(r, reminders[r.id] ?? const [])];
+      return [
+        for (final r in records.values) _event(r, reminders[r.id] ?? const []),
+      ];
     });
   }
 
@@ -47,8 +54,12 @@ class EventsRepository {
       id = await _db.into(_db.events).insert(row);
     } else {
       // Not a replace: that deletes the row and takes its overrides with it.
-      await (_db.update(_db.events)..where((e) => e.id.equals(event.id!))).write(row);
-      await (_db.delete(_db.reminders)..where((r) => r.eventId.equals(event.id!))).go();
+      await (_db.update(
+        _db.events,
+      )..where((e) => e.id.equals(event.id!))).write(row);
+      await (_db.delete(
+        _db.reminders,
+      )..where((r) => r.eventId.equals(event.id!))).go();
     }
     for (final reminder in event.reminders) {
       await _db
@@ -65,11 +76,14 @@ class EventsRepository {
     return id;
   });
 
-  Future<void> delete(int id) => (_db.delete(_db.events)..where((e) => e.id.equals(id))).go();
+  Future<void> delete(int id) =>
+      (_db.delete(_db.events)..where((e) => e.id.equals(id))).go();
 
   Reminder _reminder(ReminderRow row) {
     final at = row.atMinute;
-    return at == null ? Reminder.before(row.minutes) : Reminder.onDay(row.days, at);
+    return at == null
+        ? Reminder.before(row.minutes)
+        : Reminder.onDay(row.days, at);
   }
 
   Event _event(EventRecord r, List<Reminder> reminders) => Event(
@@ -81,7 +95,9 @@ class EventsRepository {
     categoryId: r.categoryId,
     place: r.place,
     notes: r.notes,
-    rule: r.rule == null ? null : RecurrenceRule(Frequency.values.byName(r.rule!)),
+    rule: r.rule == null
+        ? null
+        : RecurrenceRule(Frequency.values.byName(r.rule!)),
     isAnniversary: r.isAnniversary,
     countsYears: r.countsYears,
     isTracked: r.isTracked,
