@@ -12,21 +12,24 @@ Daili показує, а не вирішує за користувача: ніч
 
 ## Стек
 
-Як у сусідньому `../Pedali`: Flutter, Riverpod 3, drift, flutter_local_notifications + timezone, intl з `flutter_localizations` (uk + en). Новий пакет — лише з причиною.
+Як у сусідньому `../Pedali`: Flutter, Riverpod 3, drift, flutter_local_notifications + timezone, intl з `flutter_localizations` (uk, en, es, fr). Тема, налаштування й базові віджети — з `kolo_app` ([Kolo Core](../Core/README.md), [дизайн](../Core/DESIGN.md)). Новий пакет — лише з причиною.
 
 ## Структура
 
+Спільна для застосунків Kolo ([App layout](../Core/README.md)):
+
 ```
 lib/
-  calendar/      чиста календарна логіка: без імпортів Flutter, drift, плагінів
-  data/          drift: схема, міграції, репозиторії
-  features/<x>/  screens, widgets, providers (month, day, event_form, tasks, home, search, settings, backup)
-  notifications/ планування нагадувань
+  main.dart   лише запуск
+  app/        віджет застосунку (seed, icon)
+  core/       спільне для кількох фіч: db/, utils/, widgets/
+  features/<x>/{data,domain,providers,screens,widgets}
   l10n/
 test/
-  calendar/      unit-тести логіки
-  integration/   справжня SQLite у пам'яті (NativeDatabase.memory()), без mocks бази
+  features/<x>/   повторює lib/
 ```
+
+`features/*/domain/` — чиста календарна логіка: без імпортів Flutter, drift і плагінів.
 
 ## Терміни → код
 
@@ -47,13 +50,13 @@ test/
 
 - Час «плаваючий»: дата й час без пояса, ніякого UTC для подій ([ADR 0001](docs/adr/0001-floating-time.md)). Пояс потрібен лише для планування сповіщень.
 - Повторення не зберігаються в базі — розгортаються з правила за запитаний діапазон; у базі лише правило й винятки.
-- Сповіщення плануються на ~30 днів уперед (ліміт Android ~500 будильників).
+- Плануються найближчі ~200 нагадувань без обмеження за датою (ліміт Android ~500 будильників).
 - Формат резервної копії JSON має поле версії; зміна формату = нова версія + імпорт старих.
 - Міграції drift — для кожної зміни схеми після 1.0.0, з тестом.
 
 ## Тести
 
-- `lib/calendar/` пишеться через TDD: повтори, винятки, річниці, нагадування, багатоденні події.
+- `features/*/domain/` пишеться через TDD: повтори, винятки, річниці, нагадування, багатоденні події.
 - Інтеграційні тести на SQLite у пам'яті — для збереження/читання серій з винятками, видалення категорій, експорту/імпорту резервної копії.
 - Віджети тестами не покриваються, крім випадків, коли там є логіка.
 - Перед завершенням: `flutter analyze` і `flutter test` мають пройти.

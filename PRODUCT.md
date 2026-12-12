@@ -24,7 +24,7 @@ Flutter, Riverpod 3, drift, flutter_local_notifications — як у Pedali. Де
 
 ## Operating Context
 
-Телефон Android, короткі заходи: глянути, що попереду; додати дату, щойно про неї дізнався; відреагувати на сповіщення. Розповсюдження через GitHub Releases, згодом Google Play. Мови: українська й англійська.
+Телефон Android, короткі заходи: глянути, що попереду; додати дату, щойно про неї дізнався; відреагувати на сповіщення. Розповсюдження через GitHub Releases, згодом Google Play. Мови: українська, англійська, іспанська, французька.
 
 ## Capabilities and Constraints
 

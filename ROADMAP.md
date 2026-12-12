@@ -10,12 +10,12 @@
 
 ## Етап 1 — Перехід на Kolo Core
 
-- [ ] `runKoloApp`, `KoloApp`, чотири мови (uk, en, es, fr)
-- [ ] Структура `app/`, `core/`, `features/`
-- [ ] Оболонка `KoloTabShell`, `KoloAppBar`, `KoloBottomAction`
-- [ ] Головна, Місяць, День, форми на спільних компонентах і токенах
-- [ ] `KoloSettingsScreen`
-- [ ] `DESIGN.md`: лише відмінності від Core
+- [x] `runKoloApp`, `KoloApp`, чотири мови (uk, en, es, fr)
+- [x] Структура `app/`, `core/`, `features/`
+- [x] Оболонка `KoloTabShell`, `KoloAppBar`, `KoloBottomAction`
+- [x] Головна, Місяць, День, форми на спільних компонентах і токенах
+- [x] `KoloSettingsScreen`
+- [x] `DESIGN.md`: лише відмінності від Core
 
 ## Етап 2 — Мінімально корисний застосунок
 
