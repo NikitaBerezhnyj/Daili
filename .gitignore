@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local Core overrides and signing
+pubspec_overrides.yaml
+/android/key.properties
+*.jks
+*.keystore
