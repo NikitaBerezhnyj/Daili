@@ -3,8 +3,20 @@ import '../../reminders/domain/reminder.dart';
 
 enum Frequency { daily, weekly, monthly, yearly }
 
+/// The [week]th [weekday] of a month; week -1 is the last one.
+typedef MonthPosition = ({int week, int weekday});
+
+const _weekdayCodes = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+
 class RecurrenceRule {
-  const RecurrenceRule(this.frequency);
+  const RecurrenceRule(
+    this.frequency, {
+    this.interval = 1,
+    this.weekdays = const {},
+    this.position,
+    this.count,
+    this.until,
+  });
 
   /// A rule from the subset of iCal RRULE that [toRrule] writes.
   factory RecurrenceRule.parse(String rrule) {
@@ -12,21 +24,75 @@ class RecurrenceRule {
       for (final part in rrule.split(';'))
         part.split('=').first: part.split('=').last,
     };
+    final frequency = Frequency.values.byName(parts['FREQ']!.toLowerCase());
+    final days = parts['BYDAY'];
+    final until = parts['UNTIL'];
+    int weekday(String code) => _weekdayCodes.indexOf(code) + 1;
     return RecurrenceRule(
-      Frequency.values.byName(parts['FREQ']!.toLowerCase()),
+      frequency,
+      interval: int.parse(parts['INTERVAL'] ?? '1'),
+      weekdays: days == null || frequency != Frequency.weekly
+          ? const {}
+          : days.split(',').map(weekday).toSet(),
+      position: days == null || frequency != Frequency.monthly
+          ? null
+          : (
+              week: int.parse(days.substring(0, days.length - 2)),
+              weekday: weekday(days.substring(days.length - 2)),
+            ),
+      count: int.tryParse(parts['COUNT'] ?? ''),
+      until: until == null ? null : DateTime.parse(until),
     );
   }
 
-  String toRrule() => 'FREQ=${frequency.name.toUpperCase()}';
-
   final Frequency frequency;
+
+  /// Every how many days, weeks, months or years.
+  final int interval;
+
+  /// Weekly only; empty means the weekday of the start.
+  final Set<int> weekdays;
+
+  /// Monthly only; null means the day of month of the start.
+  final MonthPosition? position;
+
+  /// At most one of [count] and [until] ends a series.
+  final int? count;
+
+  /// The last day the series may fall on.
+  final DateTime? until;
+
+  String toRrule() {
+    final at = position;
+    final last = until;
+    return [
+      'FREQ=${frequency.name.toUpperCase()}',
+      if (interval > 1) 'INTERVAL=$interval',
+      if (weekdays.isNotEmpty)
+        'BYDAY=${(weekdays.toList()..sort()).map((d) => _weekdayCodes[d - 1]).join(',')}',
+      if (at != null) 'BYDAY=${at.week}${_weekdayCodes[at.weekday - 1]}',
+      if (count != null) 'COUNT=$count',
+      if (last != null)
+        'UNTIL=${last.year}${'${last.month}'.padLeft(2, '0')}${'${last.day}'.padLeft(2, '0')}',
+    ].join(';');
+  }
+
+  /// The same rule with another end.
+  RecurrenceRule ending({int? count, DateTime? until}) => RecurrenceRule(
+    frequency,
+    interval: interval,
+    weekdays: weekdays,
+    position: position,
+    count: count,
+    until: until,
+  );
 
   @override
   bool operator ==(Object other) =>
-      other is RecurrenceRule && other.frequency == frequency;
+      other is RecurrenceRule && other.toRrule() == toRrule();
 
   @override
-  int get hashCode => frequency.hashCode;
+  int get hashCode => toRrule().hashCode;
 }
 
 /// Dates and times are floating: local values with no time zone (ADR 0001).

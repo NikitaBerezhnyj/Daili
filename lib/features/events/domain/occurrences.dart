@@ -40,7 +40,7 @@ List<Occurrence> occurrences(
 ) {
   final found = <Occurrence>[];
   for (final event in events) {
-    for (final date in _dates(event)) {
+    for (final date in ruleDates(event)) {
       if (daysBetween(date, to) < 0) break;
       final occurrence = Occurrence(event, date);
       if (daysBetween(from, occurrence.lastDay) >= 0) found.add(occurrence);
@@ -56,29 +56,84 @@ int _byDayThenTime(Occurrence a, Occurrence b) {
   return a.start.compareTo(b.start);
 }
 
-/// Start days of [event] in order; endless for a repeating one.
-Iterable<DateTime> _dates(Event event) sync* {
+/// Start days of [event] in order; endless for a series without an end.
+Iterable<DateTime> ruleDates(Event event) sync* {
   final first = DateTime(event.start.year, event.start.month, event.start.day);
   final rule = event.rule;
   if (rule == null) {
     yield first;
     return;
   }
+  var left = rule.count;
   for (var i = 0; ; i++) {
-    switch (rule.frequency) {
-      case Frequency.daily:
-        yield addDays(first, i);
-      case Frequency.weekly:
-        yield addDays(first, i * 7);
-      case Frequency.monthly:
-        final date = DateTime(first.year, first.month + i, first.day);
-        if (date.day == first.day) yield date;
-      case Frequency.yearly:
-        final date = DateTime(first.year + i, first.month, first.day);
-        // 29 February rolls over into March in other years.
-        yield date.month == first.month
-            ? date
-            : DateTime(date.year, date.month, 0);
+    for (final date in _period(first, rule, i * rule.interval)) {
+      if (date.isBefore(first)) continue;
+      final until = rule.until;
+      if (until != null && daysBetween(date, until) < 0) return;
+      if (left != null && left-- == 0) return;
+      yield date;
+    }
+    // A period can be empty, so the end date is checked without a date too.
+    final until = rule.until;
+    if (until != null &&
+        _periodStart(first, rule, i * rule.interval).isAfter(until)) {
+      return;
     }
   }
+}
+
+/// The dates of the period [step] days, weeks, months or years after [first].
+Iterable<DateTime> _period(
+  DateTime first,
+  RecurrenceRule rule,
+  int step,
+) sync* {
+  final start = _periodStart(first, rule, step);
+  switch (rule.frequency) {
+    case Frequency.daily:
+      yield start;
+    case Frequency.weekly:
+      final days = rule.weekdays.isEmpty
+          ? [first.weekday]
+          : (rule.weekdays.toList()..sort());
+      for (final day in days) {
+        yield addDays(start, day - 1);
+      }
+    case Frequency.monthly:
+      final position = rule.position;
+      if (position != null) {
+        yield _inMonth(start, position);
+        return;
+      }
+      final date = DateTime(start.year, start.month, first.day);
+      if (date.month == start.month) yield date;
+    case Frequency.yearly:
+      final date = DateTime(start.year, first.month, first.day);
+      // 29 February rolls over into March in other years.
+      yield date.month == first.month
+          ? date
+          : DateTime(date.year, date.month, 0);
+  }
+}
+
+DateTime _periodStart(DateTime first, RecurrenceRule rule, int step) =>
+    switch (rule.frequency) {
+      Frequency.daily => addDays(first, step),
+      // Weeks run from Monday, as in iCal.
+      Frequency.weekly => addDays(first, step * 7 - (first.weekday - 1)),
+      Frequency.monthly => DateTime(first.year, first.month + step),
+      Frequency.yearly => DateTime(first.year + step),
+    };
+
+DateTime _inMonth(DateTime month, MonthPosition position) {
+  if (position.week > 0) {
+    final offset = (position.weekday - month.weekday) % 7;
+    return DateTime(
+      month.year,
+      month.month,
+      1 + offset + (position.week - 1) * 7,
+    );
+  }
+  final last = DateTime(month.year, month.month + 1, 0);
+  return addDays(last, -((last.weekday - position.weekday) % 7));
 }
