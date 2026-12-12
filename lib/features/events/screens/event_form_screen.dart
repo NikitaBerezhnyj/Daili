@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -13,7 +14,12 @@ import '../../categories/providers/categories_provider.dart';
 import '../../reminders/domain/reminder.dart';
 import '../../reminders/widgets/reminder_label.dart';
 import '../domain/event.dart';
+import '../domain/occurrences.dart';
+import '../domain/series_change.dart';
 import '../providers/events_provider.dart';
+import '../widgets/rule_label.dart';
+import '../widgets/scope_dialog.dart';
+import 'repeat_screen.dart';
 
 enum EventKind { event, anniversary }
 
@@ -37,22 +43,30 @@ const _timedReminders = [
 Future<void> openEventForm(
   BuildContext context, {
   EventKind kind = EventKind.event,
-  Event? event,
+  Occurrence? occurrence,
   DateTime? day,
 }) {
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) => EventFormScreen(kind: kind, event: event, day: day),
+      builder: (_) =>
+          EventFormScreen(kind: kind, occurrence: occurrence, day: day),
     ),
   );
 }
 
 class EventFormScreen extends ConsumerStatefulWidget {
-  const EventFormScreen({super.key, required this.kind, this.event, this.day});
+  const EventFormScreen({
+    super.key,
+    required this.kind,
+    this.occurrence,
+    this.day,
+  });
 
   final EventKind kind;
-  final Event? event;
+
+  /// The occurrence being edited, null for a new event.
+  final Occurrence? occurrence;
   final DateTime? day;
 
   @override
@@ -60,30 +74,46 @@ class EventFormScreen extends ConsumerStatefulWidget {
 }
 
 class _EventFormScreenState extends ConsumerState<EventFormScreen> {
-  late EventKind _kind = widget.event?.isAnniversary == true
+  late final Event? _series = widget.occurrence?.series;
+  // An anniversary is edited as a whole, anything else as the opened date.
+  late final Event? _shown = _series?.isAnniversary == true
+      ? _series
+      : widget.occurrence?.event;
+
+  late EventKind _kind = _series?.isAnniversary == true
       ? EventKind.anniversary
       : widget.kind;
-  late final _title = TextEditingController(text: widget.event?.title);
-  late final _place = TextEditingController(text: widget.event?.place);
-  late final _notes = TextEditingController(text: widget.event?.notes);
+  late final _title = TextEditingController(text: _shown?.title);
+  late final _place = TextEditingController(text: _shown?.place);
+  late final _notes = TextEditingController(text: _shown?.notes);
 
-  late bool _allDay = widget.event?.allDay ?? false;
-  late final DateTime _initialStart =
-      widget.event?.start ?? _nextHourOn(widget.day);
+  late bool _allDay = _shown?.allDay ?? false;
+  late final DateTime _initialStart = _openedStart ?? _nextHourOn(widget.day);
   late final DateTime _initialEnd =
-      widget.event?.end ?? _initialStart.add(const Duration(hours: 1));
+      _openedEnd ?? _initialStart.add(const Duration(hours: 1));
   late DateTime _startDate = _dateOf(_initialStart);
   late DateTime _endDate = _dateOf(_initialEnd);
   late TimeOfDay _startTime = TimeOfDay.fromDateTime(_initialStart);
   late TimeOfDay _endTime = TimeOfDay.fromDateTime(_initialEnd);
-  late Frequency? _repeat = widget.event?.rule?.frequency;
-  late int? _categoryId = widget.event?.categoryId;
-  late bool _tracked = widget.event?.isTracked ?? _isAnniversary;
-  late bool _yearKnown = widget.event?.countsYears ?? false;
+  late RecurrenceRule? _rule = _series?.rule;
+  late int? _categoryId = _shown?.categoryId;
+  late bool _tracked = _series?.isTracked ?? _isAnniversary;
+  late bool _yearKnown = _series?.countsYears ?? false;
   late int _firstYear = _yearKnown ? _startDate.year : DateTime.now().year - 30;
-  late List<Reminder> _reminders =
-      widget.event?.reminders ?? [_defaultReminder];
+  late List<Reminder> _reminders = _series?.reminders ?? [_defaultReminder];
   late final _initial = _fields;
+
+  DateTime? get _openedStart => _series?.isAnniversary == true
+      ? _series!.start
+      : widget.occurrence?.start;
+
+  DateTime? get _openedEnd {
+    final occurrence = widget.occurrence;
+    if (occurrence == null || _series?.isAnniversary == true) {
+      return _series?.end;
+    }
+    return occurrence.event.allDay ? occurrence.lastDay : occurrence.end;
+  }
 
   bool get _isAnniversary => _kind == EventKind.anniversary;
   bool get _effectiveAllDay => _isAnniversary || _allDay;
@@ -96,7 +126,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     _place.text,
     _notes.text,
     (_allDay, _startDate, _endDate, _startTime, _endTime),
-    (_repeat, _categoryId, _tracked, _yearKnown, _firstYear),
+    (_rule, _categoryId, _tracked, _yearKnown, _firstYear),
     _reminders.map((r) => (r.days, r.minutes, r.atMinute)).join(),
   );
 
@@ -131,7 +161,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
 
   void _setKind(EventKind kind) => setState(() {
     _kind = kind;
-    _repeat = null;
+    _rule = null;
     _tracked = _isAnniversary;
     _reminders = [_defaultReminder];
   });
@@ -169,6 +199,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
         _startDate = picked;
       } else {
         final length = daysBetween(_startDate, _endDate);
+        _rule = _rule?.movedWith(_startDate, picked);
         _startDate = picked;
         _endDate = addDays(picked, length);
       }
@@ -199,26 +230,51 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   }
 
   Future<void> _pickRepeat() async {
-    final picked = await showModalBottomSheet<(Frequency?,)>(
+    final l = AppLocalizations.of(context);
+    final presets = [null, for (final f in Frequency.values) RecurrenceRule(f)];
+    // The record tells "no repeat" apart from a dismissed sheet.
+    final picked = await showModalBottomSheet<(RecurrenceRule?, bool)>(
       context: context,
+      isScrollControlled: true,
       builder: (context) => SafeArea(
-        child: RadioGroup<Frequency?>(
-          groupValue: _repeat,
-          onChanged: (v) => Navigator.pop(context, (v,)),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final f in [null, ...Frequency.values])
-                RadioListTile<Frequency?>(
-                  value: f,
-                  title: Text(_repeatLabel(context, f)),
+        child: SingleChildScrollView(
+          child: RadioGroup<RecurrenceRule?>(
+            groupValue: _rule,
+            onChanged: (v) => Navigator.pop(context, (v, false)),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final rule in [
+                  ...presets,
+                  if (!presets.contains(_rule)) _rule,
+                ])
+                  RadioListTile<RecurrenceRule?>(
+                    value: rule,
+                    title: Text(ruleLabel(context, rule, _startDate)),
+                  ),
+                ListTile(
+                  leading: const Icon(Icons.tune_rounded),
+                  title: Text(l.repeatCustom),
+                  onTap: () => Navigator.pop(context, (_rule, true)),
                 ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
-    if (picked != null) setState(() => _repeat = picked.$1);
+    if (picked == null || !mounted) return;
+    var (rule, custom) = picked;
+    if (custom) {
+      rule =
+          await Navigator.of(context).push(
+            MaterialPageRoute<RecurrenceRule>(
+              builder: (_) => RepeatScreen(rule: _rule, start: _startDate),
+            ),
+          ) ??
+          _rule;
+    }
+    setState(() => _rule = rule);
   }
 
   Future<void> _addReminder() async {
@@ -251,9 +307,8 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
             _startDate.day,
           )
         : _startDate;
-    final repeat = _isAnniversary ? Frequency.yearly : _repeat;
     return Event(
-      id: widget.event?.id,
+      id: _series?.id,
       title: _title.text.trim(),
       start: _effectiveAllDay ? date : _at(date, _startTime),
       end: _isAnniversary
@@ -263,7 +318,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
       categoryId: _categoryId,
       place: _isAnniversary ? '' : _place.text.trim(),
       notes: _notes.text.trim(),
-      rule: repeat == null ? null : RecurrenceRule(repeat),
+      rule: _isAnniversary ? const RecurrenceRule(Frequency.yearly) : _rule,
       isAnniversary: _isAnniversary,
       countsYears: _isAnniversary && _yearKnown,
       isTracked: _tracked,
@@ -271,30 +326,63 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     );
   }
 
+  bool get _isSeries => _series?.rule != null && !_series!.isAnniversary;
+
   Future<void> _save() async {
+    final l = AppLocalizations.of(context);
     final event = _event();
-    if (event.end.isBefore(event.start)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).endBeforeStart)),
-      );
+    final until = event.rule?.until;
+    if (event.end.isBefore(event.start) ||
+        (until != null && daysBetween(event.start, until) < 0)) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.endBeforeStart)));
       return;
     }
-    await ref.read(eventsRepositoryProvider).save(event);
+    final repository = ref.read(eventsRepositoryProvider);
+    if (!_isSeries) {
+      await repository.save(event);
+    } else if (_fields != _initial) {
+      final series = _series!;
+      final scope = await askSeriesScope(
+        context,
+        title: l.changeSeriesTitle,
+        // One date cannot have a rule, reminders or a star of its own.
+        allowOne:
+            event.rule == series.rule &&
+            event.isTracked == series.isTracked &&
+            !event.isAnniversary &&
+            listEquals(event.reminders, series.reminders),
+      );
+      if (scope == null) return;
+      await repository.saveAll(changeSeries(widget.occurrence!, event, scope));
+    }
     if (mounted) Navigator.pop(context);
   }
 
   Future<void> _delete() async {
     final l = AppLocalizations.of(context);
-    final event = widget.event!;
-    final confirmed = await showKoloConfirm(
-      context,
-      title: l.deleteEventTitle,
-      message: event.rule == null ? null : l.deleteSeriesMessage,
-      confirmLabel: l.delete,
-      destructive: true,
-    );
-    if (!confirmed) return;
-    await ref.read(eventsRepositoryProvider).delete(event.id!);
+    final repository = ref.read(eventsRepositoryProvider);
+    Event? left;
+    if (_isSeries) {
+      final scope = await askSeriesScope(
+        context,
+        title: l.deleteSeriesTitle,
+        allowOne: true,
+      );
+      if (scope == null) return;
+      left = deleteFromSeries(widget.occurrence!, scope);
+    } else {
+      final confirmed = await showKoloConfirm(
+        context,
+        title: l.deleteEventTitle,
+        confirmLabel: l.delete,
+        destructive: true,
+      );
+      if (!confirmed) return;
+    }
+    await (left == null
+        ? repository.delete(_series!.id!)
+        : repository.save(left));
     if (mounted) Navigator.pop(context);
   }
 
@@ -309,22 +397,6 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     if (confirmed && mounted) Navigator.pop(context);
   }
 
-  String _repeatLabel(BuildContext context, Frequency? repeat) {
-    final l = AppLocalizations.of(context);
-    final tag = localeTag(context);
-    return switch (repeat) {
-      null => l.repeatNone,
-      Frequency.daily => l.repeatDaily,
-      Frequency.weekly => l.repeatWeekly(
-        DateFormat('EEEE', tag).format(_startDate),
-      ),
-      Frequency.monthly => l.repeatMonthly(_startDate.day),
-      Frequency.yearly => l.repeatYearly(
-        DateFormat('d MMMM', tag).format(_startDate),
-      ),
-    };
-  }
-
   int _upcomingAge() {
     final now = _dateOf(DateTime.now());
     final thisYear = DateTime(now.year, _startDate.month, _startDate.day);
@@ -336,7 +408,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final tag = localeTag(context);
-    final isNew = widget.event == null;
+    final isNew = _series == null;
     final title = !isNew
         ? l.editEvent
         : (_isAnniversary ? l.newAnniversary : l.newEvent);
@@ -445,7 +517,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.repeat_rounded),
-                    title: Text(_repeatLabel(context, _repeat)),
+                    title: Text(ruleLabel(context, _rule, _startDate)),
                     onTap: _pickRepeat,
                   ),
                 ],

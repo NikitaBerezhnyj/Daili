@@ -25,7 +25,7 @@ class UpcomingRow extends StatelessWidget {
     final years = occurrence.years;
 
     return ListTile(
-      onTap: () => openEventForm(context, event: occurrence.event),
+      onTap: () => openEventForm(context, occurrence: occurrence),
       title: Text(
         occurrence.event.title,
         maxLines: 1,

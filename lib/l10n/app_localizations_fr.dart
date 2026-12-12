@@ -177,7 +177,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get repeatCustom => 'Personnalisé…';
+  String get repeatCustom => 'Personnalisée…';
 
   @override
   String get reminders => 'Rappels';
@@ -298,10 +298,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteEventTitle => 'Supprimer cet événement ?';
 
   @override
-  String get deleteSeriesMessage =>
-      'Toutes ses répétitions seront aussi supprimées.';
-
-  @override
   String get deleteTaskTitle => 'Supprimer cette tâche ?';
 
   @override
@@ -315,4 +311,138 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editTask => 'Modifier la tâche';
+
+  @override
+  String get repeatTitle => 'Répétition';
+
+  @override
+  String get done => 'OK';
+
+  @override
+  String everyDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tous les $n jours',
+      one: 'Chaque jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Toutes les $n semaines',
+      one: 'Chaque semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tous les $n mois',
+      one: 'Chaque mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tous les $n ans',
+      one: 'Chaque année',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unitDays => 'Jours';
+
+  @override
+  String get unitWeeks => 'Semaines';
+
+  @override
+  String get unitMonths => 'Mois';
+
+  @override
+  String get unitYears => 'Ans';
+
+  @override
+  String repeatOnPosition(String week, String day, String name) {
+    String _temp0 = intl.Intl.selectLogic(week, {
+      'w1': 'Chaque mois, le premier $name',
+      'w2': 'Chaque mois, le deuxième $name',
+      'w3': 'Chaque mois, le troisième $name',
+      'w4': 'Chaque mois, le quatrième $name',
+      'other': 'Chaque mois, le dernier $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get endsNever => 'Jamais';
+
+  @override
+  String get endsOn => 'À une date';
+
+  @override
+  String endsAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Après $n fois',
+      one: 'Après 1 fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String untilDate(String date) {
+    return 'jusqu\'au $date';
+  }
+
+  @override
+  String timesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fois',
+      one: '1 fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pickDate => 'Choisir la date';
+
+  @override
+  String get less => 'Moins';
+
+  @override
+  String get more => 'Plus';
+
+  @override
+  String get changeSeriesTitle => 'Modifier l\'événement répété';
+
+  @override
+  String get deleteSeriesTitle => 'Supprimer l\'événement répété';
+
+  @override
+  String get scopeOne => 'Celui-ci seulement';
+
+  @override
+  String get everyWeek => 'Chaque semaine';
+
+  @override
+  String get everyMonth => 'Chaque mois';
+
+  @override
+  String get everyYear => 'Chaque année';
 }

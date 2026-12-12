@@ -465,13 +465,13 @@ abstract class AppLocalizations {
   /// No description provided for @scopeFollowing.
   ///
   /// In en, this message translates to:
-  /// **'This and following events'**
+  /// **'This and following'**
   String get scopeFollowing;
 
   /// No description provided for @scopeAll.
   ///
   /// In en, this message translates to:
-  /// **'All events'**
+  /// **'All'**
   String get scopeAll;
 
   /// No description provided for @openDay.
@@ -570,12 +570,6 @@ abstract class AppLocalizations {
   /// **'Delete this event?'**
   String get deleteEventTitle;
 
-  /// No description provided for @deleteSeriesMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'All its repeats will be deleted too.'**
-  String get deleteSeriesMessage;
-
   /// No description provided for @deleteTaskTitle.
   ///
   /// In en, this message translates to:
@@ -605,6 +599,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit task'**
   String get editTask;
+
+  /// No description provided for @repeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeatTitle;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @everyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every day} other{Every {n} days}}'**
+  String everyDays(int n);
+
+  /// No description provided for @everyWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every week} other{Every {n} weeks}}'**
+  String everyWeeks(int n);
+
+  /// No description provided for @everyMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every month} other{Every {n} months}}'**
+  String everyMonths(int n);
+
+  /// No description provided for @everyYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every year} other{Every {n} years}}'**
+  String everyYears(int n);
+
+  /// No description provided for @unitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get unitDays;
+
+  /// No description provided for @unitWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get unitWeeks;
+
+  /// No description provided for @unitMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get unitMonths;
+
+  /// No description provided for @unitYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get unitYears;
+
+  /// No description provided for @repeatOnPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{week, select, w1{Monthly on the first {name}} w2{Monthly on the second {name}} w3{Monthly on the third {name}} w4{Monthly on the fourth {name}} other{Monthly on the last {name}}}'**
+  String repeatOnPosition(String week, String day, String name);
+
+  /// No description provided for @endsNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get endsNever;
+
+  /// No description provided for @endsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On a date'**
+  String get endsOn;
+
+  /// No description provided for @endsAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{After 1 time} other{After {n} times}}'**
+  String endsAfter(int n);
+
+  /// No description provided for @untilDate.
+  ///
+  /// In en, this message translates to:
+  /// **'until {date}'**
+  String untilDate(String date);
+
+  /// No description provided for @timesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 time} other{{n} times}}'**
+  String timesCount(int n);
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get pickDate;
+
+  /// No description provided for @less.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get less;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @changeSeriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change repeating event'**
+  String get changeSeriesTitle;
+
+  /// No description provided for @deleteSeriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete repeating event'**
+  String get deleteSeriesTitle;
+
+  /// No description provided for @scopeOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this one'**
+  String get scopeOne;
+
+  /// No description provided for @everyWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get everyWeek;
+
+  /// No description provided for @everyMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get everyMonth;
+
+  /// No description provided for @everyYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get everyYear;
 }
 
 class _AppLocalizationsDelegate

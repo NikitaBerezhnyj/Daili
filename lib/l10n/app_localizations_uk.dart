@@ -183,7 +183,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get repeatCustom => 'Власне…';
+  String get repeatCustom => 'Свій повтор…';
 
   @override
   String get reminders => 'Нагадування';
@@ -250,7 +250,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scopeThis => 'Тільки цю';
 
   @override
-  String get scopeFollowing => 'Цю й наступні';
+  String get scopeFollowing => 'Це й наступні';
 
   @override
   String get scopeAll => 'Усі';
@@ -306,9 +306,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get deleteEventTitle => 'Видалити подію?';
 
   @override
-  String get deleteSeriesMessage => 'Усі її повторення теж буде видалено.';
-
-  @override
   String get deleteTaskTitle => 'Видалити завдання?';
 
   @override
@@ -322,4 +319,185 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get editTask => 'Редагувати завдання';
+
+  @override
+  String get repeatTitle => 'Повтор';
+
+  @override
+  String get done => 'Готово';
+
+  @override
+  String everyDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Кожні $n дня',
+      many: 'Кожні $n днів',
+      few: 'Кожні $n дні',
+      one: 'Кожен $n день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Кожні $n тижня',
+      many: 'Кожні $n тижнів',
+      few: 'Кожні $n тижні',
+      one: 'Кожен $n тиждень',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Кожні $n місяця',
+      many: 'Кожні $n місяців',
+      few: 'Кожні $n місяці',
+      one: 'Кожен $n місяць',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Кожні $n року',
+      many: 'Кожні $n років',
+      few: 'Кожні $n роки',
+      one: 'Кожен $n рік',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unitDays => 'Дні';
+
+  @override
+  String get unitWeeks => 'Тижні';
+
+  @override
+  String get unitMonths => 'Місяці';
+
+  @override
+  String get unitYears => 'Роки';
+
+  @override
+  String repeatOnPosition(String week, String day, String name) {
+    String _temp0 = intl.Intl.selectLogic(week, {
+      'w1': 'Щомісяця в першу $name',
+      'w2': 'Щомісяця в другу $name',
+      'w3': 'Щомісяця в третю $name',
+      'w4': 'Щомісяця в четверту $name',
+      'other': 'Щомісяця в останню $name',
+    });
+    String _temp1 = intl.Intl.selectLogic(week, {
+      'w1': 'Щомісяця в першу $name',
+      'w2': 'Щомісяця в другу $name',
+      'w3': 'Щомісяця в третю $name',
+      'w4': 'Щомісяця в четверту $name',
+      'other': 'Щомісяця в останню $name',
+    });
+    String _temp2 = intl.Intl.selectLogic(week, {
+      'w1': 'Щомісяця в першу $name',
+      'w2': 'Щомісяця в другу $name',
+      'w3': 'Щомісяця в третю $name',
+      'w4': 'Щомісяця в четверту $name',
+      'other': 'Щомісяця в останню $name',
+    });
+    String _temp3 = intl.Intl.selectLogic(week, {
+      'w1': 'Щомісяця в першу $name',
+      'w2': 'Щомісяця в другу $name',
+      'w3': 'Щомісяця в третю $name',
+      'w4': 'Щомісяця в четверту $name',
+      'other': 'Щомісяця в останню $name',
+    });
+    String _temp4 = intl.Intl.selectLogic(week, {
+      'w1': 'Щомісяця в перший $name',
+      'w2': 'Щомісяця в другий $name',
+      'w3': 'Щомісяця в третій $name',
+      'w4': 'Щомісяця в четвертий $name',
+      'other': 'Щомісяця в останній $name',
+    });
+    String _temp5 = intl.Intl.selectLogic(day, {
+      'd3': '$_temp0',
+      'd5': '$_temp1',
+      'd6': '$_temp2',
+      'd7': '$_temp3',
+      'other': '$_temp4',
+    });
+    return '$_temp5';
+  }
+
+  @override
+  String get endsNever => 'Ніколи';
+
+  @override
+  String get endsOn => 'У певну дату';
+
+  @override
+  String endsAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Після $n разу',
+      many: 'Після $n разів',
+      few: 'Після $n разів',
+      one: 'Після $n разу',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String untilDate(String date) {
+    return 'до $date';
+  }
+
+  @override
+  String timesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n раза',
+      many: '$n разів',
+      few: '$n рази',
+      one: '$n раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pickDate => 'Вибрати дату';
+
+  @override
+  String get less => 'Менше';
+
+  @override
+  String get more => 'Більше';
+
+  @override
+  String get changeSeriesTitle => 'Змінити повторювану подію';
+
+  @override
+  String get deleteSeriesTitle => 'Видалити повторювану подію';
+
+  @override
+  String get scopeOne => 'Тільки це';
+
+  @override
+  String get everyWeek => 'Щотижня';
+
+  @override
+  String get everyMonth => 'Щомісяця';
+
+  @override
+  String get everyYear => 'Щороку';
 }

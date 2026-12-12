@@ -14,9 +14,9 @@ const _defaultStartHour = 7;
 
 /// The part of a timed occurrence that falls on the shown day.
 class _Placed {
-  _Placed(this.event, this.start, this.end);
+  _Placed(this.occurrence, this.start, this.end);
 
-  final Event event;
+  final Occurrence occurrence;
   final DateTime start;
   final DateTime end;
   int column = 0;
@@ -32,7 +32,7 @@ List<_Placed> _place(List<Occurrence> events, DateTime day) {
     final start = o.start.isBefore(dayStart) ? dayStart : o.start;
     var end = o.end.isAfter(dayEnd) ? dayEnd : o.end;
     if (!end.isAfter(start)) end = start.add(const Duration(minutes: 30));
-    placed.add(_Placed(o.event, start, end));
+    placed.add(_Placed(o, start, end));
   }
   placed.sort((a, b) => a.start.compareTo(b.start));
 
@@ -145,10 +145,10 @@ class DayTimeline extends StatelessWidget {
                     left: lead + area / p.columns * p.column,
                     width: area / p.columns - 4,
                     child: _Block(
-                      event: p.event,
+                      occurrence: p.occurrence,
                       start: p.start,
                       end: p.end,
-                      color: colorOf(p.event),
+                      color: colorOf(p.occurrence.event),
                     ),
                   ),
                 if (now != null)
@@ -183,19 +183,20 @@ class DayTimeline extends StatelessWidget {
 
 class _Block extends StatelessWidget {
   const _Block({
-    required this.event,
+    required this.occurrence,
     required this.start,
     required this.end,
     required this.color,
   });
 
-  final Event event;
+  final Occurrence occurrence;
   final DateTime start;
   final DateTime end;
   final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final event = occurrence.event;
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final range =
@@ -207,7 +208,7 @@ class _Block extends StatelessWidget {
       borderRadius: KoloRadius.mark,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => openEventForm(context, event: event),
+        onTap: () => openEventForm(context, occurrence: occurrence),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

@@ -28,7 +28,7 @@ class NextCard extends StatelessWidget {
 
     return Card(
       child: InkWell(
-        onTap: () => openEventForm(context, event: event),
+        onTap: () => openEventForm(context, occurrence: occurrence),
         child: Padding(
           padding: const EdgeInsets.all(KoloSpace.md),
           child: SizedBox(

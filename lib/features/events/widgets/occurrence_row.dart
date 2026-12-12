@@ -29,7 +29,7 @@ class OccurrenceRow extends StatelessWidget {
       start: event.allDay ? null : TimeOfDay.fromDateTime(occurrence.start),
       subtitle: _subtitle(context),
       stripe: stripeColor(context, color),
-      onTap: () => openEventForm(context, event: event),
+      onTap: () => openEventForm(context, occurrence: occurrence),
     );
   }
 

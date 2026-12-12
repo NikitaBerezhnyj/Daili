@@ -154,8 +154,8 @@
   "notes": "Notes",
   "scopeTitle": "Change a repeating event",
   "scopeThis": "This event",
-  "scopeFollowing": "This and following events",
-  "scopeAll": "All events",
+  "scopeFollowing": "This and following",
+  "scopeAll": "All",
   "openDay": "Open day",
   "nothingPlanned": "Nothing planned",
   "schedule": "Schedule",
@@ -182,10 +182,96 @@
   "categoryHolidays": "Holidays",
   "delete": "Delete",
   "deleteEventTitle": "Delete this event?",
-  "deleteSeriesMessage": "All its repeats will be deleted too.",
   "deleteTaskTitle": "Delete this task?",
   "discardTitle": "Discard the changes?",
   "discard": "Discard",
   "endBeforeStart": "The end is before the start",
-  "editTask": "Edit task"
+  "editTask": "Edit task",
+  "repeatTitle": "Repeat",
+  "done": "Done",
+  "everyDays": "{n, plural, =1{Every day} other{Every {n} days}}",
+  "@everyDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyWeeks": "{n, plural, =1{Every week} other{Every {n} weeks}}",
+  "@everyWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyMonths": "{n, plural, =1{Every month} other{Every {n} months}}",
+  "@everyMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyYears": "{n, plural, =1{Every year} other{Every {n} years}}",
+  "@everyYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unitDays": "Days",
+  "unitWeeks": "Weeks",
+  "unitMonths": "Months",
+  "unitYears": "Years",
+  "repeatOnPosition": "{week, select, w1{Monthly on the first {name}} w2{Monthly on the second {name}} w3{Monthly on the third {name}} w4{Monthly on the fourth {name}} other{Monthly on the last {name}}}",
+  "@repeatOnPosition": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endsNever": "Never",
+  "endsOn": "On a date",
+  "endsAfter": "{n, plural, =1{After 1 time} other{After {n} times}}",
+  "@endsAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "untilDate": "until {date}",
+  "@untilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "timesCount": "{n, plural, =1{1 time} other{{n} times}}",
+  "@timesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pickDate": "Pick a date",
+  "less": "Less",
+  "more": "More",
+  "changeSeriesTitle": "Change repeating event",
+  "deleteSeriesTitle": "Delete repeating event",
+  "scopeOne": "Only this one",
+  "everyWeek": "Every week",
+  "everyMonth": "Every month",
+  "everyYear": "Every year"
 }

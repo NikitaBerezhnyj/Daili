@@ -241,10 +241,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scopeThis => 'This event';
 
   @override
-  String get scopeFollowing => 'This and following events';
+  String get scopeFollowing => 'This and following';
 
   @override
-  String get scopeAll => 'All events';
+  String get scopeAll => 'All';
 
   @override
   String get openDay => 'Open day';
@@ -297,9 +297,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteEventTitle => 'Delete this event?';
 
   @override
-  String get deleteSeriesMessage => 'All its repeats will be deleted too.';
-
-  @override
   String get deleteTaskTitle => 'Delete this task?';
 
   @override
@@ -313,4 +310,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editTask => 'Edit task';
+
+  @override
+  String get repeatTitle => 'Repeat';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String everyDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyWeeks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String everyYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Every $n years',
+      one: 'Every year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unitDays => 'Days';
+
+  @override
+  String get unitWeeks => 'Weeks';
+
+  @override
+  String get unitMonths => 'Months';
+
+  @override
+  String get unitYears => 'Years';
+
+  @override
+  String repeatOnPosition(String week, String day, String name) {
+    String _temp0 = intl.Intl.selectLogic(week, {
+      'w1': 'Monthly on the first $name',
+      'w2': 'Monthly on the second $name',
+      'w3': 'Monthly on the third $name',
+      'w4': 'Monthly on the fourth $name',
+      'other': 'Monthly on the last $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get endsNever => 'Never';
+
+  @override
+  String get endsOn => 'On a date';
+
+  @override
+  String endsAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'After $n times',
+      one: 'After 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String untilDate(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String timesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get changeSeriesTitle => 'Change repeating event';
+
+  @override
+  String get deleteSeriesTitle => 'Delete repeating event';
+
+  @override
+  String get scopeOne => 'Only this one';
+
+  @override
+  String get everyWeek => 'Every week';
+
+  @override
+  String get everyMonth => 'Every month';
+
+  @override
+  String get everyYear => 'Every year';
 }
