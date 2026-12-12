@@ -33,4 +33,4 @@ A category's color is user data. It goes through `ColorScheme.fromSeed` (`catego
 
 **Month grid.** 68dp week rows of 32dp day discs: today filled with `primary`, the selected day with `secondaryContainer`, days outside the month faded. Up to three marks under a day: a dot per single-day event, a ring for open tasks. A multi-day event is a band across its days, never dots.
 
-**Day timeline.** 64dp per hour from 07:00 or the earliest event. Overlapping events split the width into columns. Blocks are card-toned with `KoloRadius.mark` and the category stripe; today has an accent now-line.
+**Day timeline.** 64dp per hour from 07:00 or the earliest event. Overlapping events split the width into columns. Blocks are card-toned with `KoloRadius.mark` and the category stripe; today has an accent now-line. A timed task is an outlined block on the page ground with its round checkbox, so it never reads as an event; in lists it keeps the time column and puts the checkbox where an event has its stripe. Tapping an empty hour adds at that hour.
