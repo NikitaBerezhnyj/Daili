@@ -13,7 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../categories/providers/categories_provider.dart';
 import '../../reminders/domain/reminder.dart';
 import '../../reminders/widgets/reminder_label.dart';
-import '../../reminders/widgets/reminder_sheet.dart';
+import '../../reminders/screens/reminder_screen.dart';
 import '../domain/event.dart';
 import '../domain/occurrences.dart';
 import '../domain/series_change.dart';
@@ -308,21 +308,6 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  KoloSpace.md,
-                  0,
-                  KoloSpace.md,
-                  KoloSpace.sm,
-                ),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    l.addReminder,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-              ),
               for (final r in presets)
                 ListTile(
                   leading: const Icon(Icons.notifications_none_rounded),
@@ -342,14 +327,14 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     if (picked == null || !mounted) return;
     final reminder =
         picked.$1 ??
-        (await openReminderSheet(context, allDay: _effectiveAllDay))?.$1;
+        (await openReminderScreen(context, allDay: _effectiveAllDay))?.$1;
     if (reminder != null && !_reminders.contains(reminder)) {
       setState(() => _reminders = [..._reminders, reminder]);
     }
   }
 
   Future<void> _editReminder(Reminder old) async {
-    final result = await openReminderSheet(
+    final result = await openReminderScreen(
       context,
       allDay: _effectiveAllDay,
       initial: old,
