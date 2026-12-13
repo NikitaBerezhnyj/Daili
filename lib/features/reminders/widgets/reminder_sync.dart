@@ -13,6 +13,7 @@ import '../../tasks/providers/tasks_provider.dart';
 import '../../tasks/widgets/task_sheet.dart';
 import '../data/pending_notifications.dart';
 import '../domain/reminder_plan.dart';
+import '../providers/notification_settings_provider.dart';
 import '../providers/notifications_provider.dart';
 
 /// Keeps the scheduled notifications in step with the data and the language,
@@ -75,7 +76,12 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
     final tasks = ref.read(tasksProvider).value;
     if (!mounted || events == null || tasks == null) return;
     final next = [
-      for (final p in planReminders(events, tasks, DateTime.now()))
+      for (final p in planReminders(
+        events,
+        tasks,
+        DateTime.now(),
+        kinds: ref.read(notificationSettingsProvider).active,
+      ))
         _announcement(p),
     ];
     await replacePending(ref.read(notificationsProvider), next, all: _all);
@@ -161,6 +167,7 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
   Widget build(BuildContext context) {
     ref.listen(eventsProvider, (_, _) => _later());
     ref.listen(tasksProvider, (_, _) => _later());
+    ref.listen(notificationSettingsProvider, (_, _) => _later());
     return widget.child;
   }
 }

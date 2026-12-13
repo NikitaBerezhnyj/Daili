@@ -533,4 +533,19 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get notificationsMissingHint =>
       'У системних налаштуваннях дозвольте сповіщення та зніміть обмеження батареї';
+
+  @override
+  String get notifications => 'Сповіщення';
+
+  @override
+  String get sendNotifications => 'Надсилати сповіщення';
+
+  @override
+  String get notificationTypes => 'Типи сповіщень';
+
+  @override
+  String get noNotificationTypes => 'Усі вимкнені';
+
+  @override
+  String get kindAnniversaries => 'Річниці';
 }

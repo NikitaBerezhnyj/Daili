@@ -809,6 +809,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In the system settings, allow notifications and lift the battery restrictions'**
   String get notificationsMissingHint;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @sendNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Send notifications'**
+  String get sendNotifications;
+
+  /// No description provided for @notificationTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification types'**
+  String get notificationTypes;
+
+  /// No description provided for @noNotificationTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All switched off'**
+  String get noNotificationTypes;
+
+  /// No description provided for @kindAnniversaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversaries'**
+  String get kindAnniversaries;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,7 @@ Event event(
   RecurrenceRule? rule,
   List<Reminder> reminders = const [Reminder.before(15)],
   List<OccurrenceOverride> overrides = const [],
+  bool isAnniversary = false,
 }) => Event(
   id: id,
   title: 'Event $id',
@@ -18,6 +19,7 @@ Event event(
   rule: rule,
   reminders: reminders,
   overrides: overrides,
+  isAnniversary: isAnniversary,
 );
 
 void main() {
@@ -124,4 +126,37 @@ void main() {
     expect(ids(DateTime(2026, 12, 14, 12)), first.skip(1));
     expect(ids(now, 'other words').first, isNot(first.first));
   });
+
+  test(
+    'a kind switched off is not planned and takes no place in the limit',
+    () {
+      final daily = event(
+        DateTime(2026, 12, 14, 10),
+        rule: const RecurrenceRule(Frequency.daily),
+      );
+      final birthday = event(
+        DateTime(2026, 12, 20, 10),
+        id: 2,
+        isAnniversary: true,
+      );
+      final call = Task(
+        title: 'call',
+        date: DateTime(2026, 12, 25),
+        minute: 600,
+        remind: true,
+      );
+      List<DateTime> only(Set<ReminderKind> kinds) => planReminders(
+        [daily, birthday],
+        [call],
+        now,
+        kinds: kinds,
+        limit: 1,
+      ).map((p) => p.when).toList();
+
+      expect(only({ReminderKind.event}), [DateTime(2026, 12, 14, 9, 45)]);
+      expect(only({ReminderKind.anniversary}), [DateTime(2026, 12, 20, 9, 45)]);
+      expect(only({ReminderKind.task}), [DateTime(2026, 12, 25, 10)]);
+      expect(only({}), isEmpty);
+    },
+  );
 }

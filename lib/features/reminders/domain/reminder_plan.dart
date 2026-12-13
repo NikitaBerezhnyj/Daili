@@ -2,6 +2,9 @@ import '../../events/domain/event.dart';
 import '../../events/domain/occurrences.dart';
 import '../../tasks/domain/task.dart';
 
+/// What a notification can be about; each can be switched off.
+enum ReminderKind { event, anniversary, task }
+
 /// One notification to be shown: of an occurrence or of a task.
 class PlannedReminder {
   const PlannedReminder.of(this.when, Occurrence this.occurrence) : task = null;
@@ -33,21 +36,30 @@ class PlannedReminder {
 /// what is planned.
 const _horizonYears = 3;
 
-/// The next [limit] reminders after [now], nearest first.
+/// The next [limit] reminders of [kinds] after [now], nearest first.
 List<PlannedReminder> planReminders(
   Iterable<Event> events,
   Iterable<Task> tasks,
   DateTime now, {
+  Set<ReminderKind> kinds = const {...ReminderKind.values},
   int limit = 200,
 }) {
   final today = DateTime(now.year, now.month, now.day);
   final horizon = DateTime(now.year + _horizonYears, now.month, now.day);
   final planned = [
-    for (final o in occurrences(events, today, horizon))
+    for (final o in occurrences(
+      events.where(
+        (e) => kinds.contains(
+          e.isAnniversary ? ReminderKind.anniversary : ReminderKind.event,
+        ),
+      ),
+      today,
+      horizon,
+    ))
       for (final r in o.series.reminders)
         PlannedReminder.of(r.momentFor(o.start), o),
     for (final t in tasks)
-      if (t.remind && !t.done)
+      if (kinds.contains(ReminderKind.task) && t.remind && !t.done)
         if (t.minute case final minute?)
           PlannedReminder.ofTask(
             DateTime(t.date.year, t.date.month, t.date.day, 0, minute),

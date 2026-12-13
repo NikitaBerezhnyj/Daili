@@ -478,4 +478,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get notificationsMissingHint =>
       'En los ajustes del sistema, permite las notificaciones y quita las restricciones de batería';
+
+  @override
+  String get notifications => 'Notificaciones';
+
+  @override
+  String get sendNotifications => 'Enviar notificaciones';
+
+  @override
+  String get notificationTypes => 'Tipos de notificaciones';
+
+  @override
+  String get noNotificationTypes => 'Todas desactivadas';
+
+  @override
+  String get kindAnniversaries => 'Aniversarios';
 }

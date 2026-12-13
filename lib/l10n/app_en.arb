@@ -293,5 +293,10 @@
   "channelEvents": "Events",
   "channelTasks": "Tasks",
   "notificationsMissing": "Notifications not arriving?",
-  "notificationsMissingHint": "In the system settings, allow notifications and lift the battery restrictions"
+  "notificationsMissingHint": "In the system settings, allow notifications and lift the battery restrictions",
+  "notifications": "Notifications",
+  "sendNotifications": "Send notifications",
+  "notificationTypes": "Notification types",
+  "noNotificationTypes": "All switched off",
+  "kindAnniversaries": "Anniversaries"
 }

@@ -4,6 +4,7 @@ import 'package:kolo_app/kolo_app.dart';
 
 import '../../../core/utils/format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../reminders/providers/notification_settings_provider.dart';
 import '../../reminders/providers/notifications_provider.dart';
 import '../domain/task.dart';
 import '../providers/tasks_provider.dart';
@@ -87,7 +88,7 @@ class _TaskSheetState extends ConsumerState<_TaskSheet> {
             remind: _remind,
           ),
         );
-    if (_remind && mounted) {
+    if (_remind && mounted && ref.read(notificationSettingsProvider).enabled) {
       await ref.read(notificationsProvider).requestPermission();
     }
     if (mounted) Navigator.pop(context);

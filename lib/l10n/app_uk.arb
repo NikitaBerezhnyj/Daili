@@ -117,5 +117,10 @@
   "channelEvents": "Події",
   "channelTasks": "Завдання",
   "notificationsMissing": "Сповіщення не приходять?",
-  "notificationsMissingHint": "У системних налаштуваннях дозвольте сповіщення та зніміть обмеження батареї"
+  "notificationsMissingHint": "У системних налаштуваннях дозвольте сповіщення та зніміть обмеження батареї",
+  "notifications": "Сповіщення",
+  "sendNotifications": "Надсилати сповіщення",
+  "notificationTypes": "Типи сповіщень",
+  "noNotificationTypes": "Усі вимкнені",
+  "kindAnniversaries": "Річниці"
 }
