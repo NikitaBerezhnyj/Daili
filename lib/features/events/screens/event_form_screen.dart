@@ -326,24 +326,28 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     );
     if (picked == null || !mounted) return;
     final reminder =
-        picked.$1 ?? await openReminderSheet(context, allDay: _effectiveAllDay);
+        picked.$1 ??
+        (await openReminderSheet(context, allDay: _effectiveAllDay))?.$1;
     if (reminder != null && !_reminders.contains(reminder)) {
       setState(() => _reminders = [..._reminders, reminder]);
     }
   }
 
   Future<void> _editReminder(Reminder old) async {
-    final edited = await openReminderSheet(
+    final result = await openReminderSheet(
       context,
       allDay: _effectiveAllDay,
       initial: old,
     );
-    if (edited == null) return;
-    setState(
-      () =>
-          _reminders = {for (final r in _reminders) r == old ? edited : r}
-              .toList(),
-    );
+    if (result == null) return;
+    final edited = result.$1;
+    setState(() {
+      // A set, as the edit may turn it into one that is already there.
+      _reminders = {
+        for (final r in _reminders)
+          if (r != old) r else ?edited,
+      }.toList();
+    });
   }
 
   Event _event() {
@@ -587,13 +591,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                     leading: const Icon(Icons.notifications_none_rounded),
                     title: Text(reminderLabel(context, r)),
                     onTap: () => _editReminder(r),
-                    trailing: IconButton(
-                      tooltip: l.removeReminder,
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: () => setState(
-                        () => _reminders = [..._reminders]..remove(r),
-                      ),
-                    ),
+                    trailing: const Icon(Icons.edit_rounded, size: 20),
                   ),
                 ListTile(
                   leading: Icon(Icons.add_rounded, color: accent),
