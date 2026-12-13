@@ -60,8 +60,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String showAll(int count) {
-    return 'Ver todas ($count)';
+  String showMore(int count) {
+    return '$count más';
   }
 
   @override
@@ -561,4 +561,36 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchNothing => 'No hay eventos con este título';
+
+  @override
+  String get data => 'Datos';
+
+  @override
+  String get exportBackup => 'Guardar una copia de seguridad';
+
+  @override
+  String get exportBackupHint =>
+      'Un archivo con todos los eventos, tareas y categorías';
+
+  @override
+  String get importBackup => 'Restaurar desde una copia';
+
+  @override
+  String get restoreTitle => '¿Reemplazar todo?';
+
+  @override
+  String get restoreMessage =>
+      'Todo lo que hay en Daili se reemplazará por el contenido del archivo.';
+
+  @override
+  String get restoreAction => 'Elegir un archivo';
+
+  @override
+  String get restoreDone => 'Restaurado desde la copia';
+
+  @override
+  String get restoreInvalid => 'Este archivo no es una copia de Daili';
+
+  @override
+  String get backupFailed => 'No funcionó. Inténtalo de nuevo.';
 }

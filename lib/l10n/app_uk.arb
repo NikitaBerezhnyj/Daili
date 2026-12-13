@@ -8,7 +8,7 @@
   "daysUnit": "{count, plural, one{день} few{дні} many{днів} other{дня}}",
   "yearsCount": "{count, plural, one{{count} рік} few{{count} роки} many{{count} років} other{{count} року}}",
   "turns": "Виповнюється {years}",
-  "showAll": "Показати всі ({count})",
+  "showMore": "Ще {count}",
   "showLess": "Згорнути",
   "today": "Сьогодні",
   "dayPlan": "План дня",
@@ -141,5 +141,15 @@
   "search": "Пошук",
   "searchHint": "Назва події",
   "searchStart": "Знайдіть подію за назвою",
-  "searchNothing": "Подій з такою назвою немає"
+  "searchNothing": "Подій з такою назвою немає",
+  "data": "Дані",
+  "exportBackup": "Зберегти резервну копію",
+  "exportBackupHint": "Файл з усіма подіями, завданнями й категоріями",
+  "importBackup": "Відновити з копії",
+  "restoreTitle": "Замінити все?",
+  "restoreMessage": "Усе, що зараз є в Daili, буде замінено вмістом файлу.",
+  "restoreAction": "Вибрати файл",
+  "restoreDone": "Відновлено з копії",
+  "restoreInvalid": "Це не резервна копія Daili",
+  "backupFailed": "Не вдалося. Спробуйте ще раз."
 }

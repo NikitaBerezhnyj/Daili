@@ -66,8 +66,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String showAll(int count) {
-    return 'Показати всі ($count)';
+  String showMore(int count) {
+    return 'Ще $count';
   }
 
   @override
@@ -617,4 +617,36 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get searchNothing => 'Подій з такою назвою немає';
+
+  @override
+  String get data => 'Дані';
+
+  @override
+  String get exportBackup => 'Зберегти резервну копію';
+
+  @override
+  String get exportBackupHint =>
+      'Файл з усіма подіями, завданнями й категоріями';
+
+  @override
+  String get importBackup => 'Відновити з копії';
+
+  @override
+  String get restoreTitle => 'Замінити все?';
+
+  @override
+  String get restoreMessage =>
+      'Усе, що зараз є в Daili, буде замінено вмістом файлу.';
+
+  @override
+  String get restoreAction => 'Вибрати файл';
+
+  @override
+  String get restoreDone => 'Відновлено з копії';
+
+  @override
+  String get restoreInvalid => 'Це не резервна копія Daili';
+
+  @override
+  String get backupFailed => 'Не вдалося. Спробуйте ще раз.';
 }

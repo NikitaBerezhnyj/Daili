@@ -8,7 +8,7 @@
   "daysUnit": "{count, plural, one{día} other{días}}",
   "yearsCount": "{count, plural, one{{count} año} other{{count} años}}",
   "turns": "Cumple {years}",
-  "showAll": "Ver todas ({count})",
+  "showMore": "{count} más",
   "showLess": "Ver menos",
   "today": "Hoy",
   "dayPlan": "Plan del día",
@@ -141,5 +141,15 @@
   "search": "Buscar",
   "searchHint": "Título del evento",
   "searchStart": "Busca un evento por su título",
-  "searchNothing": "No hay eventos con este título"
+  "searchNothing": "No hay eventos con este título",
+  "data": "Datos",
+  "exportBackup": "Guardar una copia de seguridad",
+  "exportBackupHint": "Un archivo con todos los eventos, tareas y categorías",
+  "importBackup": "Restaurar desde una copia",
+  "restoreTitle": "¿Reemplazar todo?",
+  "restoreMessage": "Todo lo que hay en Daili se reemplazará por el contenido del archivo.",
+  "restoreAction": "Elegir un archivo",
+  "restoreDone": "Restaurado desde la copia",
+  "restoreInvalid": "Este archivo no es una copia de Daili",
+  "backupFailed": "No funcionó. Inténtalo de nuevo."
 }

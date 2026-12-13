@@ -2,7 +2,8 @@ import 'package:drift/drift.dart';
 
 /// Keeps a floating date and time as text, so a change of time zone never
 /// moves it (ADR 0001).
-class FloatingDateTime extends TypeConverter<DateTime, String> {
+class FloatingDateTime extends TypeConverter<DateTime, String>
+    with JsonTypeConverter<DateTime, String> {
   const FloatingDateTime();
 
   @override

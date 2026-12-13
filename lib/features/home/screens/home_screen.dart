@@ -10,6 +10,7 @@ import '../../../core/widgets/calendar_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/widgets/calendar_section.dart';
 import '../../reminders/widgets/notifications_section.dart';
+import '../../backup/widgets/backup_section.dart';
 import '../../events/domain/upcoming.dart';
 import '../../events/screens/search_screen.dart';
 import '../../tasks/widgets/task_tile.dart';
@@ -53,7 +54,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const KoloSettingsScreen(
-                  sections: [CalendarSection(), NotificationsSection()],
+                  sections: [
+                    CalendarSection(),
+                    NotificationsSection(),
+                    BackupSection(),
+                  ],
                 ),
               ),
             ),
@@ -115,7 +120,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ? Icons.expand_less_rounded
                   : Icons.expand_more_rounded,
             ),
-            label: Text(_showAllUpcoming ? l.showLess : l.showAll(rest.length)),
+            label: Text(
+              _showAllUpcoming
+                  ? l.showLess
+                  : l.showMore(rest.length - _visibleUpcoming),
+            ),
           ),
         ),
       const SizedBox(height: KoloSpace.md),

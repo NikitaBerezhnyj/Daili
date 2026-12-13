@@ -150,11 +150,11 @@ abstract class AppLocalizations {
   /// **'Turns {years}'**
   String turns(String years);
 
-  /// No description provided for @showAll.
+  /// No description provided for @showMore.
   ///
   /// In en, this message translates to:
-  /// **'Show all ({count})'**
-  String showAll(int count);
+  /// **'{count} more'**
+  String showMore(int count);
 
   /// No description provided for @showLess.
   ///
@@ -953,6 +953,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No events with this title'**
   String get searchNothing;
+
+  /// No description provided for @data.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get data;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a backup'**
+  String get exportBackup;
+
+  /// No description provided for @exportBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A file with all events, tasks and categories'**
+  String get exportBackupHint;
+
+  /// No description provided for @importBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get importBackup;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace everything?'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in Daili now will be replaced with what the file holds.'**
+  String get restoreMessage;
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get restoreAction;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored from the backup'**
+  String get restoreDone;
+
+  /// No description provided for @restoreInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a Daili backup'**
+  String get restoreInvalid;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Try again.'**
+  String get backupFailed;
 }
 
 class _AppLocalizationsDelegate

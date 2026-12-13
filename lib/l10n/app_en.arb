@@ -36,8 +36,8 @@
       }
     }
   },
-  "showAll": "Show all ({count})",
-  "@showAll": {
+  "showMore": "{count} more",
+  "@showMore": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -331,5 +331,15 @@
   "search": "Search",
   "searchHint": "Event title",
   "searchStart": "Find an event by its title",
-  "searchNothing": "No events with this title"
+  "searchNothing": "No events with this title",
+  "data": "Data",
+  "exportBackup": "Save a backup",
+  "exportBackupHint": "A file with all events, tasks and categories",
+  "importBackup": "Restore from a backup",
+  "restoreTitle": "Replace everything?",
+  "restoreMessage": "Everything in Daili now will be replaced with what the file holds.",
+  "restoreAction": "Choose a file",
+  "restoreDone": "Restored from the backup",
+  "restoreInvalid": "This is not a Daili backup",
+  "backupFailed": "That didn't work. Try again."
 }

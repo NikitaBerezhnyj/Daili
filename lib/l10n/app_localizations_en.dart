@@ -60,8 +60,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String showAll(int count) {
-    return 'Show all ($count)';
+  String showMore(int count) {
+    return '$count more';
   }
 
   @override
@@ -559,4 +559,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchNothing => 'No events with this title';
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get exportBackup => 'Save a backup';
+
+  @override
+  String get exportBackupHint => 'A file with all events, tasks and categories';
+
+  @override
+  String get importBackup => 'Restore from a backup';
+
+  @override
+  String get restoreTitle => 'Replace everything?';
+
+  @override
+  String get restoreMessage =>
+      'Everything in Daili now will be replaced with what the file holds.';
+
+  @override
+  String get restoreAction => 'Choose a file';
+
+  @override
+  String get restoreDone => 'Restored from the backup';
+
+  @override
+  String get restoreInvalid => 'This is not a Daili backup';
+
+  @override
+  String get backupFailed => 'That didn\'t work. Try again.';
 }

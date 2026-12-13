@@ -562,9 +562,9 @@ class $EventsTable extends Events with TableInfo<$EventsTable, EventRecord> {
     return $EventsTable(attachedDatabase, alias);
   }
 
-  static TypeConverter<DateTime, String> $converterstart =
+  static JsonTypeConverter2<DateTime, String, String> $converterstart =
       const FloatingDateTime();
-  static TypeConverter<DateTime, String> $converterend =
+  static JsonTypeConverter2<DateTime, String, String> $converterend =
       const FloatingDateTime();
 }
 
@@ -650,8 +650,12 @@ class EventRecord extends DataClass implements Insertable<EventRecord> {
     return EventRecord(
       id: serializer.fromJson<int>(json['id']),
       title: serializer.fromJson<String>(json['title']),
-      start: serializer.fromJson<DateTime>(json['start']),
-      end: serializer.fromJson<DateTime>(json['end']),
+      start: $EventsTable.$converterstart.fromJson(
+        serializer.fromJson<String>(json['start']),
+      ),
+      end: $EventsTable.$converterend.fromJson(
+        serializer.fromJson<String>(json['end']),
+      ),
       allDay: serializer.fromJson<bool>(json['allDay']),
       categoryId: serializer.fromJson<int?>(json['categoryId']),
       place: serializer.fromJson<String>(json['place']),
@@ -668,8 +672,10 @@ class EventRecord extends DataClass implements Insertable<EventRecord> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'title': serializer.toJson<String>(title),
-      'start': serializer.toJson<DateTime>(start),
-      'end': serializer.toJson<DateTime>(end),
+      'start': serializer.toJson<String>(
+        $EventsTable.$converterstart.toJson(start),
+      ),
+      'end': serializer.toJson<String>($EventsTable.$converterend.toJson(end)),
       'allDay': serializer.toJson<bool>(allDay),
       'categoryId': serializer.toJson<int?>(categoryId),
       'place': serializer.toJson<String>(place),
@@ -1531,11 +1537,11 @@ class $OverridesTable extends Overrides
     return $OverridesTable(attachedDatabase, alias);
   }
 
-  static TypeConverter<DateTime, String> $converterdate =
+  static JsonTypeConverter2<DateTime, String, String> $converterdate =
       const FloatingDateTime();
-  static TypeConverter<DateTime, String> $converterstart =
+  static JsonTypeConverter2<DateTime, String, String> $converterstart =
       const FloatingDateTime();
-  static TypeConverter<DateTime, String> $converterend =
+  static JsonTypeConverter2<DateTime, String, String> $converterend =
       const FloatingDateTime();
 }
 
@@ -1614,11 +1620,17 @@ class OverrideRow extends DataClass implements Insertable<OverrideRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OverrideRow(
       eventId: serializer.fromJson<int>(json['eventId']),
-      date: serializer.fromJson<DateTime>(json['date']),
+      date: $OverridesTable.$converterdate.fromJson(
+        serializer.fromJson<String>(json['date']),
+      ),
       deleted: serializer.fromJson<bool>(json['deleted']),
       title: serializer.fromJson<String>(json['title']),
-      start: serializer.fromJson<DateTime>(json['start']),
-      end: serializer.fromJson<DateTime>(json['end']),
+      start: $OverridesTable.$converterstart.fromJson(
+        serializer.fromJson<String>(json['start']),
+      ),
+      end: $OverridesTable.$converterend.fromJson(
+        serializer.fromJson<String>(json['end']),
+      ),
       allDay: serializer.fromJson<bool>(json['allDay']),
       categoryId: serializer.fromJson<int?>(json['categoryId']),
       place: serializer.fromJson<String>(json['place']),
@@ -1630,11 +1642,17 @@ class OverrideRow extends DataClass implements Insertable<OverrideRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'eventId': serializer.toJson<int>(eventId),
-      'date': serializer.toJson<DateTime>(date),
+      'date': serializer.toJson<String>(
+        $OverridesTable.$converterdate.toJson(date),
+      ),
       'deleted': serializer.toJson<bool>(deleted),
       'title': serializer.toJson<String>(title),
-      'start': serializer.toJson<DateTime>(start),
-      'end': serializer.toJson<DateTime>(end),
+      'start': serializer.toJson<String>(
+        $OverridesTable.$converterstart.toJson(start),
+      ),
+      'end': serializer.toJson<String>(
+        $OverridesTable.$converterend.toJson(end),
+      ),
       'allDay': serializer.toJson<bool>(allDay),
       'categoryId': serializer.toJson<int?>(categoryId),
       'place': serializer.toJson<String>(place),
@@ -2053,7 +2071,7 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, TaskRecord> {
     return $TasksTable(attachedDatabase, alias);
   }
 
-  static TypeConverter<DateTime, String> $converterdate =
+  static JsonTypeConverter2<DateTime, String, String> $converterdate =
       const FloatingDateTime();
 }
 
@@ -2109,7 +2127,9 @@ class TaskRecord extends DataClass implements Insertable<TaskRecord> {
     return TaskRecord(
       id: serializer.fromJson<int>(json['id']),
       title: serializer.fromJson<String>(json['title']),
-      date: serializer.fromJson<DateTime>(json['date']),
+      date: $TasksTable.$converterdate.fromJson(
+        serializer.fromJson<String>(json['date']),
+      ),
       minute: serializer.fromJson<int?>(json['minute']),
       done: serializer.fromJson<bool>(json['done']),
       remind: serializer.fromJson<bool>(json['remind']),
@@ -2121,7 +2141,9 @@ class TaskRecord extends DataClass implements Insertable<TaskRecord> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'title': serializer.toJson<String>(title),
-      'date': serializer.toJson<DateTime>(date),
+      'date': serializer.toJson<String>(
+        $TasksTable.$converterdate.toJson(date),
+      ),
       'minute': serializer.toJson<int?>(minute),
       'done': serializer.toJson<bool>(done),
       'remind': serializer.toJson<bool>(remind),
