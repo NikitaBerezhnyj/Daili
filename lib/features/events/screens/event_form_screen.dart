@@ -308,6 +308,21 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  KoloSpace.md,
+                  0,
+                  KoloSpace.md,
+                  KoloSpace.sm,
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l.addReminder,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+              ),
               for (final r in presets)
                 ListTile(
                   leading: const Icon(Icons.notifications_none_rounded),

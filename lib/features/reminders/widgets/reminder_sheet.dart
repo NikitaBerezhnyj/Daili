@@ -147,6 +147,10 @@ class _ReminderSheetState extends State<_ReminderSheet> {
                       label: l.reminderAmount,
                       child: TextField(
                         controller: _amount,
+                        onTap: () => _amount.selection = TextSelection(
+                          baseOffset: 0,
+                          extentOffset: _amount.text.length,
+                        ),
                         textAlign: TextAlign.center,
                         style: text.displaySmall?.copyWith(
                           fontWeight: FontWeight.w800,
@@ -169,7 +173,14 @@ class _ReminderSheetState extends State<_ReminderSheet> {
                 ),
               ],
             ),
-            if (!widget.allDay) ...[
+            if (widget.allDay)
+              // No unit buttons here to say what the number counts.
+              Text(
+                l.unitDays,
+                textAlign: TextAlign.center,
+                style: text.labelLarge?.copyWith(color: muted),
+              )
+            else ...[
               const SizedBox(height: KoloSpace.md),
               SegmentedButton<_Unit>(
                 showSelectedIcon: false,
