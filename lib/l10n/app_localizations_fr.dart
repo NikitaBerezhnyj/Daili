@@ -549,4 +549,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noReminder => 'Aucun rappel';
+
+  @override
+  String get search => 'Rechercher';
+
+  @override
+  String get searchHint => 'Titre de l\'événement';
+
+  @override
+  String get searchStart => 'Trouvez un événement par son titre';
+
+  @override
+  String get searchNothing => 'Aucun événement avec ce titre';
 }

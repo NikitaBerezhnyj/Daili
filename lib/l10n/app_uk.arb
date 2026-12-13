@@ -137,5 +137,9 @@
   "firstDayAuto": "Як у мові застосунку",
   "defaultReminderTimed": "Нагадування для нових подій",
   "defaultReminderAllDay": "Для подій на весь день і річниць",
-  "noReminder": "Без нагадування"
+  "noReminder": "Без нагадування",
+  "search": "Пошук",
+  "searchHint": "Назва події",
+  "searchStart": "Знайдіть подію за назвою",
+  "searchNothing": "Подій з такою назвою немає"
 }

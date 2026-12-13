@@ -929,6 +929,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No reminder'**
   String get noReminder;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Event title'**
+  String get searchHint;
+
+  /// No description provided for @searchStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an event by its title'**
+  String get searchStart;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No events with this title'**
+  String get searchNothing;
 }
 
 class _AppLocalizationsDelegate

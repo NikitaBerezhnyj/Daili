@@ -11,6 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../settings/widgets/calendar_section.dart';
 import '../../reminders/widgets/notifications_section.dart';
 import '../../events/domain/upcoming.dart';
+import '../../events/screens/search_screen.dart';
 import '../../tasks/widgets/task_tile.dart';
 import '../widgets/add_action.dart';
 import '../widgets/agenda_rows.dart';
@@ -39,6 +40,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         title: 'Daili',
         mark: const KoloMark(DailiApp.icon, size: 32, filled: true),
         actions: [
+          IconButton(
+            tooltip: l.search,
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SearchScreen()),
+            ),
+          ),
           IconButton(
             tooltip: KoloLocalizations.of(context).settingsTitle,
             icon: const Icon(Icons.settings_rounded),

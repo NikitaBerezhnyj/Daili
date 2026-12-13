@@ -605,4 +605,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noReminder => 'Без нагадування';
+
+  @override
+  String get search => 'Пошук';
+
+  @override
+  String get searchHint => 'Назва події';
+
+  @override
+  String get searchStart => 'Знайдіть подію за назвою';
+
+  @override
+  String get searchNothing => 'Подій з такою назвою немає';
 }

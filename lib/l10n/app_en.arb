@@ -327,5 +327,9 @@
   "firstDayAuto": "From the language",
   "defaultReminderTimed": "Reminder for new events",
   "defaultReminderAllDay": "For all-day events and anniversaries",
-  "noReminder": "No reminder"
+  "noReminder": "No reminder",
+  "search": "Search",
+  "searchHint": "Event title",
+  "searchStart": "Find an event by its title",
+  "searchNothing": "No events with this title"
 }

@@ -137,5 +137,9 @@
   "firstDayAuto": "Según el idioma",
   "defaultReminderTimed": "Recordatorio para eventos nuevos",
   "defaultReminderAllDay": "Para eventos de todo el día y aniversarios",
-  "noReminder": "Sin recordatorio"
+  "noReminder": "Sin recordatorio",
+  "search": "Buscar",
+  "searchHint": "Título del evento",
+  "searchStart": "Busca un evento por su título",
+  "searchNothing": "No hay eventos con este título"
 }

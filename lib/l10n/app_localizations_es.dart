@@ -549,4 +549,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noReminder => 'Sin recordatorio';
+
+  @override
+  String get search => 'Buscar';
+
+  @override
+  String get searchHint => 'Título del evento';
+
+  @override
+  String get searchStart => 'Busca un evento por su título';
+
+  @override
+  String get searchNothing => 'No hay eventos con este título';
 }
