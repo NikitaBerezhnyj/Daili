@@ -43,7 +43,15 @@ class NotificationsSection extends ConsumerWidget {
             shape: const Border(),
             collapsedShape: const Border(),
             title: Text(l.notificationTypes),
-            subtitle: Text(on.isEmpty ? l.noNotificationTypes : on.join(', ')),
+            // One list, so only its first word keeps the capital.
+            subtitle: Text(
+              on.isEmpty
+                  ? l.noNotificationTypes
+                  : [
+                      on.first,
+                      ...on.skip(1).map((n) => n.toLowerCase()),
+                    ].join(', '),
+            ),
             children: [
               for (final MapEntry(:key, :value) in names.entries)
                 SwitchListTile(

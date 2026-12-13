@@ -118,15 +118,18 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
       if (years != null) l.turns(l.yearsCount(years)),
       if (o.event.place.isNotEmpty) o.event.place,
     ].join(' \u00b7 ');
+    final (channelId, channelName) = o.series.isAnniversary
+        ? ('anniversaries', l.kindAnniversaries)
+        : ('events', l.channelEvents);
     return (
-      id: planned.idFor('${o.event.title}|$body|${l.channelEvents}'),
+      id: planned.idFor('${o.event.title}|$body|$channelName'),
       title: o.event.title,
       body: body,
       when: planned.when,
       channel: KoloChannel(
-        id: 'events',
-        name: l.channelEvents,
-        description: l.channelEvents,
+        id: channelId,
+        name: channelName,
+        description: channelName,
       ),
       payload:
           'e|${o.series.id}|${o.originalDate.toIso8601String()}|'
