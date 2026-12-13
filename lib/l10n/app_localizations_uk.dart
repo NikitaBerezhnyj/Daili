@@ -598,7 +598,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get firstDayAuto => 'Як у мові застосунку';
 
   @override
-  String get defaultReminderTimed => 'Нагадування для нових подій';
+  String get defaultReminderTimed => 'Для подій з часом';
 
   @override
   String get defaultReminderAllDay => 'Для подій на весь день і річниць';

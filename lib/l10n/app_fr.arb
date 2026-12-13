@@ -135,7 +135,7 @@
   "calendarSettings": "Calendrier",
   "firstDayOfWeek": "Premier jour de la semaine",
   "firstDayAuto": "Selon la langue",
-  "defaultReminderTimed": "Rappel des nouveaux événements",
+  "defaultReminderTimed": "Pour les événements à heure fixe",
   "defaultReminderAllDay": "Pour les journées entières et anniversaires",
   "noReminder": "Aucun rappel",
   "search": "Rechercher",

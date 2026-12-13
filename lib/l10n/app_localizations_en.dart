@@ -540,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstDayAuto => 'From the language';
 
   @override
-  String get defaultReminderTimed => 'Reminder for new events';
+  String get defaultReminderTimed => 'For events with a time';
 
   @override
   String get defaultReminderAllDay => 'For all-day events and anniversaries';

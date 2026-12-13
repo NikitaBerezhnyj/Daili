@@ -135,7 +135,7 @@
   "calendarSettings": "Календар",
   "firstDayOfWeek": "Перший день тижня",
   "firstDayAuto": "Як у мові застосунку",
-  "defaultReminderTimed": "Нагадування для нових подій",
+  "defaultReminderTimed": "Для подій з часом",
   "defaultReminderAllDay": "Для подій на весь день і річниць",
   "noReminder": "Без нагадування",
   "search": "Пошук",

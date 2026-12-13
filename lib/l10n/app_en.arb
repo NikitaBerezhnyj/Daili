@@ -325,7 +325,7 @@
   "calendarSettings": "Calendar",
   "firstDayOfWeek": "First day of the week",
   "firstDayAuto": "From the language",
-  "defaultReminderTimed": "Reminder for new events",
+  "defaultReminderTimed": "For events with a time",
   "defaultReminderAllDay": "For all-day events and anniversaries",
   "noReminder": "No reminder",
   "search": "Search",

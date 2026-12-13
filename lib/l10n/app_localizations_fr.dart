@@ -541,7 +541,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get firstDayAuto => 'Selon la langue';
 
   @override
-  String get defaultReminderTimed => 'Rappel des nouveaux événements';
+  String get defaultReminderTimed => 'Pour les événements à heure fixe';
 
   @override
   String get defaultReminderAllDay =>

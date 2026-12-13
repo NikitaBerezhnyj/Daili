@@ -915,7 +915,7 @@ abstract class AppLocalizations {
   /// No description provided for @defaultReminderTimed.
   ///
   /// In en, this message translates to:
-  /// **'Reminder for new events'**
+  /// **'For events with a time'**
   String get defaultReminderTimed;
 
   /// No description provided for @defaultReminderAllDay.
