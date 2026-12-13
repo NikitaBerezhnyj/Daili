@@ -16,7 +16,12 @@ dependencies:
     git:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_app
-      ref: v0.3.7
+      ref: v0.3.8
+  kolo_notifications:
+    git:
+      url: https://github.com/NikitaBerezhnyj/kolo-core.git
+      path: packages/kolo_notifications
+      ref: v0.3.8
   intl: ^0.20.3
   drift: ^2.35.0
   drift_flutter: ^0.3.1
