@@ -109,18 +109,19 @@ void main() {
     expect(moments([nextYear]).first, DateTime(2027, 11, 11, 9, 45));
   });
 
-  test('a reminder keeps its id from one planning to the next', () {
+  test('a reminder keeps its id until its moment or words change', () {
     final daily = event(
       DateTime(2026, 12, 14, 10),
       rule: const RecurrenceRule(Frequency.daily, count: 3),
     );
-    List<int> ids(DateTime at) =>
-        planReminders([daily], const [], at).map((p) => p.id).toList();
+    List<int> ids(DateTime at, [String text = 'words']) =>
+        planReminders([daily], const [], at).map((p) => p.idFor(text)).toList();
 
     final first = ids(now);
 
     expect(first.toSet(), hasLength(3));
     // A day later the passed one is gone and the rest are the same.
     expect(ids(DateTime(2026, 12, 14, 12)), first.skip(1));
+    expect(ids(now, 'other words').first, isNot(first.first));
   });
 }

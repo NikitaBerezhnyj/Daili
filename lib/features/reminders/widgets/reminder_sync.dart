@@ -31,6 +31,10 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
   Timer? _timer;
   Future<void> _running = Future.value();
 
+  /// The first planning of a run schedules everything: a force stop drops the
+  /// alarms but not the plugin's list of them.
+  var _all = true;
+
   @override
   void initState() {
     super.initState();
@@ -74,7 +78,8 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
       for (final p in planReminders(events, tasks, DateTime.now()))
         _announcement(p),
     ];
-    await replacePending(ref.read(notificationsProvider), next);
+    await replacePending(ref.read(notificationsProvider), next, all: _all);
+    _all = false;
   }
 
   Announcement _announcement(PlannedReminder planned) {
@@ -87,10 +92,11 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
     final o = planned.occurrence;
     if (o == null) {
       final task = planned.task!;
+      final body = moment(task.date, TimeOfDay.fromDateTime(planned.when));
       return (
-        id: planned.id,
+        id: planned.idFor('${task.title}|$body|${l.channelTasks}'),
         title: task.title,
-        body: moment(task.date, TimeOfDay.fromDateTime(planned.when)),
+        body: body,
         when: planned.when,
         channel: KoloChannel(
           id: 'tasks',
@@ -101,14 +107,15 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
       );
     }
     final years = o.years;
+    final body = [
+      moment(o.date, o.event.allDay ? null : TimeOfDay.fromDateTime(o.start)),
+      if (years != null) l.turns(l.yearsCount(years)),
+      if (o.event.place.isNotEmpty) o.event.place,
+    ].join(' \u00b7 ');
     return (
-      id: planned.id,
+      id: planned.idFor('${o.event.title}|$body|${l.channelEvents}'),
       title: o.event.title,
-      body: [
-        moment(o.date, o.event.allDay ? null : TimeOfDay.fromDateTime(o.start)),
-        if (years != null) l.turns(l.yearsCount(years)),
-        if (o.event.place.isNotEmpty) o.event.place,
-      ].join(' · '),
+      body: body,
       when: planned.when,
       channel: KoloChannel(
         id: 'events',

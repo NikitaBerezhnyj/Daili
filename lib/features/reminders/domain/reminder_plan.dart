@@ -11,15 +11,18 @@ class PlannedReminder {
   final Occurrence? occurrence;
   final Task? task;
 
-  /// The same on every planning, so that only what is still pending has to be
-  /// cancelled and a shown notification stays. FNV-1a, as hashCode may differ
-  /// from run to run.
-  int get id {
+  /// The notification id of this reminder saying [text]: the same on every
+  /// planning, so that what is already pending can be told apart and left alone,
+  /// and a new one once the words or the instant change, as they do with the
+  /// time zone. FNV-1a, as hashCode may differ from
+  /// run to run.
+  int idFor(String text) {
     final source = occurrence == null
         ? 't${task!.id}'
         : 'e${occurrence!.series.id} ${occurrence!.originalDate}';
     var hash = 0x811c9dc5;
-    for (final unit in '$source $when'.codeUnits) {
+    for (final unit
+        in '$source ${when.millisecondsSinceEpoch} $text'.codeUnits) {
       hash = ((hash ^ unit) * 0x01000193) & 0xffffffff;
     }
     return hash & 0x7fffffff;
