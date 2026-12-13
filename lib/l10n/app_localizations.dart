@@ -893,6 +893,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} event will be left without a category} other{{count} events will be left without a category}}'**
   String deleteCategoryMessage(int count);
+
+  /// No description provided for @calendarSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarSettings;
+
+  /// No description provided for @firstDayOfWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of the week'**
+  String get firstDayOfWeek;
+
+  /// No description provided for @firstDayAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'From the language'**
+  String get firstDayAuto;
+
+  /// No description provided for @defaultReminderTimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder for new events'**
+  String get defaultReminderTimed;
+
+  /// No description provided for @defaultReminderAllDay.
+  ///
+  /// In en, this message translates to:
+  /// **'For all-day events and anniversaries'**
+  String get defaultReminderAllDay;
+
+  /// No description provided for @noReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get noReminder;
 }
 
 class _AppLocalizationsDelegate

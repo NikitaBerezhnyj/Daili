@@ -131,5 +131,11 @@
   "noCategories": "Категорій ще немає",
   "colorNumber": "Колір {n}",
   "deleteCategoryTitle": "Видалити категорію?",
-  "deleteCategoryMessage": "{count, plural, one{{count} подія залишиться без категорії} few{{count} події залишаться без категорії} many{{count} подій залишаться без категорії} other{{count} події залишаться без категорії}}"
+  "deleteCategoryMessage": "{count, plural, one{{count} подія залишиться без категорії} few{{count} події залишаться без категорії} many{{count} подій залишаться без категорії} other{{count} події залишаться без категорії}}",
+  "calendarSettings": "Календар",
+  "firstDayOfWeek": "Перший день тижня",
+  "firstDayAuto": "Як у мові застосунку",
+  "defaultReminderTimed": "Нагадування для нових подій",
+  "defaultReminderAllDay": "Для подій на весь день і річниць",
+  "noReminder": "Без нагадування"
 }

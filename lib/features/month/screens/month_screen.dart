@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:kolo_app/kolo_app.dart';
 
+import '../../../core/providers/first_day_provider.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/providers/calendar_provider.dart';
 import '../../../core/providers/today_provider.dart';
@@ -101,6 +102,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
           child: AnimatedSwitcher(
             duration: koloDuration(context, const Duration(milliseconds: 200)),
             child: MonthGrid(
+              firstDay: ref.watch(firstDayProvider),
               key: ValueKey(_month),
               month: _month,
               today: today,

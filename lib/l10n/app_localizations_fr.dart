@@ -530,4 +530,23 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get calendarSettings => 'Calendrier';
+
+  @override
+  String get firstDayOfWeek => 'Premier jour de la semaine';
+
+  @override
+  String get firstDayAuto => 'Selon la langue';
+
+  @override
+  String get defaultReminderTimed => 'Rappel des nouveaux événements';
+
+  @override
+  String get defaultReminderAllDay =>
+      'Pour les journées entières et anniversaires';
+
+  @override
+  String get noReminder => 'Aucun rappel';
 }

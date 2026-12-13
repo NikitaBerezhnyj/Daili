@@ -321,5 +321,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "calendarSettings": "Calendar",
+  "firstDayOfWeek": "First day of the week",
+  "firstDayAuto": "From the language",
+  "defaultReminderTimed": "Reminder for new events",
+  "defaultReminderAllDay": "For all-day events and anniversaries",
+  "noReminder": "No reminder"
 }

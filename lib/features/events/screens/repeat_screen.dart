@@ -12,10 +12,18 @@ enum _End { never, date, count }
 
 /// Returns the rule made for a series starting on [start].
 class RepeatScreen extends StatefulWidget {
-  const RepeatScreen({super.key, required this.rule, required this.start});
+  const RepeatScreen({
+    super.key,
+    required this.rule,
+    required this.start,
+    this.firstDay,
+  });
 
   final RecurrenceRule? rule;
   final DateTime start;
+
+  /// 0 for Sunday; null follows the language.
+  final int? firstDay;
 
   @override
   State<RepeatScreen> createState() => _RepeatScreenState();
@@ -80,7 +88,9 @@ class _RepeatScreenState extends State<RepeatScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final firstDay = MaterialLocalizations.of(context).firstDayOfWeekIndex;
+    final firstDay =
+        widget.firstDay ??
+        MaterialLocalizations.of(context).firstDayOfWeekIndex;
     const gap = SizedBox(height: KoloSpace.md);
 
     return Scaffold(

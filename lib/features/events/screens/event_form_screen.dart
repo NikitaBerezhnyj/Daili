@@ -7,12 +7,15 @@ import 'package:intl/intl.dart';
 import 'package:kolo_app/kolo_app.dart';
 
 import '../../../core/utils/dates.dart';
+import '../../../core/providers/first_day_provider.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/category_color.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/providers/categories_provider.dart';
 import '../../reminders/domain/reminder.dart';
+import '../../reminders/providers/default_reminders_provider.dart';
 import '../../reminders/providers/notification_settings_provider.dart';
+import '../../reminders/widgets/reminder_picker.dart';
 import '../../reminders/providers/notifications_provider.dart';
 import '../../reminders/widgets/reminder_label.dart';
 import '../../reminders/screens/reminder_screen.dart';
@@ -29,19 +32,6 @@ enum EventKind { event, anniversary }
 /// Stands for the year of an anniversary that has none. A leap year, so
 /// 29 February fits.
 const _unknownYear = 1904;
-
-const _allDayReminders = [
-  Reminder.onDay(0, 9 * 60),
-  Reminder.onDay(1, 9 * 60),
-  Reminder.onDay(3, 9 * 60),
-  Reminder.onDay(7, 9 * 60),
-];
-const _timedReminders = [
-  Reminder.before(0),
-  Reminder.before(15),
-  Reminder.before(60),
-  Reminder.onDay(1, 9 * 60),
-];
 
 Future<void> openEventForm(
   BuildContext context, {
@@ -110,7 +100,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   late bool _tracked = _series?.isTracked ?? _isAnniversary;
   late bool _yearKnown = _series?.countsYears ?? false;
   late int _firstYear = _yearKnown ? _startDate.year : DateTime.now().year - 30;
-  late List<Reminder> _reminders = _series?.reminders ?? [_defaultReminder];
+  late List<Reminder> _reminders = _series?.reminders ?? _defaultReminders;
   late final _initial = _fields;
 
   DateTime _newStart() {
@@ -132,8 +122,10 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
 
   bool get _isAnniversary => _kind == EventKind.anniversary;
   bool get _effectiveAllDay => _isAnniversary || _allDay;
-  Reminder get _defaultReminder =>
-      _effectiveAllDay ? _allDayReminders[1] : _timedReminders[1];
+  List<Reminder> get _defaultReminders {
+    final defaults = ref.read(defaultRemindersProvider);
+    return [?_effectiveAllDay ? defaults.allDay : defaults.timed];
+  }
 
   Object get _fields => (
     _kind,
@@ -178,7 +170,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     _kind = kind;
     _rule = null;
     _tracked = _isAnniversary;
-    _reminders = [_defaultReminder];
+    _reminders = _defaultReminders;
   });
 
   void _setAllDay(bool value) => setState(() {
@@ -188,7 +180,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     if (value && endsAtMidnight && daysBetween(_startDate, _endDate) > 0) {
       _endDate = addDays(_endDate, -1);
     }
-    _reminders = [_defaultReminder];
+    _reminders = _defaultReminders;
   });
 
   Future<void> _pickDate({required bool end}) async {
@@ -289,7 +281,11 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
       rule =
           await Navigator.of(context).push(
             MaterialPageRoute<RecurrenceRule>(
-              builder: (_) => RepeatScreen(rule: _rule, start: _startDate),
+              builder: (_) => RepeatScreen(
+                rule: _rule,
+                start: _startDate,
+                firstDay: ref.read(firstDayProvider),
+              ),
             ),
           ) ??
           _rule;
@@ -298,39 +294,13 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   }
 
   Future<void> _addReminder() async {
-    final l = AppLocalizations.of(context);
-    final presets = (_effectiveAllDay ? _allDayReminders : _timedReminders)
-        .where((r) => !_reminders.contains(r));
-    // The record tells "my own" apart from a dismissed sheet.
-    final picked = await showModalBottomSheet<(Reminder?,)>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final r in presets)
-                ListTile(
-                  leading: const Icon(Icons.notifications_none_rounded),
-                  title: Text(reminderLabel(context, r)),
-                  onTap: () => Navigator.pop(context, (r,)),
-                ),
-              ListTile(
-                leading: const Icon(Icons.tune_rounded),
-                title: Text(l.reminderCustom),
-                onTap: () => Navigator.pop(context, (null,)),
-              ),
-            ],
-          ),
-        ),
-      ),
+    final picked = await pickReminder(
+      context,
+      allDay: _effectiveAllDay,
+      without: _reminders,
     );
-    if (picked == null || !mounted) return;
-    final reminder =
-        picked.$1 ??
-        (await openReminderScreen(context, allDay: _effectiveAllDay))?.$1;
-    if (reminder != null && !_reminders.contains(reminder)) {
+    final reminder = picked?.$1;
+    if (reminder != null && mounted && !_reminders.contains(reminder)) {
       setState(() => _reminders = [..._reminders, reminder]);
     }
   }

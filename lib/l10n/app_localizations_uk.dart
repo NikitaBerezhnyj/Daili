@@ -587,4 +587,22 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get calendarSettings => 'Календар';
+
+  @override
+  String get firstDayOfWeek => 'Перший день тижня';
+
+  @override
+  String get firstDayAuto => 'Як у мові застосунку';
+
+  @override
+  String get defaultReminderTimed => 'Нагадування для нових подій';
+
+  @override
+  String get defaultReminderAllDay => 'Для подій на весь день і річниць';
+
+  @override
+  String get noReminder => 'Без нагадування';
 }

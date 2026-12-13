@@ -7,24 +7,6 @@ import '../../../l10n/app_localizations.dart';
 import '../providers/categories_provider.dart';
 import '../widgets/category_sheet.dart';
 
-/// The way into the categories from the settings.
-class CategoriesSection extends StatelessWidget {
-  const CategoriesSection({super.key});
-
-  @override
-  Widget build(BuildContext context) => KoloSection(
-    children: [
-      ListTile(
-        title: Text(AppLocalizations.of(context).categories),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const CategoriesScreen()),
-        ),
-      ),
-    ],
-  );
-}
-
 class CategoriesScreen extends ConsumerWidget {
   const CategoriesScreen({super.key});
 

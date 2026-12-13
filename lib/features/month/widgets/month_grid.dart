@@ -15,6 +15,7 @@ class MonthGrid extends StatelessWidget {
   const MonthGrid({
     super.key,
     required this.month,
+    required this.firstDay,
     required this.today,
     required this.selected,
     required this.data,
@@ -22,6 +23,9 @@ class MonthGrid extends StatelessWidget {
   });
 
   final DateTime month;
+
+  /// 0 for Sunday; null follows the language.
+  final int? firstDay;
   final DateTime today;
   final DateTime selected;
   final CalendarData data;
@@ -32,7 +36,7 @@ class MonthGrid extends StatelessWidget {
     final loc = MaterialLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final firstWeekday = loc.firstDayOfWeekIndex; // 0 = Sunday
+    final firstWeekday = firstDay ?? loc.firstDayOfWeekIndex; // 0 = Sunday
     final lead = (month.weekday % 7 - firstWeekday) % 7;
     final start = DateTime(month.year, month.month, 1 - lead);
     final daysInMonth = DateUtils.getDaysInMonth(month.year, month.month);
