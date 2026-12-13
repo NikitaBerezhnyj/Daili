@@ -12,6 +12,7 @@ import '../../../core/widgets/category_color.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/providers/categories_provider.dart';
 import '../../reminders/domain/reminder.dart';
+import '../../reminders/providers/notifications_provider.dart';
 import '../../reminders/widgets/reminder_label.dart';
 import '../../reminders/screens/reminder_screen.dart';
 import '../domain/event.dart';
@@ -414,6 +415,9 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
         for (final e in changeSeries(widget.occurrence!, event, scope))
           startingOnRule(e),
       ]);
+    }
+    if (event.reminders.isNotEmpty && mounted) {
+      await ref.read(notificationsProvider).requestPermission();
     }
     if (mounted) Navigator.pop(context);
   }

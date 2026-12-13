@@ -289,5 +289,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "channelEvents": "Events",
+  "channelTasks": "Tasks",
+  "notificationsMissing": "Notifications not arriving?",
+  "notificationsMissingHint": "In the system settings, allow notifications and lift the battery restrictions"
 }

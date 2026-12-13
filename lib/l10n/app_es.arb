@@ -113,5 +113,9 @@
   "reminderAmount": "Cuánto",
   "unitMinutes": "Minutos",
   "unitHours": "Horas",
-  "remindHoursMinutes": "{hours} h {minutes} min antes"
+  "remindHoursMinutes": "{hours} h {minutes} min antes",
+  "channelEvents": "Eventos",
+  "channelTasks": "Tareas",
+  "notificationsMissing": "¿No llegan las notificaciones?",
+  "notificationsMissingHint": "En los ajustes del sistema, permite las notificaciones y quita las restricciones de batería"
 }

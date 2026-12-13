@@ -785,6 +785,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours} h {minutes} min before'**
   String remindHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @channelEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get channelEvents;
+
+  /// No description provided for @channelTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get channelTasks;
+
+  /// No description provided for @notificationsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications not arriving?'**
+  String get notificationsMissing;
+
+  /// No description provided for @notificationsMissingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In the system settings, allow notifications and lift the battery restrictions'**
+  String get notificationsMissingHint;
 }
 
 class _AppLocalizationsDelegate

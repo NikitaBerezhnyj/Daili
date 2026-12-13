@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kolo_app/kolo_app.dart';
 
 import '../features/home/screens/app_shell.dart';
+import '../features/reminders/widgets/reminder_sync.dart';
 import '../l10n/app_localizations.dart';
 
 class DailiApp extends StatelessWidget {
@@ -15,6 +16,6 @@ class DailiApp extends StatelessWidget {
     title: 'Daili',
     seed: seed,
     localizationsDelegates: [AppLocalizations.delegate],
-    home: AppShell(),
+    home: ReminderSync(child: AppShell()),
   );
 }

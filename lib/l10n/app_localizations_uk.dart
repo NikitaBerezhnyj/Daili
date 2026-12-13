@@ -520,4 +520,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String remindHoursMinutes(int hours, int minutes) {
     return 'За $hours год $minutes хв';
   }
+
+  @override
+  String get channelEvents => 'Події';
+
+  @override
+  String get channelTasks => 'Завдання';
+
+  @override
+  String get notificationsMissing => 'Сповіщення не приходять?';
+
+  @override
+  String get notificationsMissingHint =>
+      'У системних налаштуваннях дозвольте сповіщення та зніміть обмеження батареї';
 }

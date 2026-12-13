@@ -113,5 +113,9 @@
   "reminderAmount": "Скільки",
   "unitMinutes": "Хвилини",
   "unitHours": "Години",
-  "remindHoursMinutes": "За {hours} год {minutes} хв"
+  "remindHoursMinutes": "За {hours} год {minutes} хв",
+  "channelEvents": "Події",
+  "channelTasks": "Завдання",
+  "notificationsMissing": "Сповіщення не приходять?",
+  "notificationsMissingHint": "У системних налаштуваннях дозвольте сповіщення та зніміть обмеження батареї"
 }

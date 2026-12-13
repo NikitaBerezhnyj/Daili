@@ -25,6 +25,8 @@ dependencies:
   intl: ^0.20.3
   drift: ^2.35.0
   drift_flutter: ^0.3.1
+  flutter_local_notifications: 18.0.0
+  permission_handler: 12.0.0
 
 dev_dependencies:
   flutter_test:

@@ -465,4 +465,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String remindHoursMinutes(int hours, int minutes) {
     return '$hours h $minutes min avant';
   }
+
+  @override
+  String get channelEvents => 'Événements';
+
+  @override
+  String get channelTasks => 'Tâches';
+
+  @override
+  String get notificationsMissing => 'Les notifications n’arrivent pas ?';
+
+  @override
+  String get notificationsMissingHint =>
+      'Dans les paramètres système, autorisez les notifications et levez les restrictions de batterie';
 }
