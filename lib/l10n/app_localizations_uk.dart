@@ -548,4 +548,43 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get kindAnniversaries => 'Річниці';
+
+  @override
+  String get categories => 'Категорії';
+
+  @override
+  String get newCategory => 'Нова категорія';
+
+  @override
+  String get editCategory => 'Редагувати категорію';
+
+  @override
+  String get categoryName => 'Назва';
+
+  @override
+  String get addCategory => 'Додати категорію';
+
+  @override
+  String get noCategories => 'Категорій ще немає';
+
+  @override
+  String colorNumber(int n) {
+    return 'Колір $n';
+  }
+
+  @override
+  String get deleteCategoryTitle => 'Видалити категорію?';
+
+  @override
+  String deleteCategoryMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count події залишаться без категорії',
+      many: '$count подій залишаться без категорії',
+      few: '$count події залишаться без категорії',
+      one: '$count подія залишиться без категорії',
+    );
+    return '$_temp0';
+  }
 }

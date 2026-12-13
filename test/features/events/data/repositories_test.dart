@@ -126,12 +126,21 @@ void main() {
   test('deleting a category leaves its events without one', () async {
     final work = (await categories.watchAll().first).last;
     expect(work.name, 'Work');
-    await events.save(trip(categoryId: work.id));
+    await events.save(
+      trip(
+        categoryId: work.id,
+        overrides: [
+          OccurrenceOverride(DateTime(2028, 3, 28), trip(categoryId: work.id)),
+        ],
+      ),
+    );
     expect(await categories.eventCount(work.id!), 1);
 
     await categories.delete(work.id!);
 
-    expect((await events.watchAll().first).single.categoryId, isNull);
+    final saved = (await events.watchAll().first).single;
+    expect(saved.categoryId, isNull);
+    expect(saved.overrides.single.changed!.categoryId, isNull);
   });
 
   test('a task keeps its day and time, and can be done and moved', () async {

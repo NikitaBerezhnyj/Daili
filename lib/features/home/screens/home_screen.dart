@@ -8,6 +8,7 @@ import '../../../core/providers/today_provider.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/calendar_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../categories/screens/categories_screen.dart';
 import '../../reminders/widgets/notifications_section.dart';
 import '../../events/domain/upcoming.dart';
 import '../../tasks/widgets/task_tile.dart';
@@ -44,7 +45,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const KoloSettingsScreen(
-                  sections: [NotificationsSection()],
+                  sections: [CategoriesSection(), NotificationsSection()],
                 ),
               ),
             ),

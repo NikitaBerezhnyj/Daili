@@ -493,4 +493,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get kindAnniversaries => 'Anniversaires';
+
+  @override
+  String get categories => 'Catégories';
+
+  @override
+  String get newCategory => 'Nouvelle catégorie';
+
+  @override
+  String get editCategory => 'Modifier la catégorie';
+
+  @override
+  String get categoryName => 'Nom';
+
+  @override
+  String get addCategory => 'Ajouter une catégorie';
+
+  @override
+  String get noCategories => 'Pas encore de catégories';
+
+  @override
+  String colorNumber(int n) {
+    return 'Couleur $n';
+  }
+
+  @override
+  String get deleteCategoryTitle => 'Supprimer la catégorie ?';
+
+  @override
+  String deleteCategoryMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count événements resteront sans catégorie',
+      one: '$count événement restera sans catégorie',
+    );
+    return '$_temp0';
+  }
 }

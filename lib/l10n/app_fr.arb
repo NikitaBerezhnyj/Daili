@@ -122,5 +122,14 @@
   "sendNotifications": "Envoyer des notifications",
   "notificationTypes": "Types de notifications",
   "noNotificationTypes": "Toutes désactivées",
-  "kindAnniversaries": "Anniversaires"
+  "kindAnniversaries": "Anniversaires",
+  "categories": "Catégories",
+  "newCategory": "Nouvelle catégorie",
+  "editCategory": "Modifier la catégorie",
+  "categoryName": "Nom",
+  "addCategory": "Ajouter une catégorie",
+  "noCategories": "Pas encore de catégories",
+  "colorNumber": "Couleur {n}",
+  "deleteCategoryTitle": "Supprimer la catégorie ?",
+  "deleteCategoryMessage": "{count, plural, one{{count} événement restera sans catégorie} other{{count} événements resteront sans catégorie}}"
 }

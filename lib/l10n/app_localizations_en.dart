@@ -492,4 +492,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kindAnniversaries => 'Anniversaries';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get categoryName => 'Name';
+
+  @override
+  String get addCategory => 'Add category';
+
+  @override
+  String get noCategories => 'No categories yet';
+
+  @override
+  String colorNumber(int n) {
+    return 'Color $n';
+  }
+
+  @override
+  String get deleteCategoryTitle => 'Delete category?';
+
+  @override
+  String deleteCategoryMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events will be left without a category',
+      one: '$count event will be left without a category',
+    );
+    return '$_temp0';
+  }
 }

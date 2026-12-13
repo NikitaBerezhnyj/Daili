@@ -122,5 +122,14 @@
   "sendNotifications": "Надсилати сповіщення",
   "notificationTypes": "Типи сповіщень",
   "noNotificationTypes": "Усі вимкнені",
-  "kindAnniversaries": "Річниці"
+  "kindAnniversaries": "Річниці",
+  "categories": "Категорії",
+  "newCategory": "Нова категорія",
+  "editCategory": "Редагувати категорію",
+  "categoryName": "Назва",
+  "addCategory": "Додати категорію",
+  "noCategories": "Категорій ще немає",
+  "colorNumber": "Колір {n}",
+  "deleteCategoryTitle": "Видалити категорію?",
+  "deleteCategoryMessage": "{count, plural, one{{count} подія залишиться без категорії} few{{count} події залишаться без категорії} many{{count} подій залишаться без категорії} other{{count} події залишаться без категорії}}"
 }

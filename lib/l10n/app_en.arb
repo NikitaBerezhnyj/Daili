@@ -298,5 +298,28 @@
   "sendNotifications": "Send notifications",
   "notificationTypes": "Notification types",
   "noNotificationTypes": "All switched off",
-  "kindAnniversaries": "Anniversaries"
+  "kindAnniversaries": "Anniversaries",
+  "categories": "Categories",
+  "newCategory": "New category",
+  "editCategory": "Edit category",
+  "categoryName": "Name",
+  "addCategory": "Add category",
+  "noCategories": "No categories yet",
+  "colorNumber": "Color {n}",
+  "@colorNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteCategoryTitle": "Delete category?",
+  "deleteCategoryMessage": "{count, plural, one{{count} event will be left without a category} other{{count} events will be left without a category}}",
+  "@deleteCategoryMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
