@@ -1,0 +1,62 @@
+{
+  "code": "en",
+  "meta": {
+    "title": "Daili — a calendar for the dates that matter",
+    "description": "Daili is a personal calendar for Android: birthdays, anniversaries, events and tasks with reminders ahead of time. No account, all data stays on your phone."
+  },
+  "hero": {
+    "title": "Know your important dates ahead of time",
+    "subtitle": "Birthdays, anniversaries, holidays and deadlines in one place. Daili reminds you while there is still time to get ready.",
+    "github_apk": "APK from GitHub",
+    "download_note": "Install the APK from GitHub Releases — no Google account needed. Updates are installed the same way."
+  },
+  "how": {
+    "title": "How it works",
+    "subtitle": "Adding a date should be quicker than forgetting it",
+    "steps": [
+      { "title": "Add a date", "desc": "An event, an anniversary or a task — as soon as you hear about it." },
+      { "title": "Choose when to be reminded", "desc": "One reminder is already on: a day before at 9:00, or 15 minutes before. Change it, add more or remove it." },
+      { "title": "See what's ahead", "desc": "The events you follow are on the home screen with a day countdown, no searching." }
+    ]
+  },
+  "features": {
+    "title": "Features",
+    "items": [
+      { "icon": "cake", "title": "Anniversaries with years", "desc": "Birthdays and other dates come back every year. Add the year and Daili counts how old they turn." },
+      { "icon": "notifications_none", "title": "Reminders ahead of time", "desc": "Several reminders per event: days, hours or minutes before. Tapping a notification opens the event." },
+      { "icon": "star", "title": "Upcoming", "desc": "Star an event and the home screen shows how many days are left." },
+      { "icon": "event_repeat", "title": "Repeating events", "desc": "Daily, every two weeks, on the last Friday of the month. Change only one, this and the following, or all of them." },
+      { "icon": "calendar_month", "title": "Month and day", "desc": "A month with marks and multi-day bands, a day with a timeline. Tap an empty hour to add something there." },
+      { "icon": "check_circle", "title": "Day plan", "desc": "Tasks next to the day's events, with or without a time. Nothing moves on its own — you decide what happens to unfinished ones." },
+      { "icon": "palette", "title": "Categories and search", "desc": "Your own categories with colors, and any event is found by its title." },
+      { "icon": "settings_backup_restore", "title": "Backup", "desc": "Save events, tasks and categories to a file and restore them from it on another phone." }
+    ]
+  },
+  "cta": {
+    "title": "Mum turns 47 tomorrow?",
+    "subtitle": "Add the date once and Daili will remind you to congratulate her every year."
+  },
+  "footer": {
+    "privacy": "Privacy Policy",
+    "github": "GitHub",
+    "rights": "All rights reserved."
+  },
+  "nav": { "theme_toggle": "Toggle theme" },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: [14.12.2026]",
+    "intro": "Daili (the \"app\", \"we\") respects your privacy. Daili has no accounts, servers, analytics or ads.",
+    "sections": [
+      { "h": "What Data the App Processes", "p": "The events, anniversaries, tasks, reminders, categories and settings you enter are stored <strong>locally on your device</strong>. We do not receive or see them." },
+      { "h": "Network", "p": "Daili does not request permission to access the internet and does not send data anywhere itself. The app contains no analytics, crash reporting or advertising libraries." },
+      { "h": "Notifications and Permissions", "p": "The notification permission is used for local reminders, the exact alarm permission so that they arrive on time, and the permission to run after startup so that scheduled reminders survive a restart. Notifications are created on your device." },
+      { "h": "Backup File", "p": "A backup file is created only when you ask for one and is passed to your device's share menu, where you choose where it goes. The file is <strong>not encrypted</strong> and contains your events with their reminders, tasks and categories. Restoring reads only the file you pick." },
+      { "h": "Android Backup", "p": "If Android backup is turned on in your phone's settings, the system may keep a copy of Daili's data in your Google account. It is managed by you and Google under Google's privacy policy." },
+      { "h": "Data Deletion", "p": "Uninstalling the app or clearing its data removes everything stored on the device. Copies in Android backup and files you have saved stay until you delete them." },
+      { "h": "Changes to This Policy", "p": "We may update this policy when the app's features or data handling change. The date of the latest update is always shown at the beginning of this page." }
+    ],
+    "contact_h": "Contact",
+    "contact_p": "Questions about this policy can be sent to:",
+    "back_home": "← Back to Home"
+  }
+}

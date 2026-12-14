@@ -1,0 +1,62 @@
+{
+  "code": "es",
+  "meta": {
+    "title": "Daili — un calendario para las fechas importantes",
+    "description": "Daili es un calendario personal para Android: cumpleaños, aniversarios, eventos y tareas con recordatorios anticipados. Sin cuenta, todos los datos se quedan en tu teléfono."
+  },
+  "hero": {
+    "title": "Tus fechas importantes, con antelación",
+    "subtitle": "Cumpleaños, aniversarios, fiestas y plazos en un solo lugar. Daili te avisa cuando todavía hay tiempo de prepararse.",
+    "github_apk": "APK desde GitHub",
+    "download_note": "Instala el APK desde GitHub Releases, sin cuenta de Google. Las actualizaciones se instalan igual."
+  },
+  "how": {
+    "title": "Cómo funciona",
+    "subtitle": "Añadir una fecha debe ser más rápido que olvidarla",
+    "steps": [
+      { "title": "Añade una fecha", "desc": "Un evento, un aniversario o una tarea, en cuanto te enteres." },
+      { "title": "Elige cuándo avisarte", "desc": "Ya hay un recordatorio activado: el día antes a las 9:00, o 15 minutos antes. Cámbialo, añade más o quítalo." },
+      { "title": "Mira lo que viene", "desc": "Los eventos que sigues están en la pantalla de inicio con la cuenta de días, sin buscar." }
+    ]
+  },
+  "features": {
+    "title": "Funciones",
+    "items": [
+      { "icon": "cake", "title": "Aniversarios con años", "desc": "Los cumpleaños y otras fechas vuelven cada año. Indica el año y Daili calcula cuántos se cumplen." },
+      { "icon": "notifications_none", "title": "Recordatorios anticipados", "desc": "Varios recordatorios por evento: días, horas o minutos antes. Al tocar la notificación se abre el evento." },
+      { "icon": "star", "title": "Próximas", "desc": "Marca un evento con una estrella y en la pantalla de inicio verás cuántos días faltan." },
+      { "icon": "event_repeat", "title": "Eventos repetidos", "desc": "Cada día, cada dos semanas, el último viernes del mes. Cambia solo uno, este y los siguientes, o todos." },
+      { "icon": "calendar_month", "title": "Mes y día", "desc": "Un mes con marcas y franjas de varios días, un día con línea de tiempo. Toca una hora libre para añadir algo ahí." },
+      { "icon": "check_circle", "title": "Plan del día", "desc": "Tareas junto a los eventos del día, con o sin hora. Nada se mueve solo: tú decides qué pasa con las pendientes." },
+      { "icon": "palette", "title": "Categorías y búsqueda", "desc": "Tus propias categorías con colores, y cualquier evento se encuentra por su nombre." },
+      { "icon": "settings_backup_restore", "title": "Copia de seguridad", "desc": "Guarda eventos, tareas y categorías en un archivo y restáuralos desde él en otro teléfono." }
+    ]
+  },
+  "cta": {
+    "title": "¿Mamá cumple 47 mañana?",
+    "subtitle": "Añade la fecha una vez y Daili te recordará cada año que la felicites."
+  },
+  "footer": {
+    "privacy": "Política de privacidad",
+    "github": "GitHub",
+    "rights": "Todos los derechos reservados."
+  },
+  "nav": { "theme_toggle": "Cambiar tema" },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: [14.12.2026]",
+    "intro": "Daili (la \"aplicación\", \"nosotros\") respeta tu privacidad. Daili no tiene cuentas, servidores, analítica ni publicidad.",
+    "sections": [
+      { "h": "Qué datos trata la aplicación", "p": "Los eventos, aniversarios, tareas, recordatorios, categorías y ajustes que introduces se guardan <strong>localmente en tu dispositivo</strong>. No los recibimos ni los vemos." },
+      { "h": "Red", "p": "Daili no pide permiso para acceder a internet y no envía datos a ningún sitio por sí misma. La aplicación no contiene bibliotecas de analítica, informes de fallos ni publicidad." },
+      { "h": "Notificaciones y permisos", "p": "El permiso de notificaciones se usa para los recordatorios locales, el de alarmas exactas para que lleguen a tiempo y el de ejecución al encender el teléfono para que los recordatorios programados no se pierdan al reiniciar. Las notificaciones se crean en tu dispositivo." },
+      { "h": "Archivo de copia de seguridad", "p": "La copia se crea solo cuando tú la pides y se entrega al menú de compartir del dispositivo, donde eliges adónde va. El archivo <strong>no está cifrado</strong> y contiene tus eventos con sus recordatorios, tareas y categorías. Al restaurar se lee únicamente el archivo que elijas." },
+      { "h": "Copia de seguridad de Android", "p": "Si la copia de seguridad de Android está activada en los ajustes del teléfono, el sistema puede guardar una copia de los datos de Daili en tu cuenta de Google. La gestionáis tú y Google según la política de privacidad de Google." },
+      { "h": "Eliminación de datos", "p": "Desinstalar la aplicación o borrar sus datos elimina todo lo guardado en el dispositivo. Las copias de Android y los archivos que hayas guardado permanecen hasta que los borres." },
+      { "h": "Cambios en esta política", "p": "Podemos actualizar esta política si cambian las funciones de la aplicación o el tratamiento de datos. La fecha de la última actualización aparece siempre al principio de la página." }
+    ],
+    "contact_h": "Contacto",
+    "contact_p": "Puedes enviar tus preguntas sobre esta política a:",
+    "back_home": "← Volver al inicio"
+  }
+}
