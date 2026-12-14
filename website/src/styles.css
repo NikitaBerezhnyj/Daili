@@ -207,6 +207,17 @@ a {
   box-shadow: 0 16px 34px -8px color-mix(in srgb, var(--primary) 70%, transparent);
 }
 
+.btn-secondary {
+  background: transparent;
+  color: var(--on-background);
+  border-color: var(--outline);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-variant);
+  transform: translateY(-2px);
+}
+
 .btn-light {
   background: var(--surface);
   color: var(--primary);
@@ -215,6 +226,17 @@ a {
 .btn-light:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
+}
+
+.btn-ghost-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--on-primary);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-ghost-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
 }
 
 .hero {
